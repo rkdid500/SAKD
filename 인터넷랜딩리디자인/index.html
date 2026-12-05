@@ -223,6 +223,32 @@ button,input,select{font:inherit;color:inherit}
 }
 @media (min-width:861px){.hero__art{display:none}}
 @media (min-width:861px) and (max-width:1200px){.hero{background-position:calc(100% + 260px) center}.hero__copy{max-width:480px}}
+
+/* ── 기본 중앙 정렬 (예외: PC 히어로 문구는 오른쪽 이미지 때문에 왼쪽, 신청서 입력칸 라벨은 왼쪽) ── */
+.sec__head{flex-direction:column;align-items:center;text-align:center;gap:10px}
+.perks li,.perks li:first-child{text-align:center;padding-left:20px;padding-right:20px}
+.phone__body{text-align:center;align-items:center}
+.phone__off,.phone__price{justify-content:center;gap:8px;width:100%}
+.phone__go{width:100%}
+.note{text-align:center}
+.steps li{text-align:center;padding:24px 12px 0}
+.apply__intro{text-align:center}
+.faq{margin:0 auto}
+.faq summary{position:relative;justify-content:center;text-align:center;padding:22px 36px}
+.faq summary::after{position:absolute;right:6px;top:50%;margin-top:-8px}
+.faq details[open] summary::after{margin-top:-3px}
+.faq p{text-align:center}
+.foot{text-align:center}
+.foot__links{justify-content:center}
+@media (max-width:860px){
+  .hero__copy{text-align:center}
+  .perks li,.perks li:first-child{padding-left:10px;padding-right:10px}
+  .phone__price{align-items:center}
+  .steps{border-left:0;padding-left:0}
+  .steps li{display:block;padding:0 0 24px}
+  .steps li::before{display:flex;margin:0 auto}
+  .steps b{margin-top:10px}
+}
 </style>
 </head>
 <body>
@@ -327,7 +353,7 @@ button,input,select{font:inherit;color:inherit}
   <!-- 신청 -->
   <section class="sec apply" id="apply" aria-labelledby="apply-h">
     <div class="wrap">
-      <div>
+      <div class="apply__intro">
         <h2 class="sec__h" id="apply-h">내가 원하는 폰,<br>한 달에 얼마일까요?</h2>
         <p class="apply__sub">상담은 무료, 가입은 선택이에요</p>
         <div class="apply__call"><span>전화 상담</span><a href="tel:1544-5643">1544-5643</a></div>
