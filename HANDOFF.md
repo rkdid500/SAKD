@@ -3,6 +3,16 @@
 저장소: https://github.com/rkdid500/SAKD (branch: `master`) · GitHub Pages 배포
 작업 위치: 저장소 **루트** (2026-10-11 파일 구조 정리: 메인 `index.html` / 인터넷 `internet.html` / 스마트폰 `phone.html`). 보험·상조는 `보험상조/` 폴더에 따로 보관(추후 작업용).
 
+> **★ 2026-12-05 진행 중: 스마트폰 랜딩 리디자인 시안 — `인터넷랜딩리디자인/`**
+> - 대상: 운영 중인 `https://sakd.co.kr/landing/smartphone` (폴더 이름은 사용자 지정)
+> - 파일: `인터넷랜딩리디자인/index.html` 한 장(CSS·JS 내장), 이미지 `인터넷랜딩리디자인/images/`, 글꼴은 루트 `fonts/` 사용
+> - 구성: 라임 가격표 첫 화면(모델 전환) → 혜택 4가지 → 인기폰 4장 → 사은품 48종(펼치기) → 진행 4단계 → 상담 신청 → FAQ → 사업자 정보, 모바일 하단 고정 버튼
+> - 색: 운영 랜딩의 보라(#5B2BE0·#290B6E)+라임(#C6F432) 유지. `hero.webp`·`gifts.webp` 는 힉스필드 생성 이미지
+> - 데이터: 가격·링크는 파일 아래쪽 `PHONES` 배열(운영 랜딩 값). 신청 서버 연결은 `// TODO: 실제 신청 API 연결`
+> - 레퍼런스: kt M모바일 이벤트, 아정당 중고폰, 모요 휴대폰, 소녀폰 — 텍스트 기반 가격 카드·큰 숫자 강조 참고(문구·구성은 그대로 쓰지 않음)
+> - 미리보기: `sakd-static` 실행 후 `http://localhost:8934/인터넷랜딩리디자인/index.html`
+> - 다음 단계: 사용자 피드백 반영 → 확정되면 React 변환본에 반영
+
 > **파일 구조**
 > - `index.html` 메인 · `internet.html` 인터넷 탭 · `phone.html` 스마트폰 탭
 > - `pages/` 고객후기(`review.html`), 가격 확인(`phone-order.html`)

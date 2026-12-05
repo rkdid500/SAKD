@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>싹딜 | 스마트폰 가입 혜택 상담 (리디자인 시안)</title>
+<meta name="robots" content="noindex">
+<link rel="preload" as="image" href="images/hero.webp" media="(min-width: 861px)">
+<link rel="preload" as="image" href="images/hero-m.webp" media="(max-width: 860px)">
+<style>
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+
+:root{
+  --night:#290B6E;      /* 히어로 배경(이미지 왼쪽 색과 맞춤) */
+  --violet:#5B2BE0;     /* 주 색 */
+  --violet-ink:#1E0B52; /* 본문 진한 글자 */
+  --lavender:#E9E3FA;   /* 사은품 배경(이미지 배경과 맞춤) */
+  --mist:#F6F3FE;       /* 옅은 면 */
+  --lime:#C6F432;       /* 가격표 */
+  --gray:#6A6584;
+  --line:#E4DEF5;
+  --wrap:1160px;
+  --tag-r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{font-family:"Pretendard",system-ui,-apple-system,sans-serif;color:var(--violet-ink);background:#fff;line-height:1.5;word-break:keep-all;font-feature-settings:"tnum"}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 헤더 */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.top img{height:30px;width:auto}
+.top__call{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.top__call svg{width:18px;height:18px}
+
+/* 히어로 */
+.hero{position:relative;background:var(--night) url("images/hero.webp") right center/auto 100% no-repeat;color:#fff;overflow:hidden}
+.hero .wrap{min-height:600px;display:flex;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero__copy{max-width:540px}
+.hero h1{font-size:clamp(34px,4.2vw,52px);line-height:1.18;font-weight:800;letter-spacing:-.03em}
+.hero__sub{margin-top:14px;font-size:18px;color:#D9CFFF}
+
+/* 가격표(핵심 요소) */
+.tag{position:relative;margin-top:32px;background:var(--lime);color:var(--violet-ink);border-radius:var(--tag-r);padding:22px 24px 22px 46px;box-shadow:0 24px 60px -20px rgba(0,0,0,.55)}
+.tag::before{content:"";position:absolute;left:16px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--night);box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
+.tag::after{content:"";position:absolute;right:-7px;top:12px;bottom:12px;width:14px;background:radial-gradient(circle at 7px 7px,var(--night) 5px,transparent 5.5px) 0 0/14px 16px repeat-y}
+.tag__models{display:flex;gap:6px;flex-wrap:wrap}
+.tag__models button{border:1.5px solid rgba(30,11,82,.25);background:transparent;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
+.tag__models button[aria-pressed="true"]{background:var(--violet-ink);border-color:var(--violet-ink);color:var(--lime)}
+.tag__row{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font-size:15px;font-weight:600}
+.tag__row s{color:rgba(30,11,82,.55);text-decoration-thickness:1.5px}
+.tag__off{font-size:20px;font-weight:800}
+.tag__price{margin-top:6px;padding-top:12px;border-top:2px dashed rgba(30,11,82,.3);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.tag__price span{font-size:15px;font-weight:700;white-space:nowrap}
+.tag__price strong{white-space:nowrap;font-size:clamp(34px,4.4vw,52px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.tag__price strong small{font-size:.42em;font-weight:800;margin-left:2px}
+.tag__cond{margin-top:10px;font-size:13px;color:rgba(30,11,82,.7)}
+.tag__price strong.is-swap{animation:swap .35s ease}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero__cta{display:flex;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:12px;font-weight:700;font-size:17px;border:0;cursor:pointer}
+.btn--lime{background:var(--lime);color:var(--violet-ink)}
+.btn--violet{background:var(--violet);color:#fff}
+.btn--ghost{background:rgba(255,255,255,.12);color:#fff}
+.btn--block{width:100%}
+
+/* 혜택 4가지 */
+.perks{background:#fff;border-bottom:1px solid var(--line)}
+.perks ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.perks li{padding:30px 20px;border-left:1px solid var(--line)}
+.perks li:first-child{border-left:0;padding-left:0}
+.perks b{display:block;font-size:26px;font-weight:800;color:var(--violet);letter-spacing:-.02em}
+.perks span{display:block;margin-top:4px;font-size:15px;color:var(--gray);font-weight:500}
+
+/* 공통 섹션 */
+.sec{padding:96px 0}
+.sec__h{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.sec__head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:32px}
+.sec__head a{font-weight:600;color:var(--violet);font-size:15px;white-space:nowrap}
+
+/* 인기폰 */
+.phones{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.phone{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;transition:border-color .2s}
+.phone:hover{border-color:var(--violet)}
+.phone__img{aspect-ratio:1;background:#fff;padding:8px}
+.phone__img img{width:100%;height:100%;object-fit:contain}
+.phone__body{padding:18px 18px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;flex:1}
+.phone__name{font-size:18px;font-weight:700}
+.phone__cond{font-size:13px;color:var(--gray);margin-top:2px}
+.phone__off{margin-top:14px;font-size:14px;color:var(--gray);display:flex;justify-content:space-between}
+.phone__off b{color:#E5484D;font-weight:700}
+.phone__price{margin-top:4px;display:flex;justify-content:space-between;align-items:baseline}
+.phone__price span{font-size:14px;font-weight:600}
+.phone__price strong{font-size:26px;font-weight:900;letter-spacing:-.03em}
+.phone__go{margin-top:16px;min-height:44px;border-radius:10px;background:var(--mist);color:var(--violet);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.note{margin-top:16px;font-size:13px;color:var(--gray)}
+
+/* 사은품 */
+.gifts{background:var(--lavender)}
+.gifts .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.gifts__img{border-radius:24px;overflow:hidden}
+.gifts__num{font-size:clamp(64px,8vw,104px);font-weight:900;color:var(--violet);line-height:1;letter-spacing:-.05em}
+.gifts__num small{font-size:.38em;font-weight:800;margin-left:4px;color:var(--violet-ink)}
+.gifts .sec__h{margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;list-style:none}
+.chips li{background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.gifts__more{margin-top:28px}
+.gifts__all{grid-column:1/-1;display:none;gap:16px;grid-template-columns:1fr 1fr;align-items:start}
+.gifts__all img{height:auto}
+.gifts__all.is-open{display:grid}
+.gifts__all img{border-radius:16px;background:#fff}
+
+/* 진행 순서 */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;border-top:2px solid var(--violet-ink)}
+.steps li{padding:24px 20px 0 0;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--violet);color:#fff;font-weight:800;align-items:center;justify-content:center;font-size:15px}
+.steps b{display:block;margin-top:14px;font-size:19px;font-weight:700}
+.steps span{display:block;margin-top:4px;font-size:15px;color:var(--gray)}
+
+/* 신청 */
+.apply{background:var(--night);color:#fff}
+.apply .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.apply .sec__h{font-size:clamp(28px,3.4vw,42px)}
+.apply__sub{margin-top:12px;color:#D9CFFF;font-size:17px}
+.apply__call{margin-top:32px;display:inline-flex;flex-direction:column}
+.apply__call span{font-size:14px;color:#B9AAF0}
+.apply__call a{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.form{background:#fff;color:var(--violet-ink);border-radius:20px;padding:32px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.field input,.field select{width:100%;height:52px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;font-size:16px;background:#fff}
+.field input:focus,.field select:focus{border-color:var(--violet);outline:0;box-shadow:0 0 0 3px rgba(91,43,224,.15)}
+.field__err{display:none;margin-top:6px;font-size:13px;color:#E5484D}
+.field.is-err input{border-color:#E5484D}
+.field.is-err .field__err{display:block}
+.agree{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0 20px;min-height:44px}
+.agree input{width:20px;height:20px;accent-color:var(--violet)}
+.agree a{margin-left:auto;color:var(--gray);text-decoration:underline}
+.form__done{display:none;text-align:center;padding:40px 0}
+.form__done b{display:block;font-size:22px}
+.form.is-done .form__fields{display:none}
+.form.is-done .form__done{display:block}
+
+/* FAQ */
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;font-size:18px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:4px}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq p{padding:0 0 22px;color:var(--gray);font-size:16px}
+
+/* 푸터 */
+.foot{background:#F4F2F8;padding:40px 0 48px;font-size:13px;color:var(--gray)}
+.foot p+p{margin-top:4px}
+.foot__links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px;font-weight:600;color:var(--violet-ink)}
+
+/* 모바일 하단 고정 버튼 */
+.dock{display:none}
+
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .top .wrap{height:56px}
+  .top img{height:26px}
+  .hero{background-image:none}
+  .hero__art{display:block;position:relative;aspect-ratio:1200/1094;background:url("images/hero-m.webp") center/cover no-repeat;margin-bottom:-36px}
+  .hero__art::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--night))}
+  .hero .wrap{display:block;min-height:0;padding-top:0;padding-bottom:40px;position:relative}
+  .hero__copy{max-width:none}
+  .hero h1{font-size:30px}
+  .hero__sub{font-size:16px}
+  .tag{margin-top:22px;padding:18px 18px 18px 40px}
+  .tag::before{left:13px}
+  .tag__models{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-6px}
+  .tag__models::-webkit-scrollbar{display:none}
+  .tag__models button{font-size:13px;padding:5px 10px;white-space:nowrap;flex:none}
+  .hero__cta .btn--ghost{display:none}
+  .hero__cta .btn{flex:1}
+  .perks ul{grid-template-columns:1fr 1fr}
+  .perks li{padding:20px 14px;border-left:0;border-top:1px solid var(--line)}
+  .perks li:nth-child(odd){padding-left:0}
+  .perks li:nth-child(-n+2){border-top:0}
+  .perks li:nth-child(even){border-left:1px solid var(--line)}
+  .perks b{font-size:21px}
+  .perks span{font-size:13px}
+  .sec{padding:64px 0}
+  .phones{grid-template-columns:1fr 1fr;gap:10px}
+  .phone__body{padding:14px}
+  .phone__name{font-size:16px}
+  .phone__price strong{font-size:21px}
+  .phone__off,.phone__price span{font-size:12px}
+  .phone__price{flex-direction:column;align-items:flex-start;gap:0}
+  .gifts .wrap,.apply .wrap{grid-template-columns:1fr;gap:28px}
+  .gifts__all{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--violet-ink);padding-left:20px}
+  .steps li{padding:0 0 22px;display:grid;grid-template-columns:32px 1fr;column-gap:14px}
+  .steps li::before{grid-row:span 2}
+  .steps b{margin-top:2px;font-size:17px}
+  .steps span{margin-top:0}
+  .form{padding:24px 20px}
+  .faq summary{font-size:16px}
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+  .dock.is-on{transform:none}
+  .dock .btn{min-height:52px;font-size:16px}
+  .dock .btn--call{flex:0 0 auto;background:var(--mist);color:var(--violet);padding:0 18px}
+  .dock .btn--violet{flex:1}
+  body{padding-bottom:76px}
+}
+@media (min-width:861px){.hero__art{display:none}}
+@media (min-width:861px) and (max-width:1200px){.hero{background-position:calc(100% + 260px) center}.hero__copy{max-width:480px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="https://sakd.co.kr/"><img src="images/logo.png" width="238" height="120" alt="싹딜"></a>
+    <a class="top__call" href="tel:1544-5643">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      1544-5643
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- 히어로: 가격표가 주인공 -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero__art" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero__copy">
+        <h1 id="hero-h">최신폰, 할인 받고<br>얼마에 사는지 바로 보세요</h1>
+        <p class="hero__sub">내 조건에 맞추면 최대 130만원 혜택</p>
+
+        <div class="tag" role="group" aria-label="모델별 싹딜 특별가">
+          <div class="tag__models" id="tagModels"></div>
+          <div class="tag__row"><span>할인 금액</span><span class="tag__off" id="tagOff"></span></div>
+          <div class="tag__price">
+            <span>싹딜 특별가</span>
+            <strong id="tagPrice" aria-live="polite"></strong>
+          </div>
+          <p class="tag__cond" id="tagCond"></p>
+        </div>
+
+        <div class="hero__cta">
+          <a class="btn btn--lime" href="#apply" id="heroCta">이 모델로 상담 신청</a>
+          <a class="btn btn--ghost" href="#phones">다른 모델 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 혜택 4가지 -->
+  <section class="perks" aria-label="구매 혜택">
+    <div class="wrap">
+      <ul>
+        <li><b>30~80만원</b><span>공시지원 또는 선택약정 할인</span></li>
+        <li><b>추가 지원금</b><span>상담 시 조건별 안내</span></li>
+        <li><b>최대 50만원</b><span>사은품 또는 대체 할인</span></li>
+        <li><b>최대 5만원</b><span>포토 상품평 쿠폰</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 인기폰 특별가 -->
+  <section class="sec" id="phones" aria-labelledby="phones-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="sec__h" id="phones-h">지금 많이 찾는 인기폰</h2>
+        <a href="https://sakd.co.kr/smartphone">전체 모델 보기</a>
+      </div>
+      <ul class="phones" id="phoneList"></ul>
+      <p class="note">광고 기기값 기준입니다. 통신사·요금제·가입 조건에 따라 최종 금액은 상담에서 확정됩니다.</p>
+    </div>
+  </section>
+
+  <!-- 사은품 -->
+  <section class="sec gifts" id="gifts" aria-labelledby="gifts-h">
+    <div class="wrap">
+      <div class="gifts__img">
+        <img src="images/gifts.webp" width="1400" height="1045" loading="lazy" alt="이어폰, 스마트워치, 스피커, 블렌더, 보조배터리가 담긴 선물 상자">
+      </div>
+      <div>
+        <p class="gifts__num">48<small>종</small></p>
+        <h2 class="sec__h" id="gifts-h">구매 고객은 사은품 1종을<br>직접 고를 수 있어요</h2>
+        <ul class="chips">
+          <li>무선 이어폰</li><li>스마트워치</li><li>헤드폰</li><li>커피머신</li>
+          <li>로봇청소기</li><li>에어프라이어</li><li>추가 할인 쿠폰</li>
+        </ul>
+        <button class="btn btn--violet gifts__more" type="button" id="giftToggle" aria-expanded="false" aria-controls="giftAll">48종 전체 보기</button>
+      </div>
+      <div class="gifts__all" id="giftAll">
+        <!-- 현재 운영 랜딩의 사은품 목록 이미지 사본 -->
+        <img data-src="images/gifts-all-1.webp" width="1200" height="3215" alt="사은품 1~24번: 추가할인 쿠폰, 무선 이어폰, 스마트워치, 헤드폰, 커피머신 등">
+        <img data-src="images/gifts-all-2.webp" width="1200" height="2386" alt="사은품 25~48번: 블렌더, 청소기, 공기청정기, 에어프라이어, 외장하드 등">
+      </div>
+    </div>
+  </section>
+
+  <!-- 진행 순서 -->
+  <section class="sec" aria-labelledby="steps-h">
+    <div class="wrap">
+      <div class="sec__head"><h2 class="sec__h" id="steps-h">신청부터 받기까지</h2></div>
+      <ol class="steps">
+        <li><b>상담 신청</b><span>이름·연락처만 남기기</span></li>
+        <li><b>조건 안내</b><span>지원금·월 납부액 전화 안내</span></li>
+        <li><b>개통</b><span>번호이동·기기변경</span></li>
+        <li><b>배송·사은품</b><span>택배 수령 후 사은품 발송</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 신청 -->
+  <section class="sec apply" id="apply" aria-labelledby="apply-h">
+    <div class="wrap">
+      <div>
+        <h2 class="sec__h" id="apply-h">내가 원하는 폰,<br>한 달에 얼마일까요?</h2>
+        <p class="apply__sub">상담은 무료, 가입은 선택이에요</p>
+        <div class="apply__call"><span>전화 상담</span><a href="tel:1544-5643">1544-5643</a></div>
+      </div>
+
+      <form class="form" id="applyForm" novalidate>
+        <div class="form__fields">
+          <div class="field" id="f-name">
+            <label for="name">이름</label>
+            <input id="name" name="name" autocomplete="name" placeholder="홍길동">
+            <p class="field__err">이름을 입력해 주세요.</p>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="phone">연락처</label>
+            <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000">
+            <p class="field__err">연락처를 010-0000-0000 형식으로 입력해 주세요.</p>
+          </div>
+          <div class="field">
+            <label for="model">관심 모델</label>
+            <select id="model" name="model">
+              <option>추천받고 싶어요</option>
+              <option>갤럭시 S26</option>
+              <option>갤럭시 S26 울트라</option>
+              <option>갤럭시 Z 폴드8 와이드</option>
+              <option>아이폰 18 Pro</option>
+            </select>
+          </div>
+          <label class="agree"><input type="checkbox" id="agree" required> (필수) 개인정보 수집·이용 동의 <a href="https://sakd.co.kr/privacy" target="_blank" rel="noopener">자세히</a></label>
+          <p class="field__err" id="agreeErr" style="margin:-12px 0 16px">개인정보 수집·이용에 동의해 주세요.</p>
+          <button class="btn btn--violet btn--block" type="submit">무료 전화 상담 신청하기</button>
+        </div>
+        <div class="form__done" role="status">
+          <b>상담 신청이 접수됐어요</b>
+          <p style="margin-top:8px;color:var(--gray)">곧 전화로 안내해 드릴게요.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec__head"><h2 class="sec__h" id="faq-h">자주 묻는 질문</h2></div>
+      <div class="faq">
+        <details><summary>상담만 받아도 되나요?</summary><p>네, 상담과 견적은 무료이며 가입은 선택입니다.</p></details>
+        <details><summary>표시된 금액이 실제와 같은가요?</summary><p>표시된 금액은 광고 기기값입니다. 통신사·요금제·가입 조건과 최종 금액은 상담에서 확인해 드립니다.</p></details>
+        <details><summary>기기변경도 되나요?</summary><p>번호이동과 기기변경을 안내합니다. 신규가입은 취급하지 않으며, 가입 유형에 맞는 지원금을 상담 시 안내드립니다.</p></details>
+        <details><summary>사은품은 언제 받나요?</summary><p>실제 구매 완료 후 선택하신 제품 1종을 보내드립니다. 상담 신청만으로 지급되지는 않으며, 발송 일정은 상담 시 안내드립니다.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__links">
+      <a href="https://sakd.co.kr/terms">이용약관</a>
+      <a href="https://sakd.co.kr/privacy">개인정보처리방침</a>
+      <a href="tel:1544-5643">고객센터 1544-5643</a>
+    </div>
+    <p>상호: 제이에이치 | 대표자: 양진혁 | 사업자등록번호: 349-03-03198</p>
+    <p>통신판매업 신고번호: 제 2025-대전서구-0038 호 | 주소: 대전광역시 서구 둔산로 137번길 21, 3층 331호 (둔산동)</p>
+    <p>이메일: yjh5535@nate.com | 개인정보보호책임자: 양진혁</p>
+    <p style="margin-top:12px">© 2026 싹딜. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn btn--call" href="tel:1544-5643" aria-label="전화 상담 1544-5643">전화</a>
+  <a class="btn btn--violet" href="#apply">무료 상담 신청</a>
+</div>
+
+<script>
+// 현재 운영 랜딩(sakd.co.kr/landing/smartphone)의 인기폰 값 — 실제 연결 시 이 배열만 교체
+const PHONES = [
+  {id:'s26',  name:'갤럭시 S26',          short:'S26',        img:'images/S942_B.jpg', off:1487000, price:-233000, cond:'LG U+ · 번호이동', href:'https://sakd.co.kr/smartphone?device=device-01-256&offer=official-port-device-01-256-lgu-plus-115'},
+  {id:'s26u', name:'갤럭시 S26 울트라',    short:'S26 울트라', img:'images/S948_B.jpg', off:1230000, price:567400,  cond:'SKT · 번호이동',   href:'https://sakd.co.kr/smartphone?device=device-05-256&offer=official-port-device-05-256-skt-best-109'},
+  {id:'fold', name:'갤럭시 Z 폴드8 와이드', short:'폴드8 와이드', img:'images/F976N_G.jpg', off:1280000, price:998100, cond:'SKT · 기기변경',   href:'https://sakd.co.kr/smartphone?device=device-10-256&offer=official-device-10-256-skt-best-109'},
+  {id:'ip18', name:'아이폰 18 Pro',        short:'아이폰 18 Pro', img:'images/18P_BG.jpg', off:1207000, price:783000, cond:'LG U+ · 번호이동', href:'https://sakd.co.kr/smartphone?device=device-iphone18-pro-256&offer=official-port-device-17-256-lgu-plus-115-device-iphone18-pro-256'}
+];
+const won = n => n.toLocaleString('ko-KR');
+// 특별가가 음수면 운영 페이지처럼 "+금액" 으로 표시
+const priceHTML = p => (p < 0 ? `+${won(-p)}` : won(p)) + `<small>원</small>`;
+
+// 가격표
+const tagModels = document.getElementById('tagModels');
+const tagOff = document.getElementById('tagOff'), tagPrice = document.getElementById('tagPrice'), tagCond = document.getElementById('tagCond');
+const modelSelect = document.getElementById('model');
+let current = PHONES[0];
+function pick(p, animate){
+  current = p;
+  tagModels.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === p.id));
+  tagOff.textContent = '-' + won(p.off) + '원';
+  tagPrice.innerHTML = priceHTML(p.price);
+  tagCond.textContent = p.cond + ' · 256GB 기준';
+  if (animate){ tagPrice.classList.remove('is-swap'); void tagPrice.offsetWidth; tagPrice.classList.add('is-swap'); }
+}
+PHONES.forEach(p => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.dataset.id = p.id; b.textContent = p.short;
+  b.addEventListener('click', () => pick(p, true));
+  tagModels.appendChild(b);
+});
+pick(PHONES[0]);
+document.getElementById('heroCta').addEventListener('click', () => { modelSelect.value = current.name; });
+
+// 인기폰 카드
+document.getElementById('phoneList').innerHTML = PHONES.map(p => `
+  <li><a class="phone" href="${p.href}">
+    <div class="phone__img"><img src="${p.img}" width="640" height="640" loading="lazy" alt="${p.name}"></div>
+    <div class="phone__body">
+      <span class="phone__name">${p.name}</span>
+      <span class="phone__cond">${p.cond}</span>
+      <span class="phone__off">할인 <b>-${won(p.off)}원</b></span>
+      <span class="phone__price"><span>특별가</span><strong>${p.price < 0 ? '+' + won(-p.price) : won(p.price)}원</strong></span>
+      <span class="phone__go" style="margin-top:auto;margin-top:16px">조건 확인</span>
+    </div>
+  </a></li>`).join('');
+
+// 사은품 전체 보기
+const giftBtn = document.getElementById('giftToggle'), giftAll = document.getElementById('giftAll');
+giftBtn.addEventListener('click', () => {
+  const open = giftAll.classList.toggle('is-open');
+  giftBtn.setAttribute('aria-expanded', open);
+  giftBtn.textContent = open ? '접기' : '48종 전체 보기';
+  giftAll.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+});
+
+// 신청 폼 (화면 동작만 — 서버 연결은 개발자 담당)
+const phoneIn = document.getElementById('phone');
+phoneIn.addEventListener('input', () => {
+  const d = phoneIn.value.replace(/\D/g, '').slice(0, 11);
+  phoneIn.value = d.length < 4 ? d : d.length < 8 ? `${d.slice(0,3)}-${d.slice(3)}` : `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`;
+});
+document.getElementById('applyForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const nameOk = document.getElementById('name').value.trim().length > 0;
+  const phoneOk = /^01\d-\d{3,4}-\d{4}$/.test(phoneIn.value);
+  const agreeOk = document.getElementById('agree').checked;
+  document.getElementById('f-name').classList.toggle('is-err', !nameOk);
+  document.getElementById('f-phone').classList.toggle('is-err', !phoneOk);
+  document.getElementById('agreeErr').style.display = agreeOk ? 'none' : 'block';
+  if (!nameOk) return document.getElementById('name').focus();
+  if (!phoneOk) return phoneIn.focus();
+  if (!agreeOk) return document.getElementById('agree').focus();
+  // TODO: 실제 신청 API 연결 (기존 상담 저장 함수로 교체)
+  e.target.classList.add('is-done');
+});
+
+// 모바일 하단 버튼: 히어로를 지나면 보이고, 신청 구간에서는 숨김
+const dock = document.getElementById('dock');
+const heroEl = document.querySelector('.hero'), applyEl = document.getElementById('apply');
+let heroVisible = true, applyVisible = false;
+const sync = () => dock.classList.toggle('is-on', !heroVisible && !applyVisible);
+new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; sync(); }).observe(heroEl);
+new IntersectionObserver(([e]) => { applyVisible = e.isIntersecting; sync(); }).observe(applyEl);
+</script>
+</body>
+</html>
