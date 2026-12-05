@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사은품 섹션 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{
+  --navy:#0b1b2e;
+  --ink2:#4a5b6c;
+  --mint:#17e4bb;
+  --mint-hi:#3ff5d0;
+  --mint-deep:#0e9f84;
+  --mint-ink:#043b35;
+  --mint-tint:#eaf9f6;
+  --line:#e3eef0;
+  --card:#ffffff;
+  --red:#f23d3d;
+  --page:#f1fcf9;
+  --shadow:0 8px 24px rgba(11,43,70,.063);
+  --r:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--navy);background:#dfe7ea;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #0b1b2e;outline-offset:2px}
+
+/* ── 시안 도구줄 (실제 페이지에는 없음) ── */
+.tool{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;padding:10px 12px;background:#0b1b2e;color:#fff;font-size:13px}
+.seg{display:inline-flex;background:#1d3148;border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:#b9c8d6;padding:8px 14px;border-radius:8px;font-weight:600;min-height:36px}
+.seg button[aria-pressed="true"]{background:#fff;color:#0b1b2e}
+.tool b{font-weight:700;color:#8ff3de}
+@media (max-width:700px){.tool{position:static}}
+
+.stage-wrap{display:flex;justify-content:center;padding:20px 12px 60px}
+.stage{container-type:inline-size;width:100%;max-width:375px;background:var(--page);border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(11,27,46,.18);transition:max-width .25s}
+.stage.pc{max-width:1040px}
+
+/* 기존 섹션 자리표시 */
+.ghost{margin:0 20px;border:1.5px dashed #b7d3cf;border-radius:14px;padding:22px 12px;text-align:center;color:#7a9b96;font-size:13px;font-weight:600;background:rgba(255,255,255,.5)}
+.ghost.top{margin-top:24px}
+.ghost.bottom{margin-bottom:24px}
+
+/* ── 사은품 섹션 ── */
+.gift{padding:52px 0 36px}
+.gift h2{margin:0 0 26px;text-align:center;font-size:25px;line-height:1.3;letter-spacing:-.02em;font-weight:800}
+.gift h2 em{display:block;font-style:normal;color:var(--mint-deep)}
+.wrap{padding:0 16px}
+
+.group-label{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14px;font-weight:800;color:var(--navy)}
+.group-label::before{content:"";width:5px;height:16px;border-radius:3px;background:var(--mint)}
+.group-label.pay{margin-top:30px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;margin:0;padding:0}
+.rows{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+
+.card{position:relative;display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:10px 10px 14px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.card:active{transform:scale(.985)}
+.card[aria-pressed="true"]{border-color:var(--mint);box-shadow:0 0 0 3px rgba(23,228,187,.28),var(--shadow)}
+.thumb{display:grid;place-items:center;aspect-ratio:4/3;background:var(--mint-tint);border-radius:12px}
+.thumb svg{width:78%;height:auto}
+.tick{position:absolute;top:16px;right:16px;width:24px;height:24px;border-radius:50%;background:#fff;border:1.5px solid #c9dcdf;display:grid;place-items:center}
+.card[aria-pressed="true"] .tick{background:var(--mint);border-color:var(--mint)}
+.tick svg{width:14px;height:14px;opacity:0;stroke:var(--mint-ink)}
+.card[aria-pressed="true"] .tick svg{opacity:1}
+.name{margin:10px 2px 0;font-size:14.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
+.was{margin:4px 2px 0;font-size:12px;color:#8d9aa6;text-decoration:line-through}
+.price{margin:0 2px;font-size:24px;font-weight:800;color:var(--red);letter-spacing:-.02em;line-height:1.25}
+.price small{font-size:14px;font-weight:700}
+.price.pay{color:var(--navy)}
+.pill{display:inline-block;margin:6px 2px 0;padding:4px 9px;border-radius:99px;font-size:11.5px;font-weight:700}
+.pill.b{background:#e4efff;color:#2459c7}
+.pill.y{background:#fff1c2;color:#7d5200}
+.pill.p{background:#ffe5ee;color:#b81c55}
+
+/* 가로형(차액 결제) 카드 */
+.card.row{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;padding:10px 14px 10px 10px}
+.card.row .name{margin-top:0;min-height:0}
+.card.row .thumb{aspect-ratio:1/1}
+.card.row .tick{top:12px;right:12px}
+
+.note{margin:22px 2px 0;font-size:12px;color:#6f8290;line-height:1.5}
+
+/* CTA — 현재 랜딩의 민트 그라데이션 버튼과 동일 */
+.cta{margin-top:18px;width:100%;min-height:54px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--mint-hi),var(--mint));color:var(--mint-ink);font-weight:800;font-size:16.5px;box-shadow:0 8px 18px rgba(23,228,187,.32);transition:opacity .15s,filter .15s}
+.cta[disabled]{background:#d8e6e8;color:#7a8e96;box-shadow:none;cursor:default}
+.cta .sel{display:block;font-size:12.5px;font-weight:600;opacity:.8}
+
+/* ── 안 B : 스포트라이트 ── */
+.spot{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.spot>*{min-width:0}
+.feature{background:var(--card);border:1.5px solid var(--mint);border-radius:22px;box-shadow:0 0 0 3px rgba(23,228,187,.22),var(--shadow);padding:14px 14px 18px;text-align:center}
+.feature .thumb{aspect-ratio:16/10;border-radius:16px;position:relative}
+.feature .thumb svg{width:58%}
+.feature .badge{position:absolute;left:10px;top:10px}
+.feature .name{margin:14px 0 0;font-size:18px;min-height:0}
+.feature .was{margin-top:6px;font-size:13px}
+.feature .price{font-size:34px}
+.feature .pill{margin-top:8px;font-size:12.5px}
+.rail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 8px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:0 0 78px;scroll-snap-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:6px 6px 8px;text-align:center;font-size:11.5px;font-weight:700;line-height:1.25}
+.chip .thumb{aspect-ratio:1/1;border-radius:9px;margin-bottom:6px}
+.chip .thumb svg{width:84%}
+.chip[aria-pressed="true"]{border-color:var(--mint);box-shadow:0 0 0 3px rgba(23,228,187,.28)}
+.chip i{display:block;font-style:normal;font-size:10.5px;color:var(--red);margin-top:2px}
+.chip i.pay{color:#6f8290}
+
+/* ── PC (컨테이너 폭 기준) ── */
+@container (min-width:720px){
+  .gift{padding:84px 0 60px}
+  .gift h2{font-size:38px;margin-bottom:40px}
+  .gift h2 em{display:inline;margin-left:.3em}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:16px}
+  .rows{grid-template-columns:1fr 1fr;gap:16px}
+  .card{padding:14px 14px 18px}
+  .name{font-size:16px}
+  .price{font-size:28px}
+  .card.row{grid-template-columns:150px 1fr}
+  .cta{max-width:420px;display:block;margin:26px auto 0}
+  .note{text-align:center}
+  .ghost{margin:0 auto;max-width:932px}
+  .spot{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+  .feature{padding:20px 20px 26px;position:sticky;top:70px}
+  .feature .name{font-size:22px}
+  .feature .price{font-size:44px}
+  .rail{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;overflow:visible;margin:0;padding:0}
+  .chip{flex:none;padding:8px 8px 10px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="tool" role="toolbar" aria-label="시안 보기 설정">
+  <b>사은품 섹션 시안 · 임시 이미지·금액 샘플</b>
+  <div class="seg" role="group" aria-label="화면">
+    <button data-view="m" aria-pressed="true">모바일 375</button>
+    <button data-view="pc" aria-pressed="false">PC 1040</button>
+  </div>
+  <div class="seg" role="group" aria-label="안">
+    <button data-opt="A" aria-pressed="true">A · 등급 카드</button>
+    <button data-opt="B" aria-pressed="false">B · 스포트라이트</button>
+  </div>
+</div>
+
+<!-- 임시 이미지 (SVG 샘플). 실제 제품 사진으로 교체 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ff5d0"/><stop offset="1" stop-color="#3b7bff"/></linearGradient>
+    <symbol id="i-tv" viewBox="0 0 120 90"><rect x="10" y="10" width="100" height="58" rx="5" fill="#10263d"/><rect x="14" y="14" width="92" height="50" rx="2" fill="url(#scr)"/><path d="M40 78h40M60 68v10" stroke="#10263d" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="i-mon" viewBox="0 0 120 90"><rect x="16" y="8" width="88" height="54" rx="5" fill="#fff" stroke="#c9dcdf" stroke-width="3"/><rect x="21" y="13" width="78" height="44" rx="2" fill="url(#scr)"/><path d="M60 62v14M44 80h32" stroke="#9db3b8" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="i-pur" viewBox="0 0 120 90"><rect x="36" y="6" width="48" height="76" rx="14" fill="#fff" stroke="#c9dcdf" stroke-width="3"/><ellipse cx="60" cy="18" rx="17" ry="5" fill="#10263d"/><path d="M46 40h28M46 50h28M46 60h28" stroke="#bfe9e1" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="72" r="3" fill="#17e4bb"/></symbol>
+    <symbol id="i-vac" viewBox="0 0 120 90"><rect x="52" y="6" width="14" height="52" rx="7" fill="#10263d"/><rect x="54" y="26" width="10" height="18" rx="3" fill="#17e4bb"/><path d="M59 58v14" stroke="#9db3b8" stroke-width="5"/><rect x="34" y="72" width="52" height="10" rx="5" fill="#fff" stroke="#9db3b8" stroke-width="3"/></symbol>
+    <symbol id="i-wac" viewBox="0 0 120 90"><rect x="8" y="18" width="104" height="38" rx="10" fill="#fff" stroke="#c9dcdf" stroke-width="3"/><path d="M20 46h80" stroke="#10263d" stroke-width="5" stroke-linecap="round"/><circle cx="98" cy="28" r="2.5" fill="#17e4bb"/><path d="M34 68q6 8 0 14M60 68q6 8 0 14M86 68q6 8 0 14" stroke="#9fe9da" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-rob" viewBox="0 0 120 90"><ellipse cx="60" cy="70" rx="38" ry="6" fill="#d3e7e9"/><circle cx="60" cy="42" r="32" fill="#fff" stroke="#c9dcdf" stroke-width="3"/><circle cx="60" cy="42" r="20" fill="#10263d"/><circle cx="60" cy="42" r="7" fill="#17e4bb"/></symbol>
+    <symbol id="i-sac" viewBox="0 0 120 90"><rect x="40" y="2" width="40" height="84" rx="12" fill="#fff" stroke="#c9dcdf" stroke-width="3"/><circle cx="60" cy="26" r="12" fill="#eaf9f6" stroke="#9db3b8" stroke-width="2.5"/><circle cx="60" cy="58" r="12" fill="#eaf9f6" stroke="#9db3b8" stroke-width="2.5"/><circle cx="60" cy="26" r="4" fill="#17e4bb"/><circle cx="60" cy="58" r="4" fill="#17e4bb"/></symbol>
+    <symbol id="i-wsh" viewBox="0 0 120 90"><rect x="22" y="6" width="76" height="80" rx="10" fill="#fff" stroke="#c9dcdf" stroke-width="3"/><path d="M30 18h22" stroke="#9db3b8" stroke-width="4" stroke-linecap="round"/><circle cx="85" cy="18" r="3.5" fill="#17e4bb"/><circle cx="60" cy="54" r="22" fill="#10263d"/><circle cx="60" cy="54" r="15" fill="#3b7bff" opacity=".55"/></symbol>
+    <symbol id="i-ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="ghost top">추천 요금제 (기존 섹션)</div>
+
+    <section class="gift" aria-labelledby="gift-h">
+      <h2 id="gift-h">가입하면 골라 받는<em>사은품</em></h2>
+      <div class="wrap">
+
+        <!-- 안 A -->
+        <div id="optA">
+          <p class="group-label">무료로 받기</p>
+          <ul class="grid" id="freeGrid"></ul>
+          <p class="group-label pay">더 큰 가전은 차액만 내고 받기</p>
+          <ul class="rows" id="payRows"></ul>
+        </div>
+
+        <!-- 안 B -->
+        <div id="optB" hidden>
+          <div class="spot">
+            <div class="feature" id="feature" aria-live="polite"></div>
+            <div>
+              <p class="group-label">다른 사은품 보기</p>
+              <div class="rail" id="rail"></div>
+            </div>
+          </div>
+        </div>
+
+        <button class="cta" id="cta" type="button" disabled>사은품을 골라주세요</button>
+        <p class="note">*가입 상품·통신사에 따라 제공되는 사은품이 달라질 수 있습니다.</p>
+      </div>
+    </section>
+
+    <div class="ghost bottom">150% 보상 약속 (기존 섹션)</div>
+  </div>
+</div>
+
+<script>
+// 샘플 데이터 — 실제 상품·금액으로 교체 (금액은 모두 임시)
+const GIFTS = [
+  {id:1, icon:'tv',  name:'UHD TV 43인치',        was:520000,  price:0,      tag:'인터넷+TV 가입 시', tone:'b'},
+  {id:2, icon:'mon', name:'스마트 모니터 32인치',  was:480000,  price:0,      tag:'현금 대신 선택',   tone:'y'},
+  {id:3, icon:'pur', name:'공기청정기 19평',       was:390000,  price:0,      tag:'현금 대신 선택',   tone:'y'},
+  {id:4, icon:'vac', name:'무선 청소기',           was:450000,  price:0,      tag:'인터넷+TV 가입 시', tone:'b'},
+  {id:5, icon:'wac', name:'벽걸이 에어컨 6평',     was:580000,  price:0,      tag:'현금 대신 선택',   tone:'y'},
+  {id:6, icon:'rob', name:'로봇 청소기',           was:420000,  price:0,      tag:'현금 대신 선택',   tone:'y'},
+  {id:7, icon:'sac', name:'스탠드 에어컨 19평',    was:1900000, price:620000, tag:'차액 결제',        tone:'p', pay:true},
+  {id:8, icon:'wsh', name:'드럼 세탁기 9kg',       was:1100000, price:380000, tag:'차액 결제',        tone:'p', pay:true},
+];
+const won = n => n.toLocaleString('ko-KR');
+const svg = k => `<svg viewBox="0 0 120 90" aria-hidden="true"><use href="#i-${k}"/></svg>`;
+const priceHTML = g => g.pay ? `<p class="price pay">${won(g.price)}<small>원</small></p>` : `<p class="price">0<small>원</small></p>`;
+const tick = `<span class="tick"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-ck"/></svg></span>`;
+
+let sel = null;
+const $ = s => document.querySelector(s);
+
+function card(g, row){
+  return `<li><button type="button" class="card${row?' row':''}" data-id="${g.id}" aria-pressed="false">
+    ${tick}
+    <div class="thumb">${svg(g.icon)}</div>
+    <div>
+      <p class="name">${g.name}</p>
+      <p class="was">정가 ${won(g.was)}원</p>
+      ${priceHTML(g)}
+      <span class="pill ${g.tone}">${g.tag}</span>
+    </div></button></li>`;
+}
+function renderA(){
+  $('#freeGrid').innerHTML = GIFTS.filter(g=>!g.pay).map(g=>card(g,false)).join('');
+  $('#payRows').innerHTML  = GIFTS.filter(g=>g.pay).map(g=>card(g,true)).join('');
+}
+function renderB(){
+  $('#rail').innerHTML = GIFTS.map(g=>`<button type="button" class="chip" data-id="${g.id}" aria-pressed="false">
+    <div class="thumb">${svg(g.icon)}</div>${g.name.replace(/ \d.*$/,'')}<i class="${g.pay?'pay':''}">${g.pay?'차액 결제':'0원'}</i></button>`).join('');
+  paintFeature();
+}
+function paintFeature(){
+  const g = GIFTS.find(x=>x.id===(sel||1));
+  $('#feature').innerHTML = `<div class="thumb">${svg(g.icon)}</div>
+    <p class="name">${g.name}</p><p class="was">정가 ${won(g.was)}원</p>${priceHTML(g)}<span class="pill ${g.tone}">${g.tag}</span>`;
+}
+function sync(){
+  document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.id===sel)));
+  const cta = $('#cta');
+  if(sel){ const g = GIFTS.find(x=>x.id===sel); cta.disabled=false; cta.innerHTML = `<span class="sel">${g.name}</span>이 사은품으로 상담 신청`; }
+  else { cta.disabled=true; cta.textContent='사은품을 골라주세요'; }
+  paintFeature();
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-id]');
+  if(b){ sel = (sel===+b.dataset.id && b.classList.contains('card')) ? null : +b.dataset.id; sync(); }
+  const v = e.target.closest('[data-view]');
+  if(v){ $('#stage').classList.toggle('pc', v.dataset.view==='pc'); document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed', String(x===v))); }
+  const o = e.target.closest('[data-opt]');
+  if(o){ $('#optA').hidden = o.dataset.opt!=='A'; $('#optB').hidden = o.dataset.opt!=='B'; document.querySelectorAll('[data-opt]').forEach(x=>x.setAttribute('aria-pressed', String(x===o))); }
+});
+renderA(); renderB(); sync();
+</script>
+</body>
+</html>
