@@ -187,30 +187,11 @@ section{position:relative}
 .stat span{font-size:14px;color:#AFC0D8;margin-top:6px;display:block}
 @media (max-width:640px){.stats{grid-template-columns:1fr}.trust{padding:110px 0}}
 
-/* ===== 6. 월 요금 계산 ===== */
-.calc{padding:150px 0;background:var(--paper)}
-.calc-card{background:var(--navy);color:#fff;border-radius:32px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:1.1fr .9fr;gap:40px;margin-top:50px}
-@media (max-width:860px){.calc-card{grid-template-columns:1fr}.calc{padding:110px 0}}
-.field + .field{margin-top:30px}
-.field-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-.field-top label,.field-top span:first-child{font-weight:700;font-size:15px}
-.field-top output{font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--mint) var(--p,50%),rgba(255,255,255,.15) var(--p,50%));outline-offset:8px}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(23,199,154,.35);cursor:grab}
-input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px rgba(23,199,154,.35)}
+/* ===== 선택 버튼 묶음 (신청서 고객 유형) ===== */
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:rgba(255,255,255,.08);border-radius:14px;padding:4px;position:relative}
 .seg button{height:44px;border-radius:10px;font-weight:700;font-size:15px;color:#AFC0D8;position:relative;z-index:1;transition:color .25s}
 .seg button[aria-pressed=true]{color:var(--navy)}
 .seg .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:10px;background:var(--mint);transition:transform .35s var(--ease),width .35s var(--ease)}
-.result{background:rgba(255,255,255,.06);border-radius:24px;padding:30px;display:flex;flex-direction:column;justify-content:center;text-align:center}
-.result .lbl{font-size:15px;color:#AFC0D8;font-weight:600}
-.result .big{font-size:clamp(52px,7vw,80px);font-weight:900;letter-spacing:-.05em;line-height:1.1;margin:8px 0;font-variant-numeric:tabular-nums}
-.result .big small{font-size:.32em;font-weight:700;letter-spacing:0;margin-left:4px}
-.result .note{font-size:13px;color:#8C9CB5}
-.result .btn{margin-top:24px;justify-content:center}
-.bars{display:flex;align-items:flex-end;gap:6px;height:70px;margin:18px auto 0;width:min(240px,100%)}
-.bars i{flex:1;border-radius:4px 4px 0 0;background:rgba(255,255,255,.14);transition:height .5s var(--ease),background .3s}
-.bars i.on{background:var(--mint)}
 
 /* ===== 7. 부가 서비스 (고정 + 사방으로 퍼짐) ===== */
 .svc{height:100vh;height:100svh;overflow:hidden;background:#fff}
@@ -341,7 +322,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   <div class="wrap">
     <a href="#top" class="logo" aria-label="싹딜 장기렌트 처음으로"><span class="logo-dot"></span>싹딜 장기렌트</a>
     <nav class="nav" aria-label="구간 이동">
-      <a href="#compare">견적 비교</a><a href="#stock">즉시 출고</a><a href="#calc">월 요금 계산</a><a href="#review">이용 후기</a><a href="#faq">자주 묻는 질문</a>
+      <a href="#compare">견적 비교</a><a href="#stock">즉시 출고</a><a href="#review">이용 후기</a><a href="#faq">자주 묻는 질문</a>
     </nav>
     <a href="#cta" class="head-cta">무료 견적</a>
   </div>
@@ -364,7 +345,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     <h1><span class="ln"><span>새 차는</span></span><span class="ln"><span>사지 말고</span></span><span class="ln"><span>타세요.</span></span></h1>
     <div class="intro-actions">
       <a href="#cta" class="btn btn-mint">무료 견적 받기</a>
-      <a href="#calc" class="btn btn-line">월 요금 계산</a>
+      <a href="#compare" class="btn btn-line">견적 비교 보기</a>
     </div>
   </div>
   <div class="intro-lines" aria-hidden="true">
@@ -462,50 +443,6 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       <div class="stat"><b data-count="12" data-suffix="분">0</b><span>평균 첫 답변</span></div>
       <div class="stat"><b data-count="4.9" data-dec="1" data-suffix="점">0</b><span>상담 만족도</span></div>
       <div class="stat"><b data-count="38" data-suffix="곳">0</b><span>제휴 렌트사</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 6. 월 요금 계산 -->
-<section class="calc" id="calc" data-head="light">
-  <div class="wrap">
-    <div class="reveal" style="text-align:center">
-      <p class="kicker">월 요금 계산</p>
-      <h2 class="h2">내 월 요금,<br>미리 알아보세요.</h2>
-    </div>
-    <div class="calc-card">
-      <div>
-        <div class="field">
-          <div class="field-top"><label for="price">차량 가격</label><output id="priceOut">4,000만원</output></div>
-          <input type="range" id="price" min="2000" max="9000" step="100" value="4000">
-        </div>
-        <div class="field">
-          <div class="field-top"><span>계약 기간</span><output id="termOut">48개월</output></div>
-          <div class="seg" id="termSeg" role="group" aria-label="계약 기간">
-            <span class="pill"></span>
-            <button type="button" data-v="36" aria-pressed="false">36개월</button>
-            <button type="button" data-v="48" aria-pressed="true">48개월</button>
-            <button type="button" data-v="60" aria-pressed="false">60개월</button>
-          </div>
-        </div>
-        <div class="field">
-          <div class="field-top"><span>보증금</span><output id="depOut">0%</output></div>
-          <div class="seg" id="depSeg" role="group" aria-label="보증금 비율">
-            <span class="pill"></span>
-            <button type="button" data-v="0" aria-pressed="true">없음</button>
-            <button type="button" data-v="10" aria-pressed="false">10%</button>
-            <button type="button" data-v="20" aria-pressed="false">20%</button>
-            <button type="button" data-v="30" aria-pressed="false">30%</button>
-          </div>
-        </div>
-      </div>
-      <div class="result" aria-live="polite">
-        <span class="lbl">예상 월 대여료</span>
-        <div class="big"><span id="monthly">0</span><small>만원</small></div>
-        <span class="note">보험·자동차세·정비 포함 예시 금액</span>
-        <div class="bars" id="bars" aria-hidden="true"></div>
-        <a href="#cta" class="btn btn-mint">이 조건으로 견적 받기</a>
-      </div>
     </div>
   </div>
 </section>
@@ -624,7 +561,7 @@ const REVIEWS = [
   {r:5.0, txt:"견적이 다섯 곳에서 왔는데 같은 조건으로 정리돼 있어서 비교가 정말 쉬웠어요. 제일 싼 곳으로 바로 진행했습니다.", car:"중형 SUV", who:"김*현", kind:"개인", s:"suv"},
   {r:5.0, txt:"법인 차량 두 대를 한 번에 문의했는데 비용 처리 서류까지 챙겨 주셔서 따로 신경 쓸 게 없었어요.", car:"준대형 세단", who:"(주)한*물산", kind:"법인", s:"sedan"},
   {r:4.8, txt:"즉시 출고 차량이라 계약하고 나흘 만에 받았어요. 탁송으로 집 앞까지 와서 편했습니다.", car:"전기 SUV", who:"이*아", kind:"개인", s:"suv"},
-  {r:5.0, txt:"보증금 없이 시작할 수 있는지 몰랐는데 계산기로 미리 보고 상담받으니 설명이 금방 이해됐어요.", car:"대형 RV", who:"박*준", kind:"개인사업자", s:"van"},
+  {r:5.0, txt:"보증금 없이 시작할 수 있는지 몰랐는데 상담에서 조건별 월 요금을 비교해 주셔서 금방 이해됐어요.", car:"대형 RV", who:"박*준", kind:"개인사업자", s:"van"},
   {r:4.9, txt:"영업 전화가 안 와서 좋았어요. 궁금한 건 앱 대화로 물어보면 바로 답이 와서 부담이 없었습니다.", car:"준중형 세단", who:"최*린", kind:"개인", s:"sedan"}
 ];
 const FAQ = [
@@ -833,41 +770,14 @@ if(motion){
   onView($("#trust .badge"), ()=>{ burst(); countUp(); }, null, .6);
 })();
 
-/* ===== 6. 월 요금 계산 (예시 공식) ===== */
-(()=>{
-  const price = $("#price"), bars = $("#bars"), mOut = $("#monthly");
-  let term = 48, dep = 0, shown = 0, raf;
-  bars.innerHTML = [36,48,60].map(()=>"<i></i>").join("");
-  const calc = (P,n,d)=>{ // P 만원, n 개월, d 보증금%
-    const resid = {36:.52,48:.44,60:.36}[n];        // 만기 잔존가치(예시)
-    const base = (P*(1-d/100) - P*resid)/n;          // 감가분
-    const fin = P*.0036;                              // 금융 비용(예시)
-    const care = 7 + P*.0012;                         // 보험·세금·정비(예시)
-    return Math.max(15, base + fin + care);
-  };
-  function seg(id,cb){
-    const s = $(id), pill = $(".pill",s), btns = $$("button",s);
-    const place = ()=>{ const on = btns.find(b=>b.getAttribute("aria-pressed")==="true"); pill.style.width = on.offsetWidth+"px"; pill.style.transform = `translateX(${on.offsetLeft-4}px)`; };
-    btns.forEach(b=>b.addEventListener("click",()=>{ btns.forEach(x=>x.setAttribute("aria-pressed",x===b)); place(); cb&&cb(b.dataset.v); }));
-    addEventListener("resize",place); place(); return place;
-  }
-  function update(){
-    const P = +price.value;
-    price.style.setProperty("--p", ((P-price.min)/(price.max-price.min)*100)+"%");
-    $("#priceOut").textContent = won(P)+"만원"; $("#termOut").textContent = term+"개월"; $("#depOut").textContent = dep+"%";
-    const target = Math.round(calc(P,term,dep));
-    const from = shown, t0 = performance.now(); cancelAnimationFrame(raf);
-    const f = t=>{ const p = reduce?1:Math.min(1,(t-t0)/450); shown = Math.round(from+(target-from)*(1-Math.pow(1-p,3))); mOut.textContent = won(shown); if(p<1) raf=requestAnimationFrame(f); };
-    raf = requestAnimationFrame(f);
-    const vals = [36,48,60].map(n=>calc(P,n,dep)), max = Math.max(...vals);
-    $$("i",bars).forEach((b,i)=>{ b.style.height = (vals[i]/max*100)+"%"; b.classList.toggle("on",[36,48,60][i]===term); });
-  }
-  price.addEventListener("input",update);
-  seg("#termSeg",v=>{term=+v;update();});
-  seg("#depSeg",v=>{dep=+v;update();});
-  window.__typeSeg = seg("#typeSeg");
-  update();
-})();
+/* ===== 선택 버튼 묶음 (신청서 고객 유형) ===== */
+function seg(id,cb){
+  const s = $(id), pill = $(".pill",s), btns = $$("button",s);
+  const place = ()=>{ const on = btns.find(b=>b.getAttribute("aria-pressed")==="true"); pill.style.width = on.offsetWidth+"px"; pill.style.transform = `translateX(${on.offsetLeft-4}px)`; };
+  btns.forEach(b=>b.addEventListener("click",()=>{ btns.forEach(x=>x.setAttribute("aria-pressed",x===b)); place(); cb&&cb(b.dataset.v); }));
+  addEventListener("resize",place); place(); return place;
+}
+window.__typeSeg = seg("#typeSeg");
 
 /* ===== 7. 서비스 칩 + 마우스 따라 살짝 움직임 ===== */
 (()=>{
