@@ -201,11 +201,16 @@ section{position:relative}
 .chip.lg .ic{width:44px;height:44px;font-size:22px;background:#E4F8F1}
 @media (max-width:640px){.chip-in{font-size:13px;padding:8px 12px 8px 8px}.chip-in .ic{width:28px;height:28px;font-size:14px}.chip.lg .chip-in{font-size:14px;padding:10px 14px 10px 10px}.chip.lg .ic{width:32px;height:32px;font-size:16px}}
 
-/* ===== 8. 후기 (카드 더미 넘기기) ===== */
+/* ===== 8. 후기 (한 줄 자동 흐름) ===== */
 .review{padding:150px 0;background:var(--navy);color:#fff;overflow:hidden}
-.stack{position:relative;width:min(100%,420px);height:330px;margin-inline:auto;touch-action:pan-y}
-.rcard{position:absolute;inset:0;border-radius:28px;background:#fff;color:var(--ink);padding:28px;display:flex;flex-direction:column;box-shadow:0 30px 50px -30px rgba(0,0,0,.6);transition:transform .55s var(--ease),opacity .45s;user-select:none;cursor:grab}
-.rcard.drag{transition:none;cursor:grabbing}
+.marquee{overflow:hidden;padding:10px 0 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-track{display:flex;gap:24px;width:max-content;align-items:flex-start;animation:mq 80s linear infinite}
+.marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 12px))}}
+.rcard{flex:0 0 320px;height:250px;border-radius:24px;background:#fff;color:var(--ink);padding:24px;display:flex;flex-direction:column;box-shadow:0 30px 50px -30px rgba(0,0,0,.6)}
+.rcard:nth-child(even){margin-top:40px}
+@media (max-width:640px){.rcard{flex-basis:270px;height:240px;padding:20px}.rcard:nth-child(even){margin-top:24px}.mq-track{gap:16px;animation-duration:70s}@keyframes mq{to{transform:translateX(calc(-50% - 8px))}}}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.mq-track{animation:none}}
 .stars{display:flex;gap:2px;color:#FFB627;font-size:17px;align-items:center}
 .stars b{color:var(--ink);font-size:15px;margin-left:6px}
 .rcard p{margin:16px 0;font-size:16px;line-height:1.65;flex:1;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
@@ -456,9 +461,8 @@ section{position:relative}
       <p class="kicker">이용 후기</p>
       <h2 class="h2">먼저 타 본 분들의<br>이야기.</h2>
     </div>
-    <div class="stack" id="stack" aria-roledescription="후기 넘기기" aria-label="이용 후기"></div>
-    <div class="dots" id="dots" aria-hidden="true"></div>
   </div>
+  <div class="marquee" aria-label="이용 후기"><div class="mq-track" id="mqTrack"></div></div>
 </section>
 
 <!-- 9. 자주 묻는 질문 -->
@@ -774,42 +778,15 @@ window.__typeSeg = seg("#typeSeg");
   });
 })();
 
-/* ===== 8. 후기 카드 더미 ===== */
+/* ===== 8. 후기 한 줄 자동 흐름 (같은 목록을 두 번 이어 붙여 끊김 없이 반복) ===== */
 (()=>{
-  const stack = $("#stack"), dots = $("#dots");
-  stack.innerHTML = REVIEWS.map(r=>`<article class="rcard">
+  const card = (r,dup)=>`<article class="rcard"${dup?' aria-hidden="true"':''}>
       <div class="stars" aria-label="별점 ${r.r}">★★★★★<b>${r.r.toFixed(1)}</b></div>
       <p>${r.txt}</p>
       <div class="rmeta">${carSvg(r.s)}<div><b>${r.car}</b><span>${r.who}</span></div><em>${r.kind}</em></div>
-    </article>`).join("");
-  dots.innerHTML = REVIEWS.map(()=>"<i></i>").join("");
-  const cards = $$(".rcard",stack); let order = cards.map((_,i)=>i), timer = null;
-  function layout(){
-    order.forEach((ci,pos)=>{ const c = cards[ci];
-      c.style.zIndex = 10-pos;
-      c.style.opacity = pos>2?0:1;
-      const sh = innerWidth<641?10:22;
-      c.style.transform = `translateX(${pos*sh}px) rotate(${pos*(sh/5.5)}deg) scale(${1-pos*.05})`;
-      c.setAttribute("aria-hidden", pos!==0);
-    });
-    $$("i",dots).forEach((d,i)=>d.classList.toggle("on",i===order[0]));
-  }
-  function next(dir=-1){
-    const top = cards[order[0]];
-    top.style.transform = `translateX(${dir*140}%) rotate(${dir*18}deg)`; top.style.opacity = 0;
-    setTimeout(()=>{ order.push(order.shift()); layout(); }, 300);
-  }
-  // 끌어서 넘기기
-  let sx = null, dx = 0;
-  stack.addEventListener("pointerdown",e=>{ const c = cards[order[0]]; if(!c.contains(e.target)) return; sx = e.clientX; dx = 0; c.classList.add("drag"); c.setPointerCapture(e.pointerId); stop(); });
-  stack.addEventListener("pointermove",e=>{ if(sx===null) return; dx = e.clientX - sx; cards[order[0]].style.transform = `translateX(${dx}px) rotate(${dx/18}deg)`; });
-  const end = ()=>{ if(sx===null) return; const c = cards[order[0]]; c.classList.remove("drag"); sx = null;
-    if(Math.abs(dx)>80) next(dx<0?-1:1); else layout(); start(); };
-  stack.addEventListener("pointerup",end); stack.addEventListener("pointercancel",end);
-  const start = ()=>{ if(!reduce && !timer) timer = setInterval(()=>next(-1),4000); };
-  const stop = ()=>{ clearInterval(timer); timer = null; };
-  layout();
-  onView($("#review"), start, stop, .4);
+    </article>`;
+  const set = reduce ? REVIEWS : REVIEWS.concat(REVIEWS); // 넓은 화면에서도 빈 곳 없게 한 세트를 길게
+  $("#mqTrack").innerHTML = set.map((r,i)=>card(r,i>=REVIEWS.length)).join("") + (reduce ? "" : set.map(r=>card(r,true)).join(""));
 })();
 
 /* ===== 9. 자주 묻는 질문 ===== */
