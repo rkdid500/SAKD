@@ -208,8 +208,8 @@ section{position:relative}
 .marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(calc(-50% - 12px))}}
 .rcard{flex:0 0 320px;height:250px;border-radius:24px;background:#fff;color:var(--ink);padding:24px;display:flex;flex-direction:column;box-shadow:0 30px 50px -30px rgba(0,0,0,.6)}
-.rcard:nth-child(even){margin-top:40px}
-@media (max-width:640px){.rcard{flex-basis:270px;height:240px;padding:20px}.rcard:nth-child(even){margin-top:24px}.mq-track{gap:16px;animation-duration:70s}@keyframes mq{to{transform:translateX(calc(-50% - 8px))}}}
+
+@media (max-width:640px){.rcard{flex-basis:270px;height:240px;padding:20px}.mq-track{gap:16px;animation-duration:70s}@keyframes mq{to{transform:translateX(calc(-50% - 8px))}}}
 @media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.mq-track{animation:none}}
 .stars{display:flex;gap:2px;color:#FFB627;font-size:17px;align-items:center}
 .stars b{color:var(--ink);font-size:15px;margin-left:6px}
