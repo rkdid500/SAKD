@@ -255,6 +255,12 @@ section{position:relative}
 .stat{border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px 12px}
 .stat b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stat span{font-size:14px;color:#AFC0D8;margin-top:6px;display:block}
+@media (min-width:861px){ /* PC: 숫자 칸을 위로 당기고 크게 */
+  .stats{max-width:1040px;gap:20px;margin-top:80px}
+  .stat{padding:44px 16px;border-radius:28px}
+  .stat b{font-size:64px}
+  .stat span{font-size:17px;margin-top:10px}
+}
 @media (max-width:640px){.stats{grid-template-columns:1fr}.trust{padding:110px 0}}
 
 /* ===== 선택 버튼 묶음 (신청서 고객 유형) ===== */
