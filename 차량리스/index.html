@@ -66,14 +66,12 @@ section{position:relative}
 /* ===== 1. 첫 화면 (고정 + 스크롤로 장면 전환) ===== */
 .intro{height:100vh;height:100svh;overflow:hidden;background:var(--night);color:#fff}
 .intro-bg{position:absolute;inset:0;display:grid;place-items:center}
-.intro-glow{position:absolute;width:120vmax;height:120vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(13,221,217,.22),rgba(13,221,217,0) 70%);top:50%;left:50%;translate:-50% -30%}
-.road{position:absolute;left:0;right:0;bottom:8%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25) 20%,rgba(255,255,255,.25) 80%,transparent)}
-.road::after{content:"";position:absolute;inset:-1px 0;background:repeating-linear-gradient(90deg,rgba(13,221,217,.9) 0 46px,transparent 46px 120px);animation:road 1.6s linear infinite;mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
-@keyframes road{to{background-position:-120px 0}}
-.intro-car{position:absolute;bottom:calc(8% - 4px);left:50%;width:min(78vw,760px,75vh);translate:-50% 0;color:#E9EEF5;transform-origin:50% 90%}
-.intro-car .car-shine{animation:shine 4.5s var(--ease) infinite}
-@keyframes shine{0%,30%{transform:translateX(-120%)}70%,100%{transform:translateX(120%)}}
-@media (max-width:640px){.intro-car{width:96vw;bottom:calc(24% - 4px)}.road{bottom:24%}.intro-title{padding-top:max(16vh,110px)}}
+.intro-glow{position:absolute;width:120vmax;height:120vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(13,221,217,.08),rgba(13,221,217,0) 70%);top:50%;left:50%;translate:-50% -30%}
+/* 첫 화면 실사 차량 + 도로 (Higgsfield 생성 이미지) */
+.intro-carwrap{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.intro-car{flex:none;height:min(80%,56vw);width:auto;max-width:none;transform-origin:50% 78%;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 18%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 18%,#000 86%,transparent);mask-composite:intersect}
+@media (max-width:640px){.intro-carwrap{padding-bottom:28%}.intro-car{height:auto;width:150vw}.intro-title{padding-top:max(16vh,110px)}}
 .intro-shade{position:absolute;inset:0;background:rgba(5,6,7,.82);opacity:0}
 .intro-title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;padding-top:max(14vh,96px);text-align:center}
 .intro-title h1{font-size:clamp(44px,min(9.2vw,11vh),128px);line-height:1.02;font-weight:900;letter-spacing:-.055em}
@@ -433,11 +431,7 @@ section{position:relative}
 <section class="intro" id="intro" data-head="dark">
   <div class="intro-bg">
     <div class="intro-glow"></div>
-    <div class="road"></div>
-    <svg class="intro-car" viewBox="0 0 400 160" role="img" aria-label="가상 SUV 차량">
-      <use href="#suv"/>
-      <g clip-path="url(#suvClip)"><rect class="car-shine" x="0" y="0" width="160" height="160" fill="url(#shineGrad)"/></g>
-    </svg>
+    <div class="intro-carwrap"><img class="intro-car" src="img/hero-car.webp" width="2200" height="1232" alt="도로 위의 흰색 전기 SUV" fetchpriority="high" decoding="async"></div>
   </div>
   <div class="intro-shade"></div>
   <div class="intro-title">
