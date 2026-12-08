@@ -255,11 +255,17 @@ section{position:relative}
 .stat{border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px 12px}
 .stat b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stat span{font-size:14px;color:#AFC0D8;margin-top:6px;display:block}
-@media (min-width:861px){ /* PC: 숫자 칸을 위로 당기고 크게 */
-  .stats{max-width:1040px;gap:20px;margin-top:80px}
-  .stat{padding:44px 16px;border-radius:28px}
-  .stat b{font-size:64px}
-  .stat span{font-size:17px;margin-top:10px}
+@media (min-width:861px){ /* PC: 검증 카드는 크게, 숫자 칸은 적당히 */
+  .vcard{max-width:700px;padding:18px;gap:12px;border-radius:32px}
+  .vrow{height:84px;padding:0 30px;gap:20px;font-size:23px;border-radius:22px}
+  .vrow i{width:38px;height:38px}
+  .vrow i svg{width:21px;height:21px}
+  .vrow small{font-size:17px}
+  .badge{width:176px;height:176px;right:-70px;bottom:-74px}
+  .stats{max-width:960px;gap:18px;margin-top:96px}
+  .stat{padding:36px 16px;border-radius:26px}
+  .stat b{font-size:54px}
+  .stat span{font-size:16px;margin-top:8px}
 }
 @media (max-width:640px){.stats{grid-template-columns:1fr}.trust{padding:110px 0}}
 
