@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>간편 신청 구간 시안 비교</title>
+<style>
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+:root{--navy:#0A1230;--blue:#3D6BFF;--hl:#5B8CFF;--ink:#121C2C;--sub:#5A6577;--line:#E2E7EE;--tint:#E8EEFF;--blue-ink:#2B4FD8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard",system-ui,sans-serif;background:#F3F6FB;color:var(--ink);padding:56px 20px 80px}
+h1{text-align:center;font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.02em}
+.grid{max-width:1440px;margin:44px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media (max-width:1240px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.opt{background:#fff;border-radius:24px;padding:24px 20px 28px;box-shadow:0 20px 40px -30px rgba(10,18,48,.5);display:flex;flex-direction:column;align-items:center;text-align:center}
+.tag{align-self:flex-start;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;margin-bottom:22px}
+.tag b{width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:15px}
+.tag em{font-style:normal;font-size:12px;padding:3px 8px;border-radius:7px;background:var(--tint);color:var(--blue-ink)}
+.copy{margin-top:26px}
+.copy .k{font-size:13px;font-weight:700;color:var(--blue-ink)}
+.copy h2{font-size:22px;font-weight:900;line-height:1.3;letter-spacing:-.02em;margin-top:8px}
+.copy p{font-size:14px;color:var(--sub);line-height:1.6;margin-top:10px}
+
+/* 휴대폰 틀 */
+.phone{position:relative;width:250px;height:500px;border-radius:40px;background:var(--navy);padding:10px;box-shadow:0 40px 60px -30px rgba(10,18,48,.55)}
+.scr{position:relative;width:100%;height:100%;border-radius:31px;background:#fff;overflow:hidden;text-align:left}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:76px;height:20px;border-radius:12px;background:var(--navy);z-index:5}
+.pad{position:absolute;inset:44px 16px 16px;display:flex;flex-direction:column}
+.ttl{font-size:17px;font-weight:800;line-height:1.35}
+.small{font-size:11px;font-weight:700;color:var(--blue-ink);margin-bottom:6px}
+.fade{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.fade.on{opacity:1;transform:none}
+
+/* A: 신청서 */
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:12px}
+.chips span{height:30px;border-radius:9px;border:1px solid var(--line);font-size:11px;font-weight:700;display:grid;place-items:center;color:var(--sub);transition:all .25s}
+.chips span.on{border-color:var(--blue);background:var(--tint);color:var(--blue-ink)}
+.fld{margin-top:12px}
+.fld label{font-size:11px;font-weight:700;color:var(--sub)}
+.fld div{margin-top:5px;height:36px;border-radius:10px;border:1px solid var(--line);padding:0 12px;display:flex;align-items:center;font-size:13px;font-weight:600;transition:border-color .2s}
+.fld div.focus{border-color:var(--blue)}
+.fld div:empty::before{content:attr(data-ph);color:#AAB3C2;font-weight:400}
+.agr{display:flex;gap:7px;align-items:center;margin-top:12px;font-size:11px;color:var(--sub)}
+.agr i{width:16px;height:16px;border-radius:5px;border:1.5px solid #C3CAD5;display:grid;place-items:center;transition:all .2s}
+.agr i.on{background:var(--blue);border-color:var(--blue)}
+.agr i.on::after{content:"";width:7px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translateY(-1px)}
+.cta{margin-top:auto;height:44px;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;transition:transform .15s}
+.cta.press{transform:scale(.95)}
+.layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .4s;z-index:4}
+.layer.on{opacity:1}
+.done{background:#fff}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--blue);display:grid;place-items:center;transform:scale(.4);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.done.on .ok{transform:scale(1)}
+.done .ok::after{content:"";width:22px;height:11px;border:4px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(2px,-3px)}
+.done b{font-size:17px;font-weight:800}
+.done span{font-size:12px;color:var(--sub)}
+.call{background:linear-gradient(180deg,#0A1230,#1B2A6B);color:#fff}
+.call .av{width:72px;height:72px;border-radius:50%;background:var(--tint);display:grid;place-items:center;color:var(--blue-ink);font-weight:900;font-size:22px;animation:ring 1.2s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(91,140,255,.6)}100%{box-shadow:0 0 0 22px rgba(91,140,255,0)}}
+.call small{font-size:12px;opacity:.7}
+.call b{font-size:19px}
+.call .btns{display:flex;gap:46px;margin-top:70px}
+.call .btns i{width:52px;height:52px;border-radius:50%;background:#E04B6A}
+.call .btns i+i{background:var(--blue)}
+
+/* B: 비교 */
+.cond{margin-top:10px;font-size:12px;color:var(--sub)}
+.rows{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.row{display:flex;align-items:center;gap:9px;padding:10px;border-radius:12px;border:1px solid var(--line);font-size:12px;font-weight:700}
+.row i{width:24px;height:24px;border-radius:7px;background:var(--c)}
+.row s{margin-left:auto;text-decoration:none;filter:blur(4px);color:var(--ink);font-size:13px}
+.lock{margin-top:12px;padding:10px;border-radius:12px;background:var(--tint);color:var(--blue-ink);font-size:11px;font-weight:700;text-align:center}
+.cta.pulse{animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,107,255,.55)}100%{box-shadow:0 0 0 14px rgba(61,107,255,0)}}
+
+/* C: 대화 */
+.chat{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.who{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.who i{width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--blue-ink);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:12px}
+.who b{font-size:13px}.who span{display:block;font-size:10px;color:var(--sub);font-weight:400}
+.bub{max-width:82%;padding:9px 12px;border-radius:14px;font-size:12px;line-height:1.5}
+.bub.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.bub.them{align-self:flex-start;background:#EEF1F6;border-bottom-left-radius:4px}
+.typing{align-self:flex-start;background:#EEF1F6;border-radius:14px;padding:11px 12px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9AA6B8;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
+.booked{margin-top:auto;border-radius:14px;background:var(--navy);color:#fff;padding:14px;font-size:12px}
+.booked b{display:block;font-size:14px;margin-bottom:4px}
+
+/* D: 체크리스트 */
+.list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.it{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#F5F7FB;font-size:13px;font-weight:700}
+.it i{width:22px;height:22px;border-radius:50%;border:1.5px solid #C3CAD5;display:grid;place-items:center;transition:all .25s}
+.it.on i{background:var(--blue);border-color:var(--blue)}
+.it.on i::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translateY(-1px)}
+.total{margin-top:14px;text-align:center;font-size:12px;color:var(--sub)}
+.total b{display:block;font-size:20px;color:var(--ink);margin-top:4px}
+</style>
+</head>
+<body>
+<h1>간편 신청 구간 시안</h1>
+<div class="grid">
+
+  <!-- A -->
+  <section class="opt">
+    <div class="tag"><b>A</b>신청서 → 접수 → 상담 전화<em>추천</em></div>
+    <div class="phone"><div class="scr"><div class="notch"></div>
+      <div class="pad" id="a">
+        <p class="small">무료 상담 신청</p>
+        <p class="ttl">차종과 연락처만<br>남겨 주세요</p>
+        <div class="chips"><span>세단</span><span data-k="suv">SUV</span><span>RV</span><span>전기차</span></div>
+        <div class="fld"><label>이름</label><div data-ph="이름 입력" id="aName"></div></div>
+        <div class="fld"><label>연락처</label><div data-ph="010-0000-0000" id="aTel"></div></div>
+        <div class="agr"><i id="aAgr"></i>개인정보 수집·이용 동의</div>
+        <div class="cta" id="aBtn">무료 상담 신청</div>
+      </div>
+      <div class="layer done" id="aDone"><div class="ok"></div><b>접수 완료</b><span>담당 상담사가 배정됐어요</span></div>
+      <div class="layer call" id="aCall"><small>전화 수신 중</small><div class="av">싹딜</div><b>싹딜 상담사</b><small>맞춤 견적 안내</small><div class="btns"><i></i><i></i></div></div>
+    </div></div>
+    <div class="copy"><p class="k">간편 상담 신청</p><h2>30초면 끝.<br>상담사가 먼저 연락드려요.</h2><p>차종과 연락처만 남기세요.<br>조건에 맞는 견적을 전화로 안내해 드려요.</p></div>
+  </section>
+
+  <!-- B -->
+  <section class="opt">
+    <div class="tag"><b>B</b>견적 비교표가 채워짐</div>
+    <div class="phone"><div class="scr"><div class="notch"></div>
+      <div class="pad" id="b">
+        <p class="small">견적 비교</p>
+        <p class="ttl">렌트사 견적이<br>모이고 있어요</p>
+        <p class="cond">중형 SUV · 48개월 · 연 2만km</p>
+        <div class="rows">
+          <div class="row fade" style="--c:#3D6BFF">A 렌터카<s>월 00만원</s></div>
+          <div class="row fade" style="--c:#8A5CF6">B 오토리스<s>월 00만원</s></div>
+          <div class="row fade" style="--c:#F08A24">C 모빌리티<s>월 00만원</s></div>
+          <div class="row fade" style="--c:#E04B6A">D 카렌탈<s>월 00만원</s></div>
+          <div class="row fade" style="--c:#5D6F8E">E 렌트<s>월 00만원</s></div>
+        </div>
+        <p class="lock fade" id="bLock">정확한 금액은 상담으로 확인할 수 있어요</p>
+        <div class="cta" id="bBtn">내 견적 받아보기</div>
+      </div>
+    </div></div>
+    <div class="copy"><p class="k">견적 비교</p><h2>5곳 견적,<br>한 번에 비교해 드려요.</h2><p>연락처만 남기면<br>조건별 견적을 정리해 드려요.</p></div>
+  </section>
+
+  <!-- C -->
+  <section class="opt">
+    <div class="tag"><b>C</b>상담사와 대화</div>
+    <div class="phone"><div class="scr"><div class="notch"></div>
+      <div class="pad" id="c">
+        <div class="who"><i>싹딜</i><div><b>싹딜 상담사</b><span>평균 10분 내 연락</span></div></div>
+        <div class="chat" id="cChat"></div>
+        <div class="booked fade" id="cBook"><b>전화 상담 예약 완료</b>오늘 오후 2시에 연락드릴게요</div>
+      </div>
+    </div></div>
+    <div class="copy"><p class="k">1:1 상담</p><h2>궁금한 건<br>상담사가 직접.</h2><p>업종·예산에 맞춰<br>1:1로 안내해 드려요.</p></div>
+  </section>
+
+  <!-- D -->
+  <section class="opt">
+    <div class="tag"><b>D</b>혜택 체크리스트</div>
+    <div class="phone"><div class="scr"><div class="notch"></div>
+      <div class="pad" id="d">
+        <p class="small">장기렌트 월 요금</p>
+        <p class="ttl">이 모든 게<br>한 번에 들어 있어요</p>
+        <div class="list">
+          <div class="it"><i></i>보험료 포함</div>
+          <div class="it"><i></i>자동차세 포함</div>
+          <div class="it"><i></i>정비·소모품 관리</div>
+          <div class="it"><i></i>비용 처리 서류 안내</div>
+        </div>
+        <p class="total fade" id="dTot">내 조건의 월 요금은?<b>상담으로 바로 확인</b></p>
+        <div class="cta" id="dBtn">내 조건으로 견적 받기</div>
+      </div>
+    </div></div>
+    <div class="copy"><p class="k">한 번에 해결</p><h2>월 요금 하나에<br>다 들어 있어요.</h2><p>내 조건에 맞는 견적은<br>상담으로 알려 드려요.</p></div>
+  </section>
+</div>
+
+<script>
+const $ = s=>document.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const wait = ms=>new Promise(r=>setTimeout(r,ms));
+async function type(el,txt,sp=70){ el.classList.add("focus"); for(let i=1;i<=txt.length;i++){ el.textContent = txt.slice(0,i); await wait(sp); } el.classList.remove("focus"); }
+const loop = fn=>(async()=>{ for(;;){ await fn(); } })();
+
+// A
+loop(async()=>{
+  $$("#a .chips span").forEach(s=>s.classList.remove("on")); $("#aName").textContent=""; $("#aTel").textContent="";
+  $("#aAgr").classList.remove("on"); $("#aDone").classList.remove("on"); $("#aCall").classList.remove("on");
+  await wait(700); $('#a [data-k="suv"]').classList.add("on");
+  await wait(500); await type($("#aName"),"김싹딜",120);
+  await wait(200); await type($("#aTel"),"010-1234-5678",60);
+  await wait(300); $("#aAgr").classList.add("on");
+  await wait(500); $("#aBtn").classList.add("press"); await wait(160); $("#aBtn").classList.remove("press");
+  await wait(250); $("#aDone").classList.add("on");
+  await wait(1800); $("#aCall").classList.add("on");
+  await wait(2600);
+});
+
+// B
+loop(async()=>{
+  const rows = $$("#b .row"); rows.forEach(r=>r.classList.remove("on")); $("#bLock").classList.remove("on"); $("#bBtn").classList.remove("pulse");
+  await wait(600);
+  for(const r of rows){ r.classList.add("on"); await wait(550); }
+  await wait(300); $("#bLock").classList.add("on");
+  await wait(400); $("#bBtn").classList.add("pulse");
+  await wait(3200);
+});
+
+// C
+const MSG = [["me","개인사업자인데 SUV 알아보고 있어요"],["them","비용 처리까지 고려해서 조건 3가지 준비해 드릴게요"],["me","전화로 자세히 듣고 싶어요"]];
+loop(async()=>{
+  const box = $("#cChat"); box.innerHTML = ""; $("#cBook").classList.remove("on");
+  await wait(700);
+  for(const [w,t] of MSG){
+    if(w==="them"){ const ty = document.createElement("div"); ty.className="typing"; ty.innerHTML="<i></i><i></i><i></i>"; box.appendChild(ty); await wait(1100); ty.remove(); }
+    const b = document.createElement("div"); b.className = `bub ${w} fade`; b.textContent = t; box.appendChild(b);
+    await wait(30); b.classList.add("on"); await wait(1000);
+  }
+  await wait(300); $("#cBook").classList.add("on");
+  await wait(3000);
+});
+
+// D
+loop(async()=>{
+  const its = $$("#d .it"); its.forEach(i=>i.classList.remove("on")); $("#dTot").classList.remove("on"); $("#dBtn").classList.remove("pulse");
+  await wait(700);
+  for(const i of its){ i.classList.add("on"); await wait(600); }
+  await wait(300); $("#dTot").classList.add("on");
+  await wait(400); $("#dBtn").classList.add("pulse");
+  await wait(3000);
+});
+</script>
+</body>
+</html>
