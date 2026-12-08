@@ -878,15 +878,15 @@ function phoneLoop(section, play, still){
     if(reduce){ i = n; fill(STOCK[i]); busy = false; return; }
     stage.classList.add("moving");
     txt.classList.add("out");
-    await drive(0, -140*dir, 520, "cubic-bezier(.5,0,.9,.4)");   // 지금 차가 빠져나가고
+    await drive(0, -140*dir, 400, "cubic-bezier(.5,0,.9,.4)");   // 지금 차가 빠져나가고
     i = n; fill(STOCK[i]);
     txt.classList.remove("out");
-    await drive(140*dir, 0, 900, "cubic-bezier(.15,.75,.25,1)"); // 다음 차가 들어와 멈춤
+    await drive(140*dir, 0, 700, "cubic-bezier(.15,.75,.25,1)"); // 다음 차가 들어와 멈춤
     stage.classList.remove("moving");
     busy = false;
   }
   const next = ()=>go(i+1, 1), prev = ()=>go(i-1, -1);
-  const tick = ()=>{ clearTimeout(timer); if(inView && !hold && !reduce) timer = setTimeout(async()=>{ await next(); tick(); }, 3200); };
+  const tick = ()=>{ clearTimeout(timer); if(inView && !hold && !reduce) timer = setTimeout(async()=>{ await next(); tick(); }, 1800); };
   dots.onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const k = [...dots.children].indexOf(b); go(k, k>i?1:-1).then(tick); };
   stage.addEventListener("pointerenter", ()=>{ hold = true; clearTimeout(timer); });
   stage.addEventListener("pointerleave", ()=>{ hold = false; tick(); });
