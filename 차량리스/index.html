@@ -150,6 +150,21 @@ section{position:relative}
 .booked{margin-top:auto;border-radius:16px;background:var(--navy);color:#fff;padding:15px;font-size:13px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
 .booked.on{opacity:1;transform:none}
 .booked b{display:block;font-size:15px;margin-bottom:4px}
+.bub{font-weight:500} /* 말풍선 글자 한 단계 두껍게 */
+@media (min-width:861px){ /* PC: 상담 대화 휴대폰을 키우고 글자도 크게 */
+  #consult .phone{width:370px;height:740px;border-radius:54px;padding:14px}
+  #consult .phone-screen{border-radius:42px}
+  #consult .chat-who{gap:12px;padding-bottom:16px}
+  #consult .chat-who i{width:46px;height:46px;font-size:15px}
+  #consult .chat-who b{font-size:19px}
+  #consult .chat-who span{font-size:13px;margin-top:2px}
+  #consult .chat-box{gap:12px;margin-top:18px}
+  #consult .bub{font-size:16.5px;padding:13px 16px;border-radius:20px}
+  #consult .bub.me{border-bottom-right-radius:6px}
+  #consult .bub.them{border-bottom-left-radius:6px}
+  #consult .booked{padding:20px;font-size:15.5px;border-radius:20px}
+  #consult .booked b{font-size:19px;margin-bottom:6px}
+}
 .consult{padding:150px 0;background:var(--paper)}
 .split-text .btn{display:flex;width:fit-content;margin-top:28px}
 @media (max-width:860px){.split-text .btn{margin:24px auto 0}.split{gap:64px}}
