@@ -195,17 +195,15 @@ section{position:relative}
 .st-arrows button:hover{background:var(--mint)}
 .st-arrows button:focus-visible,.st-dots button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .st-arrows svg{width:18px;height:18px}
-.st-card{position:absolute;left:50%;top:92px;width:min(70%,340px);height:250px;transform:translateX(-50%);padding:26px 24px;border-radius:24px;color:#fff;
+.st-card{position:absolute;left:50%;top:84px;width:min(76%,400px);height:300px;transform:translateX(-50%);padding:26px 24px;border-radius:24px;color:#fff;
   background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .st-txt{transition:opacity .3s,transform .3s}
 .st-txt.out{opacity:0;transform:translateY(8px)}
-.st-tag{position:absolute;top:24px;right:22px;height:26px;padding:0 10px;border-radius:8px;background:var(--mint);color:var(--navy);font-size:12px;font-weight:800;display:flex;align-items:center}
-.st-tag.wait{background:rgba(255,255,255,.18);color:#fff}
-.st-card h3{font-size:24px;font-weight:800;letter-spacing:-.02em;padding-right:84px}
-.st-card p{margin-top:10px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.72)}
-.st-card .mo{margin-top:12px;font-size:20px;font-weight:800;color:var(--hl);font-variant-numeric:tabular-nums}
-.st-card .mo small{font-size:13px;font-weight:600;color:rgba(255,255,255,.7);margin-left:2px}
+.st-card h3{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.st-card p{margin-top:16px;font-size:17px;line-height:1.75;color:rgba(255,255,255,.78)}
 .st-car{position:absolute;left:50%;bottom:64px;width:min(94%,520px);margin-left:calc(min(94%,520px) / -2);z-index:2;will-change:transform}
+.st-car.photo{bottom:36px}
+.st-car img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 26px rgba(0,0,0,.45))}
 .st-car svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 18px 24px rgba(0,0,0,.35))}
 .st-road{position:absolute;left:0;right:0;bottom:62px;height:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 44px,transparent 44px 88px);background-size:88px 3px}
 .stage.moving .st-road{animation:road .35s linear infinite}
@@ -217,12 +215,11 @@ section{position:relative}
   .stock .split{min-height:0;padding:110px 0 80px}
   .stage{height:440px;border-radius:26px}
   .st-arrows{top:16px;right:16px}
-  .st-card{top:72px;width:min(82%,320px);height:180px;padding:22px 20px}
-  .st-tag{top:20px;right:18px}
-  .st-card h3{font-size:20px}
-  .st-card p{font-size:14px;margin-top:8px}
-  .st-card .mo{font-size:18px;margin-top:8px}
+  .st-card{top:72px;width:min(84%,320px);height:200px;padding:22px 20px}
+  .st-card h3{font-size:22px}
+  .st-card p{font-size:15px;margin-top:10px}
   .st-car{bottom:76px;width:100%;margin-left:-50%}
+  .st-car.photo{bottom:40px}
   .st-road{bottom:74px}
 }
 
@@ -606,15 +603,15 @@ const QUOTES = [ // 견적함: 도착 순서대로
   {nm:"바로카렌탈",   sub:"보험·정비·세금 포함",       pr:57.9, c:"#6C7BFF"},
   {nm:"새길렌터카",   sub:"주행 연 2만km",             pr:61.5, c:"#E04B6A"}
 ];
-const STOCK = [ // 즉시 출고 카드
-  {t:"즉시", nm:"중형 SUV 하이브리드", op:"펄 화이트 · 프리미엄", m:59, s:"suv", col:"#E9EEF5"},
-  {t:"즉시", nm:"준대형 세단",          op:"블랙 · 익스클루시브",  m:68, s:"sedan", col:"#28334A"},
-  {t:"3일", nm:"전기 SUV",              op:"그레이 · 롱레인지",    m:66, s:"suv", col:"#8D99AB"},
-  {t:"즉시", nm:"대형 RV 9인승",        op:"화이트 · 노블레스",    m:72, s:"van", col:"#F2F4F7"},
-  {t:"즉시", nm:"준중형 세단",          op:"블루 · 모던",          m:38, s:"sedan", col:"#3D6FD8"},
-  {t:"5일", nm:"소형 SUV",              op:"블루그레이 · 트렌디",    m:44, s:"suv", col:"#5D6F8E"},
-  {t:"즉시", nm:"중형 세단 LPG",        op:"실버 · 프리미엄",      m:47, s:"sedan", col:"#C3CAD5"},
-  {t:"즉시", nm:"대형 SUV",             op:"블랙 · 캘리그래피",    m:82, s:"suv", col:"#1B2335"}
+const STOCK = [ // 즉시 출고 슬라이드: nm 차 이름, d 설명, img 실제 사진(배경 없는 png, 없으면 그림으로 표시)
+  {nm:"중형 SUV 하이브리드", d:"연비도 공간도 챙긴<br>가족 여행 단골 SUV",            s:"suv",   col:"#E9EEF5", img:""},
+  {nm:"준대형 세단",         d:"조용하고 넉넉한 실내,<br>출퇴근도 의전도 한 대로",      s:"sedan", col:"#28334A", img:""},
+  {nm:"전기 SUV",            d:"충전 한 번에 길게,<br>유지비 걱정 없는 전기차",         s:"suv",   col:"#8D99AB", img:""},
+  {nm:"대형 RV 9인승",       d:"9명이 함께 타도 여유롭게,<br>단체 이동엔 이 차",        s:"van",   col:"#F2F4F7", img:""},
+  {nm:"준중형 세단",         d:"말해 뭐해,<br>첫 차로 가장 많이 고르는 세단",           s:"sedan", col:"#3D6FD8", img:""},
+  {nm:"소형 SUV",            d:"작지만 알찬 구성,<br>도심 주차도 가볍게",               s:"suv",   col:"#5D6F8E", img:""},
+  {nm:"중형 세단 LPG",       d:"연료비 부담은 낮게,<br>업무용으로 꾸준한 인기",         s:"sedan", col:"#C3CAD5", img:""},
+  {nm:"대형 SUV",            d:"넓은 3열과 힘 있는 주행,<br>어디든 든든하게",           s:"suv",   col:"#1B2335", img:""}
 ];
 const SVC = [ // 사방으로 퍼지는 서비스 칩: x,y = 퍼진 위치(vw, vh), d = 마우스 따라 움직이는 정도
   {ic:"🔧", t:"정기 정비",     x:-30, y:-30, lg:1, d:20},
@@ -821,9 +818,9 @@ function phoneLoop(section, play, still){
   const N = STOCK.length;
   let i = 0, busy = false, timer = 0, inView = false, hold = false;
   const fill = c=>{
-    txt.innerHTML = `<span class="st-tag ${c.t==="즉시"?"":"wait"}">${c.t==="즉시"?"즉시 출고":c.t+" 내 출고"}</span>
-      <h3>${c.nm}</h3><p>${c.op}</p><div class="mo">월 ${c.m}<small>만원~</small></div>`;
-    car.innerHTML = carSvg(c.s,c.col);
+    txt.innerHTML = `<h3>${c.nm}</h3><p>${c.d}</p>`;
+    car.innerHTML = c.img ? `<img src="${c.img}" alt="" decoding="async">` : carSvg(c.s,c.col);
+    car.classList.toggle("photo", !!c.img);
     dots.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-current", k===i));
   };
   dots.innerHTML = STOCK.map((c,k)=>`<button type="button" aria-label="${k+1}번째 차량: ${c.nm}"></button>`).join("");
