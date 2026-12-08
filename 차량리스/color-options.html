@@ -39,6 +39,7 @@ h1{text-align:center;font-size:clamp(26px,4vw,38px);font-weight:900;letter-spaci
 .stat span{font-size:12px;opacity:.75;margin-top:8px}
 .sw{display:flex;gap:8px;padding:16px 22px 20px;flex-wrap:wrap}
 .sw i{display:flex;align-items:center;gap:6px;font-style:normal;font-size:12px;color:#5A6577}
+body.share{padding:56px 48px 64px}body.share .grid{max-width:1720px;grid-template-columns:repeat(3,1fr)}
 .sw i::before{content:"";width:18px;height:18px;border-radius:6px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
 </style>
 </head>
@@ -72,6 +73,7 @@ const OPTS = [
    v:{bg:"#1B1F5E",bg2:"#12153F",fg:"#fff",hl:"#A5B4FF",ac:"#5560F0",on:"#fff",bd:"rgba(255,255,255,.35)",glow:"rgba(124,140,255,.35)",car:"#ECEEFB",card:"#fff",cardfg:"#141B2B",tint:"#EEF0FF",ink:"#4652D9"},
    sw:[["#1B1F5E","인디고"],["#5560F0","라벤더 블루"],["#A5B4FF","강조 글자"]]}
 ];
+if(location.search.includes("share")) document.body.classList.add("share");
 document.getElementById("grid").innerHTML = OPTS.map(o=>{
   const style = Object.entries(o.v).map(([k,v])=>`--${k}:${v}`).join(";");
   return `<section class="opt" style="${style}">
