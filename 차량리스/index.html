@@ -211,6 +211,22 @@ section{position:relative}
 .st-dots{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:6px;z-index:4}
 .st-dots button{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:rgba(255,255,255,.3);cursor:pointer;transition:width .3s,background .3s}
 .st-dots button[aria-current=true]{width:24px;background:var(--mint)}
+@media (min-width:861px){ /* PC에서는 슬라이드를 크게 */
+  .stock .split{width:min(100% - 80px,1440px);grid-template-columns:1.75fr 1fr;gap:72px}
+  .stage{height:min(80vh,760px);min-height:600px;border-radius:40px}
+  .st-arrows{top:28px;right:28px;gap:10px}
+  .st-arrows button{width:56px;height:56px;border-radius:16px}
+  .st-arrows svg{width:22px;height:22px}
+  .st-card{top:max(13%,104px);width:min(64%,560px);height:44%;padding:40px 40px;border-radius:32px}
+  .st-card h3{font-size:clamp(30px,2.8vw,44px)}
+  .st-card p{margin-top:20px;font-size:clamp(18px,1.5vw,22px)}
+  .st-car{width:min(94%,860px);margin-left:calc(min(94%,860px) / -2)}
+  .st-car.photo{bottom:7%;height:52%}
+  .st-road{bottom:9%}
+  .st-dots{bottom:28px;gap:8px}
+  .st-dots button{width:10px;height:10px;border-radius:5px}
+  .st-dots button[aria-current=true]{width:32px}
+}
 @media (max-width:860px){
   .stock .split{min-height:0;padding:110px 0 80px}
   .stage{height:440px;border-radius:26px}
