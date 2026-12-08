@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>싹딜 장기렌트 · 새 차는 사지 말고 타세요</title>
-<meta name="description" content="한 번 요청하면 여러 렌트사 견적을 한 화면에서 비교하는 싹딜 장기렌트 (시안 v2)">
+<title>장기렌트 · 새 차는 사지 말고 타세요</title>
+<meta name="description" content="한 번 요청하면 여러 렌트사 견적을 한 화면에서 비교하는 장기렌트">
 <style>
 @font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
@@ -471,8 +471,8 @@ section{position:relative}
         </div>
         <div class="ps ps-call" data-s="2">
           <small>전화 수신 중</small>
-          <div class="av">싹딜</div>
-          <b>싹딜 상담사</b>
+          <div class="av">상담</div>
+          <b>전담 상담사</b>
           <small>맞춤 견적 안내</small>
           <div class="keys"><i></i><i></i></div>
         </div>
@@ -592,7 +592,7 @@ section{position:relative}
       <div class="phone-screen">
         <div class="phone-notch"></div>
         <div class="ps on" style="padding-top:50px">
-          <div class="chat-who"><i>싹딜</i><div><b>싹딜 상담사</b><span>신청 후 순서대로 연락</span></div></div>
+          <div class="chat-who"><i>상담</i><div><b>전담 상담사</b><span>신청 후 순서대로 연락</span></div></div>
           <div class="chat-box" id="chatBox"></div>
           <div class="booked" id="chatBook"><b>전화 상담 예약 완료</b>오늘 오후 2시에 연락드릴게요</div>
         </div>
@@ -798,7 +798,7 @@ function phoneLoop(section, play, still){
     $$(".pick,.press",scr).forEach(e=>e.classList.remove("pick","press")); tap.style.opacity = 1;
     await sleep(500); if(!alive()) return;
     await press($("#paSuv")); $("#paSuv").classList.add("pick");
-    await press(name); await type(name,"김싹딜",140,alive);
+    await press(name); await type(name,"김고객",140,alive);
     await press(tel); await type(tel,"010-1234-5678",70,alive); if(!alive()) return;
     await press($("#paAgr")); $("#paAgr").classList.add("pick");
     await press($("#paSend")); $("#paSend").classList.add("press"); await sleep(150); $("#paSend").classList.remove("press");
