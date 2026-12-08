@@ -19,8 +19,8 @@
   --night:#071226;   /* 첫 화면·어두운 구간 바탕 */
   --navy:#0C1F3F;    /* 싹딜 네이비 */
   --navy-2:#16305B;
-  --mint:#17C79A;    /* 싹딜 민트: 버튼·강조 면 */
-  --mint-ink:#0B7A5E;/* 흰 바탕 위 민트 글자 */
+  --mint:#0DDDD9;    /* 싹딜 민트: 버튼·강조 면 */
+  --mint-ink:#067C7A;/* 흰 바탕 위 민트 글자 */
   --paper:#F3F6F9;
   --ink:#121C2C;
   --sub:#5A6577;
@@ -65,9 +65,9 @@ section{position:relative}
 /* ===== 1. 첫 화면 (고정 + 스크롤로 장면 전환) ===== */
 .intro{height:100vh;height:100svh;overflow:hidden;background:var(--night);color:#fff}
 .intro-bg{position:absolute;inset:0;display:grid;place-items:center}
-.intro-glow{position:absolute;width:120vmax;height:120vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(23,199,154,.22),rgba(23,199,154,0) 70%);top:50%;left:50%;translate:-50% -30%}
+.intro-glow{position:absolute;width:120vmax;height:120vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(13,221,217,.22),rgba(13,221,217,0) 70%);top:50%;left:50%;translate:-50% -30%}
 .road{position:absolute;left:0;right:0;bottom:8%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25) 20%,rgba(255,255,255,.25) 80%,transparent)}
-.road::after{content:"";position:absolute;inset:-1px 0;background:repeating-linear-gradient(90deg,rgba(23,199,154,.9) 0 46px,transparent 46px 120px);animation:road 1.6s linear infinite;mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
+.road::after{content:"";position:absolute;inset:-1px 0;background:repeating-linear-gradient(90deg,rgba(13,221,217,.9) 0 46px,transparent 46px 120px);animation:road 1.6s linear infinite;mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
 @keyframes road{to{background-position:-120px 0}}
 .intro-car{position:absolute;bottom:calc(8% - 4px);left:50%;width:min(78vw,760px,75vh);translate:-50% 0;color:#E9EEF5;transform-origin:50% 90%}
 .intro-car .car-shine{animation:shine 4.5s var(--ease) infinite}
@@ -113,11 +113,11 @@ section{position:relative}
 .ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ps-car{border:1.5px solid var(--line);border-radius:14px;padding:10px 8px 8px;font-size:12px;font-weight:600;text-align:center;transition:border-color .25s,background .25s}
 .ps-car svg{width:100%;height:34px;color:#B7C2D2;margin-bottom:4px}
-.ps-car.pick{border-color:var(--mint);background:#E9FAF4}
+.ps-car.pick{border-color:var(--mint);background:#E3FBFB}
 .ps-car.pick svg{color:var(--navy)}
 .ps-opt{display:flex;justify-content:space-between;align-items:center;height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-size:14px;font-weight:600;margin-bottom:8px;transition:border-color .25s,background .25s}
 .ps-opt small{font-size:12px;color:var(--sub);font-weight:500}
-.ps-opt.pick{border-color:var(--mint);background:#E9FAF4}
+.ps-opt.pick{border-color:var(--mint);background:#E3FBFB}
 .ps-bar{margin-top:auto;height:50px;border-radius:14px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center;transition:transform .2s}
 .ps-bar.press{transform:scale(.95)}
 .ps-done{align-items:center;justify-content:center;text-align:center}
@@ -127,7 +127,7 @@ section{position:relative}
 .ps.on .check svg{stroke-dashoffset:0}
 .ps-done .ps-tit{margin-top:20px}
 .ps-done p{font-size:13px;color:var(--sub)}
-.tap{position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(23,199,154,.35);border:2px solid var(--mint);z-index:4;pointer-events:none;transition:left .55s var(--ease),top .55s var(--ease),transform .15s;left:50%;top:60%;translate:-50% -50%}
+.tap{position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(13,221,217,.35);border:2px solid var(--mint);z-index:4;pointer-events:none;transition:left .55s var(--ease),top .55s var(--ease),transform .15s;left:50%;top:60%;translate:-50% -50%}
 .tap.down{transform:scale(.7)}
 
 /* ===== 3. 견적 비교 (도착 → 정렬) ===== */
@@ -145,7 +145,7 @@ section{position:relative}
 .qrow .pr{margin-left:auto;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .qrow .pr small{font-size:13px;font-weight:600;color:var(--sub);margin-left:2px}
 .qrow .best{position:absolute;top:-10px;right:14px;height:22px;padding:0 9px;border-radius:11px;background:var(--mint);color:var(--navy);font-size:12px;font-weight:800;display:flex;align-items:center;opacity:0;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
-.qrow.top{border-color:var(--mint);background:#F0FBF7}
+.qrow.top{border-color:var(--mint);background:#EFFCFC}
 .qrow.top .best{opacity:1;transform:none}
 .qrow.top .pr{color:var(--mint-ink)}
 
@@ -198,7 +198,7 @@ section{position:relative}
 .chip-in{display:flex;align-items:center;gap:10px;padding:12px 18px 12px 12px;border-radius:999px;background:#fff;box-shadow:0 14px 34px -14px rgba(12,31,63,.35),0 0 0 1px var(--line);font-weight:700;font-size:15px;white-space:nowrap;transition:transform .3s ease-out}
 .chip-in .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:var(--paper)}
 .chip.lg .chip-in{font-size:17px;padding:14px 22px 14px 14px}
-.chip.lg .ic{width:44px;height:44px;font-size:22px;background:#E4F8F1}
+.chip.lg .ic{width:44px;height:44px;font-size:22px;background:#DDF8F8}
 @media (max-width:640px){.chip-in{font-size:13px;padding:8px 12px 8px 8px}.chip-in .ic{width:28px;height:28px;font-size:14px}.chip.lg .chip-in{font-size:14px;padding:10px 14px 10px 10px}.chip.lg .ic{width:32px;height:32px;font-size:16px}}
 
 /* ===== 8. 후기 (한 줄 자동 흐름) ===== */
@@ -219,7 +219,7 @@ section{position:relative}
 .rmeta svg{width:64px;height:auto;color:var(--navy)}
 .rmeta b{font-size:14px;display:block}
 .rmeta span{font-size:12px;color:var(--sub)}
-.rmeta em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;background:#E9FAF4;color:var(--mint-ink)}
+.rmeta em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;background:#E3FBFB;color:var(--mint-ink)}
 .dots{display:flex;gap:6px;justify-content:center;margin-top:34px}
 .dots i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.25);transition:width .3s,background .3s}
 .dots i.on{width:22px;background:var(--mint)}
@@ -430,8 +430,8 @@ section{position:relative}
   <div class="wrap reveal">
     <div class="badge" aria-hidden="true">
       <svg viewBox="0 0 150 150">
-        <g class="ring"><circle cx="75" cy="75" r="70" fill="none" stroke="#17C79A" stroke-width="2" stroke-dasharray="4 8"/></g>
-        <path d="M75 18l13 9 16-1 6 15 14 8-3 16 7 14-11 12-1 16-15 6-9 13-16-3-14 7-12-11-16-1-6-15-13-9 4-16-7-14 11-12 1-16 15-6 9-13 16 3z" fill="#17C79A"/>
+        <g class="ring"><circle cx="75" cy="75" r="70" fill="none" stroke="#0DDDD9" stroke-width="2" stroke-dasharray="4 8"/></g>
+        <path d="M75 18l13 9 16-1 6 15 14 8-3 16 7 14-11 12-1 16-15 6-9 13-16-3-14 7-12-11-16-1-6-15-13-9 4-16-7-14 11-12 1-16 15-6 9-13 16 3z" fill="#0DDDD9"/>
         <path d="M54 76l14 14 28-30" fill="none" stroke="#0C1F3F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
@@ -737,7 +737,7 @@ if(motion){
     requestAnimationFrame(f);
   });
   const cv = $("#confetti"), ctx = cv.getContext("2d");
-  const COLS = ["#17C79A","#FFFFFF","#FFB627","#5B8CFF","#7FE8C8"];
+  const COLS = ["#0DDDD9","#FFFFFF","#FFB627","#5B8CFF","#7FE8C8"];
   let parts = [], raf = null;
   function burst(){
     if(reduce) return;
