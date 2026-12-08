@@ -187,14 +187,10 @@ section{position:relative}
 /* ===== 4. 즉시 출고 (차가 들어오는 슬라이드) ===== */
 .stock{background:#fff;overflow:hidden}
 .stock .split{min-height:100vh;padding:80px 0}
-.stage{position:relative;height:580px;border-radius:32px;overflow:hidden;isolation:isolate;text-align:left;
+.stage{position:relative;height:580px;border-radius:32px;overflow:hidden;isolation:isolate;text-align:left;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;
   background:linear-gradient(180deg,var(--night) 0%,var(--navy) 48%,#24426F 100%)}
 .stage::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-18%;height:52%;background:radial-gradient(closest-side,rgba(13,221,217,.22),transparent);z-index:-1}
-.st-arrows{position:absolute;top:20px;right:20px;display:flex;gap:8px;z-index:4}
-.st-arrows button{width:44px;height:44px;border:0;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;transition:background .2s}
-.st-arrows button:hover{background:var(--mint)}
-.st-arrows button:focus-visible,.st-dots button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-.st-arrows svg{width:18px;height:18px}
+.st-dots button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .st-card{position:absolute;left:50%;top:84px;width:min(76%,400px);height:300px;transform:translateX(-50%);padding:26px 24px;border-radius:24px;color:#fff;
   background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .st-txt{transition:opacity .3s,transform .3s}
@@ -214,10 +210,7 @@ section{position:relative}
 @media (min-width:861px){ /* PC에서는 슬라이드를 크게 */
   .stock .split{width:min(100% - 80px,1440px);grid-template-columns:1.75fr 1fr;gap:72px}
   .stage{height:min(80vh,760px);min-height:600px;border-radius:40px}
-  .st-arrows{top:28px;right:28px;gap:10px}
-  .st-arrows button{width:56px;height:56px;border-radius:16px}
-  .st-arrows svg{width:22px;height:22px}
-  .st-card{top:max(13%,104px);width:min(64%,560px);height:44%;padding:40px 40px;border-radius:32px}
+  .st-card{top:12%;width:min(64%,560px);height:44%;padding:40px 40px;border-radius:32px}
   .st-card h3{font-size:clamp(30px,2.8vw,44px)}
   .st-card p{margin-top:20px;font-size:clamp(18px,1.5vw,22px)}
   .st-car{width:min(94%,860px);margin-left:calc(min(94%,860px) / -2)}
@@ -230,7 +223,6 @@ section{position:relative}
 @media (max-width:860px){
   .stock .split{min-height:0;padding:110px 0 80px}
   .stage{height:440px;border-radius:26px}
-  .st-arrows{top:16px;right:16px}
   .st-card{top:72px;width:min(84%,320px);height:200px;padding:22px 20px}
   .st-card h3{font-size:22px}
   .st-card p{font-size:15px;margin-top:10px}
@@ -479,10 +471,6 @@ section{position:relative}
 <section class="stock" id="stock" data-head="light">
   <div class="wrap split">
     <div class="stage" id="stage" role="region" aria-roledescription="슬라이드" aria-label="즉시 출고 차량">
-      <div class="st-arrows">
-        <button type="button" id="stPrev" aria-label="이전 차량"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
-        <button type="button" id="stNext" aria-label="다음 차량"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-      </div>
       <div class="st-card"><div class="st-txt" id="stTxt" aria-live="polite"></div></div>
       <div class="st-road"></div>
       <div class="st-car" id="stCar"></div>
@@ -833,7 +821,7 @@ function phoneLoop(section, play, still){
   let i = 0, busy = false, timer = 0, inView = false, hold = false;
   const fill = c=>{
     txt.innerHTML = `<h3>${c.nm}</h3><p>${c.d}</p>`;
-    car.innerHTML = c.img ? `<img src="${c.img}" alt="${c.nm}" decoding="async">` : carSvg(c.s,c.col);
+    car.innerHTML = c.img ? `<img src="${c.img}" alt="${c.nm}" decoding="async" draggable="false">` : carSvg(c.s,c.col);
     car.classList.toggle("photo", !!c.img);
     dots.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-current", k===i));
   };
@@ -856,16 +844,24 @@ function phoneLoop(section, play, still){
   }
   const next = ()=>go(i+1, 1), prev = ()=>go(i-1, -1);
   const tick = ()=>{ clearTimeout(timer); if(inView && !hold && !reduce) timer = setTimeout(async()=>{ await next(); tick(); }, 3200); };
-  $("#stNext").onclick = ()=>{ next().then(tick); };
-  $("#stPrev").onclick = ()=>{ prev().then(tick); };
   dots.onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const k = [...dots.children].indexOf(b); go(k, k>i?1:-1).then(tick); };
   stage.addEventListener("pointerenter", ()=>{ hold = true; clearTimeout(timer); });
   stage.addEventListener("pointerleave", ()=>{ hold = false; tick(); });
   stage.addEventListener("focusin", ()=>{ hold = true; clearTimeout(timer); });
   stage.addEventListener("focusout", ()=>{ hold = false; tick(); });
-  let sx = null; // 손가락으로 밀어서 넘기기
-  stage.addEventListener("touchstart", e=>{ sx = e.touches[0].clientX; }, {passive:true});
-  stage.addEventListener("touchend", e=>{ if(sx===null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if(Math.abs(dx)>40){ (dx<0?next():prev()).then(tick); } });
+  // 옆으로 밀어서 넘기기: 손가락·마우스 끌기, 트랙패드·가로 휠
+  let sx = null, wx = 0, wlock = 0;
+  const swipe = dx=>{ if(Math.abs(dx)>40) (dx<0?next():prev()).then(tick); };
+  stage.addEventListener("pointerdown", e=>{ sx = e.clientX; });
+  stage.addEventListener("pointerup", e=>{ if(sx===null) return; const dx = e.clientX - sx; sx = null; swipe(dx); });
+  stage.addEventListener("pointercancel", ()=>{ sx = null; });
+  stage.addEventListener("wheel", e=>{
+    if(Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;   // 세로 스크롤은 그대로 페이지로
+    e.preventDefault();
+    if(Date.now() < wlock) return;
+    wx += e.deltaX;
+    if(Math.abs(wx) > 30){ (wx>0?next():prev()).then(tick); wx = 0; wlock = Date.now() + 900; }
+  }, {passive:false});
   onView(stage, ()=>{ inView = true; tick(); }, ()=>{ inView = false; clearTimeout(timer); }, .4);
 })();
 
