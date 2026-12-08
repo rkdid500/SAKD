@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>차량리스 색 시안 비교</title>
+<style>
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Pretendard",system-ui,sans-serif;background:#EEF1F5;color:#141B2B;padding:56px 20px 80px}
+h1{text-align:center;font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.02em}
+.grid{max-width:1240px;margin:44px auto 0;display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.opt{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px -28px rgba(20,27,43,.45)}
+.opt header{display:flex;align-items:center;gap:12px;padding:18px 22px}
+.opt header b{font-size:20px;font-weight:900}
+.opt header span{font-size:15px;font-weight:700}
+.opt header .now{margin-left:auto;font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;background:#141B2B;color:#fff}
+/* 미니 화면 */
+.mock{position:relative;padding:44px 28px 0;text-align:center;background:var(--bg);color:var(--fg);overflow:hidden}
+.mock::before{content:"";position:absolute;inset:auto -20% -40% -20%;height:70%;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
+.mock h2{position:relative;font-size:clamp(28px,3.4vw,40px);font-weight:900;line-height:1.15;letter-spacing:-.03em}
+.mock h2 em{font-style:normal;color:var(--hl)}
+.btns{position:relative;display:flex;gap:10px;justify-content:center;margin-top:22px}
+.btns a{height:44px;padding:0 20px;border-radius:22px;display:inline-flex;align-items:center;font-weight:700;font-size:14px}
+.b1{background:var(--ac);color:var(--on)}
+.b2{border:1.5px solid var(--bd);color:var(--fg)}
+.car{position:relative;display:block;width:min(78%,380px);margin:26px auto 0;color:var(--car)}
+.road{position:relative;height:3px;margin:0 -28px;background:repeating-linear-gradient(90deg,var(--ac) 0 40px,transparent 40px 80px);opacity:.7}
+.strip{background:var(--bg2);padding:22px;display:flex;gap:14px;align-items:stretch}
+.rv{flex:1;background:var(--card);color:var(--cardfg);border-radius:16px;padding:16px;font-size:13px;line-height:1.55}
+.rv .st{color:#FFB627;font-size:13px}
+.rv .tag{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--tint);color:var(--ink)}
+.stat{flex:0 0 38%;border-radius:16px;padding:16px;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;justify-content:center}
+.stat b{font-size:30px;font-weight:900;color:var(--hl);line-height:1}
+.stat span{font-size:12px;opacity:.75;margin-top:8px}
+.sw{display:flex;gap:8px;padding:16px 22px 20px;flex-wrap:wrap}
+.sw i{display:flex;align-items:center;gap:6px;font-style:normal;font-size:12px;color:#5A6577}
+.sw i::before{content:"";width:18px;height:18px;border-radius:6px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+</style>
+</head>
+<body>
+<h1>차량리스 색 시안</h1>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="car" viewBox="0 0 400 130"><path fill="currentColor" d="M30 92c0-14 8-22 22-25l46-9 44-28c10-6 22-9 34-9h78c14 0 26 5 36 14l30 25 40 6c16 3 28 12 30 28v12c0 6-4 10-10 10h-26a34 34 0 0 0-67 0H149a34 34 0 0 0-67 0H42c-7 0-12-5-12-12z"/><circle cx="115" cy="106" r="24" fill="#1B2232"/><circle cx="115" cy="106" r="10" fill="#8C97AA"/><circle cx="305" cy="106" r="24" fill="#1B2232"/><circle cx="305" cy="106" r="10" fill="#8C97AA"/><path fill="rgba(20,30,50,.45)" d="M150 56l30-20c7-4 15-6 23-6h26v26zm93 0V30h22c10 0 19 4 26 10l18 16z"/></symbol>
+</svg>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const OPTS = [
+  {k:"A", name:"네이비 × 청록", now:true,
+   v:{bg:"#0C1F3F",bg2:"#071226",fg:"#fff",hl:"#0DDDD9",ac:"#0DDDD9",on:"#0C1F3F",bd:"rgba(255,255,255,.35)",glow:"rgba(13,221,217,.28)",car:"#EEF2F7",card:"#fff",cardfg:"#141B2B",tint:"#E3FBFB",ink:"#067C7A"},
+   sw:[["#0C1F3F","네이비"],["#0DDDD9","청록"],["#067C7A","진한 청록"]]},
+  {k:"B", name:"미드나잇 × 일렉트릭 블루",
+   v:{bg:"#0A1230",bg2:"#060B20",fg:"#fff",hl:"#5B8CFF",ac:"#3D6BFF",on:"#fff",bd:"rgba(255,255,255,.35)",glow:"rgba(61,107,255,.38)",car:"#E9EEF8",card:"#fff",cardfg:"#141B2B",tint:"#E8EEFF",ink:"#2B4FD8"},
+   sw:[["#0A1230","미드나잇"],["#3D6BFF","일렉트릭 블루"],["#5B8CFF","강조 글자"]]},
+  {k:"C", name:"딥 오션 × 스카이",
+   v:{bg:"#06283D",bg2:"#041B2A",fg:"#fff",hl:"#4CC9F0",ac:"#4CC9F0",on:"#06283D",bd:"rgba(255,255,255,.35)",glow:"rgba(76,201,240,.3)",car:"#F1F6FA",card:"#fff",cardfg:"#141B2B",tint:"#E4F6FD",ink:"#0B6E99"},
+   sw:[["#06283D","딥 오션"],["#4CC9F0","스카이"],["#0B6E99","진한 스카이"]]},
+  {k:"D", name:"화이트 × 코발트",
+   v:{bg:"#F3F6FB",bg2:"#E6ECF5",fg:"#0B1B3A",hl:"#1F5BFF",ac:"#1F5BFF",on:"#fff",bd:"rgba(11,27,58,.25)",glow:"rgba(31,91,255,.14)",car:"#1F2F52",card:"#fff",cardfg:"#141B2B",tint:"#E8EEFF",ink:"#1F4FD8"},
+   sw:[["#F3F6FB","화이트 블루"],["#0B1B3A","잉크"],["#1F5BFF","코발트"]]},
+  {k:"E", name:"그라파이트 × 아이스 블루",
+   v:{bg:"#11151C",bg2:"#0A0D12",fg:"#fff",hl:"#9AD4FF",ac:"#CFE9FF",on:"#11151C",bd:"rgba(255,255,255,.3)",glow:"rgba(154,212,255,.2)",car:"#D9DEE6",card:"#1A2029",cardfg:"#E8EDF3",tint:"#22303F",ink:"#9AD4FF"},
+   sw:[["#11151C","그라파이트"],["#CFE9FF","아이스 블루"],["#9AD4FF","강조 글자"]]},
+  {k:"F", name:"인디고 × 라벤더 블루",
+   v:{bg:"#1B1F5E",bg2:"#12153F",fg:"#fff",hl:"#A5B4FF",ac:"#5560F0",on:"#fff",bd:"rgba(255,255,255,.35)",glow:"rgba(124,140,255,.35)",car:"#ECEEFB",card:"#fff",cardfg:"#141B2B",tint:"#EEF0FF",ink:"#4652D9"},
+   sw:[["#1B1F5E","인디고"],["#5560F0","라벤더 블루"],["#A5B4FF","강조 글자"]]}
+];
+document.getElementById("grid").innerHTML = OPTS.map(o=>{
+  const style = Object.entries(o.v).map(([k,v])=>`--${k}:${v}`).join(";");
+  return `<section class="opt" style="${style}">
+    <header><b>${o.k}</b><span>${o.name}</span>${o.now?'<i class="now" style="font-style:normal">현재 적용</i>':''}</header>
+    <div class="mock">
+      <h2>새 차는 사지 말고<br><em>타세요.</em></h2>
+      <div class="btns"><a class="b1">무료 견적 받기</a><a class="b2">견적 비교 보기</a></div>
+      <svg class="car" viewBox="0 0 400 130"><use href="#car"/></svg>
+      <div class="road"></div>
+    </div>
+    <div class="strip">
+      <div class="rv"><div class="st">★★★★★ <b style="color:inherit">5.0</b></div>견적이 같은 조건으로 정리돼 있어서 비교가 쉬웠어요.<br><span class="tag">개인사업자</span></div>
+      <div class="stat"><b>5곳</b><span>렌트사 견적 한 번에</span></div>
+    </div>
+    <div class="sw">${o.sw.map(([c,n])=>`<i style="--c:${c}">${n} ${c}</i>`).join("")}</div>
+  </section>`;
+}).join("");
+</script>
+</body>
+</html>
