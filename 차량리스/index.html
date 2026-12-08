@@ -184,8 +184,8 @@ section{position:relative}
 .qbox-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .qbox-head b{font-size:17px;font-weight:800}
 .qbox-head span{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
-.qlist{position:relative;height:calc(5 * 72px)}
-.qrow{position:absolute;left:0;right:0;height:64px;border-radius:16px;border:1.5px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px;background:#fff;transition:top .7s var(--ease),opacity .45s,transform .45s var(--ease),border-color .3s,background .3s;opacity:0;transform:translateY(16px)}
+.qlist{--qh:72px;position:relative;height:calc(5 * var(--qh))}
+.qrow{position:absolute;left:0;right:0;height:calc(var(--qh) - 8px);border-radius:16px;border:1.5px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px;background:#fff;transition:top .7s var(--ease),opacity .45s,transform .45s var(--ease),border-color .3s,background .3s;opacity:0;transform:translateY(16px)}
 .qrow.in{opacity:1;transform:none}
 .qrow .av{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;flex:none}
 .qrow .nm{font-weight:700;font-size:15px}
@@ -196,6 +196,25 @@ section{position:relative}
 .qrow.top{border-color:var(--mint);background:#F0FCFC}
 .qrow.top .best{opacity:1;transform:none}
 .qrow.top .pr{color:var(--mint-ink)}
+@media (min-width:861px){ /* PC: 견적 비교가 한 화면을 꽉 채우게 */
+  .compare{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:100px 0}
+  .compare .split{width:min(100% - 80px,1440px);grid-template-columns:1fr 1.3fr;gap:80px}
+  .compare .kicker{font-size:17px}
+  .compare .h2{font-size:clamp(46px,4.6vw,76px)}
+  .compare .lead{font-size:clamp(18px,1.45vw,22px)}
+  .qbox{max-width:800px;padding:38px;border-radius:36px}
+  .qbox-head{margin-bottom:24px}
+  .qbox-head b{font-size:22px}
+  .qbox-head span{font-size:16px}
+  .qlist{--qh:clamp(78px,11vh,104px)} /* 화면 높이에 맞춰 줄 높이 조절 */
+  .qrow{border-radius:22px;padding:0 28px;gap:18px;border-width:2px}
+  .qrow .av{width:54px;height:54px;border-radius:16px;font-size:20px}
+  .qrow .nm{font-size:21px}
+  .qrow .nm small{font-size:15px;margin-top:4px}
+  .qrow .pr{font-size:30px}
+  .qrow .pr small{font-size:17px}
+  .qrow .best{top:-13px;right:20px;height:28px;padding:0 12px;border-radius:14px;font-size:14px}
+}
 
 /* ===== 4. 즉시 출고 (차가 들어오는 슬라이드) ===== */
 .stock{background:#fff;overflow:hidden}
@@ -826,9 +845,9 @@ function phoneLoop(section, play, still){
 
 /* ===== 3. 견적 도착 → 월 요금 순 정렬 ===== */
 (()=>{
-  const list = $("#qlist"), count = $("#qCount"), H = 72;
+  const list = $("#qlist"), count = $("#qCount");
   list.innerHTML = QUOTES.map((q,i)=>`
-    <div class="qrow" style="top:${i*H}px">
+    <div class="qrow" style="top:calc(${i} * var(--qh))">
       <span class="av" style="background:${q.c}">${q.nm[0]}</span>
       <span class="nm">${q.nm}<small>${q.sub}</small></span>
       <span class="pr"><span class="n">0</span><small>만원</small></span>
@@ -844,14 +863,14 @@ function phoneLoop(section, play, still){
     }, reduce?0:300+i*450)));
     timers.push(setTimeout(()=>{
       const order = QUOTES.map((q,i)=>i).sort((a,b)=>QUOTES[a].pr-QUOTES[b].pr);
-      order.forEach((idx,pos)=>{ rows[idx].style.top = pos*H+"px"; });
+      order.forEach((idx,pos)=>{ rows[idx].style.top = `calc(${pos} * var(--qh))`; });
       setTimeout(()=>rows[order[0]].classList.add("top"), reduce?0:600);
       count.textContent = "월 요금 낮은 순";
     }, reduce?0:300+5*450+500));
   }
   function reset(){
     timers.forEach(clearTimeout); timers=[];
-    rows.forEach((r,i)=>{ r.classList.remove("in","top"); r.style.top=i*H+"px"; $(".n",r).textContent="0"; });
+    rows.forEach((r,i)=>{ r.classList.remove("in","top"); r.style.top=`calc(${i} * var(--qh))`; $(".n",r).textContent="0"; });
     count.textContent="0 / 5 도착";
   }
   onView($("#compare .qbox"), play, reset, .5);
