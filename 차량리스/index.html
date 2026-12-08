@@ -431,7 +431,7 @@ section{position:relative}
 <section class="intro" id="intro" data-head="dark">
   <div class="intro-bg">
     <div class="intro-glow"></div>
-    <div class="intro-carwrap"><img class="intro-car" src="img/hero-car.webp" width="2200" height="1232" alt="도로 위의 흰색 전기 SUV" fetchpriority="high" decoding="async"></div>
+    <div class="intro-carwrap"><video class="intro-car" id="heroVid" autoplay muted loop playsinline preload="auto" poster="img/hero-car.webp" width="1920" height="1080" aria-label="도로를 달리는 흰색 전기 SUV"><source src="img/hero-car.mp4" type="video/mp4"></video></div>
   </div>
   <div class="intro-shade"></div>
   <div class="intro-title">
@@ -688,6 +688,7 @@ const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hasGsap = !!(window.gsap && window.ScrollTrigger);
 const motion = hasGsap && !reduce;
+if(reduce){ const v=document.getElementById("heroVid"); if(v){ v.removeAttribute("autoplay"); v.pause(); } }
 if(!motion) document.documentElement.classList.add("static-mode");
 const carSvg = (s,col)=>`<svg viewBox="0 0 400 160" style="color:${col||"#0B0D10"}" aria-hidden="true"><use href="#${s}"/></svg>`;
 const won = n => n.toLocaleString("ko-KR");
