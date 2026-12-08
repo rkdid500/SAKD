@@ -233,12 +233,25 @@ section{position:relative}
 
 /* ===== 5. 검증 상담사 (어두운 구간 + 축하 효과) ===== */
 .trust{padding:150px 0 140px;text-align:center;overflow:hidden}
-.badge{width:150px;height:150px;margin:0 auto 34px;position:relative;display:grid;place-items:center}
-.badge svg{width:100%;height:100%}
+/* 검증 기준이 한 줄씩 체크되고 마지막에 도장이 찍힘 */
+.vcard{position:relative;max-width:540px;margin:52px auto 0;padding:14px;border-radius:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:10px;text-align:left}
+.vrow{display:flex;align-items:center;gap:16px;height:66px;padding:0 22px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:18px;font-weight:700;color:rgba(255,255,255,.4);transition:background .4s,border-color .4s,color .4s}
+.vrow i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.vrow i svg{width:17px;height:17px;stroke:var(--navy);stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .1s}
+.vrow small{margin-left:auto;font-size:13px;font-weight:800;color:var(--mint);opacity:0;transition:opacity .3s .2s}
+.vrow.ok{background:rgba(13,221,217,.1);border-color:rgba(13,221,217,.45);color:#fff}
+.vrow.ok i{background:var(--mint);border-color:var(--mint)}
+.vrow.ok i svg{stroke-dashoffset:0}
+.vrow.ok small{opacity:1}
+.badge{position:absolute;right:-56px;bottom:-62px;width:150px;height:150px;opacity:0;transform:scale(2.4) rotate(-30deg);pointer-events:none}
+.badge.on{animation:stamp .5s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes stamp{to{opacity:1;transform:scale(1) rotate(-12deg)}}
+.badge svg{display:block;width:100%;height:100%;filter:drop-shadow(0 14px 22px rgba(0,0,0,.4))}
 .badge .ring{animation:spin 18s linear infinite;transform-origin:50% 50%}
+@media (max-width:640px){.vcard{margin-top:40px;padding:10px}.vrow{height:56px;padding:0 16px;font-size:15px;gap:12px}.vrow i{width:26px;height:26px}.vrow small{font-size:12px}.badge{right:-4px;bottom:-88px;width:108px;height:108px}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:820px;margin:60px auto 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:820px;margin:110px auto 0}
 .stat{border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px 12px}
 .stat b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stat span{font-size:14px;color:#AFC0D8;margin-top:6px;display:block}
@@ -488,17 +501,24 @@ section{position:relative}
 <section class="trust dark" id="trust" data-head="dark">
   <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
   <div class="wrap reveal">
-    <div class="badge" aria-hidden="true">
-      <svg viewBox="0 0 150 150">
-        <g class="ring"><circle cx="75" cy="75" r="70" fill="none" stroke="#0DDDD9" stroke-width="2" stroke-dasharray="4 8"/></g>
-        <path d="M75 18l13 9 16-1 6 15 14 8-3 16 7 14-11 12-1 16-15 6-9 13-16-3-14 7-12-11-16-1-6-15-13-9 4-16-7-14 11-12 1-16 15-6 9-13 16 3z" fill="#0DDDD9"/>
-        <path d="M54 76l14 14 28-30" fill="none" stroke="#0C1F3F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
     <h2 class="h2">검증된 상담사만<br>연결해요.</h2>
-    <p class="lead">영업 전화 없이, 앱 안에서 견적과 대화를 주고받아요.</p>
+    <p class="lead">검증을 통과한 상담사만 배정돼요.</p>
+    <div class="vcard" id="vcard" aria-label="상담사 검증 기준">
+      <div class="vrow"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>자격증 확인<small>통과</small></div>
+      <div class="vrow"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>경력 3년 이상<small>통과</small></div>
+      <div class="vrow"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>고객 평점 4.5 이상<small>통과</small></div>
+      <div class="vrow"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>민원 이력 없음<small>통과</small></div>
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 150 150">
+          <g class="ring"><circle cx="75" cy="75" r="70" fill="none" stroke="#0DDDD9" stroke-width="2" stroke-dasharray="4 8"/></g>
+          <path transform="translate(5 1.5)" d="M75 18l13 9 16-1 6 15 14 8-3 16 7 14-11 12-1 16-15 6-9 13-16-3-14 7-12-11-16-1-6-15-13-9 4-16-7-14 11-12 1-16 15-6 9-13 16 3z" fill="#0DDDD9"/>
+          <text x="75" y="63" text-anchor="middle" dominant-baseline="central" font-family="Pretendard" font-weight="900" font-size="22" fill="#0C1F3F">검증</text>
+          <text x="75" y="89" text-anchor="middle" dominant-baseline="central" font-family="Pretendard" font-weight="900" font-size="22" fill="#0C1F3F">완료</text>
+        </svg>
+      </div>
+    </div>
     <div class="stats">
-      <div class="stat"><b data-count="12" data-suffix="분">0</b><span>평균 첫 답변</span></div>
+      <div class="stat"><b data-count="12" data-suffix="분">0</b><span>평균 첫 연락</span></div>
       <div class="stat"><b data-count="4.9" data-dec="1" data-suffix="점">0</b><span>상담 만족도</span></div>
       <div class="stat"><b data-count="38" data-suffix="곳">0</b><span>제휴 렌트사</span></div>
     </div>
@@ -893,7 +913,16 @@ function phoneLoop(section, play, still){
     };
     step();
   }
-  onView($("#trust .badge"), ()=>{ burst(); countUp(); }, null, .6);
+  // 검증 기준이 한 줄씩 체크 → 도장 + 축하 효과 + 숫자 올라가기 (처음 볼 때 한 번)
+  const rows = $$("#vcard .vrow"), badge = $("#vcard .badge");
+  let done = false;
+  onView($("#vcard"), async ()=>{
+    if(done) return; done = true;
+    if(reduce){ rows.forEach(r=>r.classList.add("ok")); badge.style.cssText = "opacity:1;transform:rotate(-12deg)"; countUp(); return; }
+    for(const r of rows){ await sleep(520); r.classList.add("ok"); }
+    await sleep(420); badge.classList.add("on");
+    await sleep(220); burst(); countUp();
+  }, null, .55);
 })();
 
 /* ===== 선택 버튼 묶음 (신청서 고객 유형) ===== */
