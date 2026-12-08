@@ -202,8 +202,8 @@ section{position:relative}
 .st-card h3{font-size:28px;font-weight:800;letter-spacing:-.02em}
 .st-card p{margin-top:16px;font-size:17px;line-height:1.75;color:rgba(255,255,255,.78)}
 .st-car{position:absolute;left:50%;bottom:64px;width:min(94%,520px);margin-left:calc(min(94%,520px) / -2);z-index:2;will-change:transform}
-.st-car.photo{bottom:36px}
-.st-car img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 26px rgba(0,0,0,.45))}
+.st-car.photo{bottom:44px;height:250px}
+.st-car img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 1px rgba(255,255,255,.25)) drop-shadow(0 22px 26px rgba(0,0,0,.45))}
 .st-car svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 18px 24px rgba(0,0,0,.35))}
 .st-road{position:absolute;left:0;right:0;bottom:62px;height:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 44px,transparent 44px 88px);background-size:88px 3px}
 .stage.moving .st-road{animation:road .35s linear infinite}
@@ -219,7 +219,7 @@ section{position:relative}
   .st-card h3{font-size:22px}
   .st-card p{font-size:15px;margin-top:10px}
   .st-car{bottom:76px;width:100%;margin-left:-50%}
-  .st-car.photo{bottom:40px}
+  .st-car.photo{bottom:46px;height:180px}
   .st-road{bottom:74px}
 }
 
@@ -603,15 +603,13 @@ const QUOTES = [ // 견적함: 도착 순서대로
   {nm:"바로카렌탈",   sub:"보험·정비·세금 포함",       pr:57.9, c:"#6C7BFF"},
   {nm:"새길렌터카",   sub:"주행 연 2만km",             pr:61.5, c:"#E04B6A"}
 ];
-const STOCK = [ // 즉시 출고 슬라이드: nm 차 이름, d 설명, img 실제 사진(배경 없는 png, 없으면 그림으로 표시)
-  {nm:"중형 SUV 하이브리드", d:"연비도 공간도 챙긴<br>가족 여행 단골 SUV",            s:"suv",   col:"#E9EEF5", img:""},
-  {nm:"준대형 세단",         d:"조용하고 넉넉한 실내,<br>출퇴근도 의전도 한 대로",      s:"sedan", col:"#28334A", img:""},
-  {nm:"전기 SUV",            d:"충전 한 번에 길게,<br>유지비 걱정 없는 전기차",         s:"suv",   col:"#8D99AB", img:""},
-  {nm:"대형 RV 9인승",       d:"9명이 함께 타도 여유롭게,<br>단체 이동엔 이 차",        s:"van",   col:"#F2F4F7", img:""},
-  {nm:"준중형 세단",         d:"말해 뭐해,<br>첫 차로 가장 많이 고르는 세단",           s:"sedan", col:"#3D6FD8", img:""},
-  {nm:"소형 SUV",            d:"작지만 알찬 구성,<br>도심 주차도 가볍게",               s:"suv",   col:"#5D6F8E", img:""},
-  {nm:"중형 세단 LPG",       d:"연료비 부담은 낮게,<br>업무용으로 꾸준한 인기",         s:"sedan", col:"#C3CAD5", img:""},
-  {nm:"대형 SUV",            d:"넓은 3열과 힘 있는 주행,<br>어디든 든든하게",           s:"suv",   col:"#1B2335", img:""}
+const STOCK = [ // 즉시 출고 슬라이드(인기 전기 SUV): nm 차 이름, d 설명, img 배경 없는 사진(제조사 공식 이미지, 없으면 s·col 그림으로 표시)
+  {nm:"기아 EV3",         d:"작은 차체에 넉넉한 주행거리,<br>첫 전기차로 딱",      img:"img/ev3.webp",     s:"suv", col:"#E9EEF5"},
+  {nm:"테슬라 모델 Y",    d:"긴 주행거리와 넓은 트렁크,<br>전기 SUV의 기준",       img:"img/model-y.webp", s:"suv", col:"#E9EEF5"},
+  {nm:"기아 EV5",         d:"넓은 실내와 평평한 바닥,<br>가족 전기 SUV",           img:"img/ev5.webp",     s:"suv", col:"#E9EEF5"},
+  {nm:"현대 아이오닉 5",  d:"거실처럼 넓은 실내,<br>현대 대표 전기차",              img:"img/ioniq5.webp",  s:"suv", col:"#8D99AB"},
+  {nm:"현대 아이오닉 9",  d:"3열까지 여유로운<br>대형 전기 SUV",                    img:"img/ioniq9.webp",  s:"suv", col:"#1B2335"},
+  {nm:"기아 EV9",         d:"7인승 대형 전기 SUV,<br>장거리도 든든하게",            img:"img/ev9.webp",     s:"suv", col:"#E9EEF5"}
 ];
 const SVC = [ // 사방으로 퍼지는 서비스 칩: x,y = 퍼진 위치(vw, vh), d = 마우스 따라 움직이는 정도
   {ic:"🔧", t:"정기 정비",     x:-30, y:-30, lg:1, d:20},
@@ -819,13 +817,14 @@ function phoneLoop(section, play, still){
   let i = 0, busy = false, timer = 0, inView = false, hold = false;
   const fill = c=>{
     txt.innerHTML = `<h3>${c.nm}</h3><p>${c.d}</p>`;
-    car.innerHTML = c.img ? `<img src="${c.img}" alt="" decoding="async">` : carSvg(c.s,c.col);
+    car.innerHTML = c.img ? `<img src="${c.img}" alt="${c.nm}" decoding="async">` : carSvg(c.s,c.col);
     car.classList.toggle("photo", !!c.img);
     dots.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-current", k===i));
   };
   dots.innerHTML = STOCK.map((c,k)=>`<button type="button" aria-label="${k+1}번째 차량: ${c.nm}"></button>`).join("");
   fill(STOCK[0]);
-  const drive = (from,to,ms,ease)=>car.animate([{transform:`translateX(${from}%)`},{transform:`translateX(${to}%)`}],{duration:ms,easing:ease,fill:"forwards"}).finished;
+  STOCK.forEach(c=>{ if(c.img){ const im = new Image(); im.src = c.img; } }); // 넘길 때 깜빡이지 않게 미리 받아 둠
+  const drive = (from,to,ms,ease)=>(car.getAnimations().forEach(a=>a.cancel()), car).animate([{transform:`translateX(${from}%)`},{transform:`translateX(${to}%)`}],{duration:ms,easing:ease,fill:"forwards"}).finished;
   async function go(n, dir){
     if(busy || n===i) return;
     busy = true; n = (n+N)%N;
