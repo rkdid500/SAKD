@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>검증 상담사 구간 시안 비교</title>
+<style>
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+:root{--night:#071226;--navy:#0C1F3F;--navy-2:#16305B;--mint:#0DDDD9;--ink:#141B2B;--sub:#5A6577}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard",system-ui,sans-serif;background:#EEF1F5;color:var(--ink);padding:56px 20px 80px}
+h1{text-align:center;font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.02em}
+.grid{max-width:1500px;margin:44px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:1180px){.grid{grid-template-columns:1fr;max-width:640px}}
+.opt{border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 20px 40px -28px rgba(20,27,43,.45)}
+.opt header{display:flex;align-items:center;gap:12px;padding:16px 20px}
+.opt header b{width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:900}
+.opt header span{font-weight:700;font-size:16px}
+.opt header em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;background:#E3FAFB;color:#0B7FB0}
+.stage{position:relative;height:600px;background:radial-gradient(120% 70% at 50% 0%,var(--navy-2) 0%,var(--navy) 40%,var(--night) 100%);color:#fff;text-align:center;overflow:hidden;padding:44px 24px 0}
+.stage h2{font-size:30px;font-weight:900;line-height:1.25;letter-spacing:-.03em}
+.stage .sub{margin-top:10px;font-size:15px;color:rgba(255,255,255,.7)}
+.replay{position:absolute;right:14px;bottom:14px;height:32px;padding:0 12px;border-radius:16px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:700 12px "Pretendard",sans-serif;cursor:pointer;z-index:5}
+
+/* ===== A: 검증 체크리스트 + 도장 ===== */
+.chk{width:min(100%,340px);margin:30px auto 0;display:flex;flex-direction:column;gap:10px;text-align:left}
+.row{display:flex;align-items:center;gap:14px;height:58px;padding:0 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:16px;font-weight:700;color:rgba(255,255,255,.4);transition:background .4s,border-color .4s,color .4s}
+.row i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.row i svg{width:16px;height:16px;stroke:var(--navy);stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .1s}
+.row small{margin-left:auto;font-size:12px;font-weight:700;color:var(--mint);opacity:0;transition:opacity .3s .2s}
+.row.ok{background:rgba(13,221,217,.1);border-color:rgba(13,221,217,.45);color:#fff}
+.row.ok i{background:var(--mint);border-color:var(--mint)}
+.row.ok i svg{stroke-dashoffset:0}
+.row.ok small{opacity:1}
+.stamp{position:absolute;left:50%;bottom:30px;width:124px;height:124px;margin-left:-62px;opacity:0;transform:scale(2.4) rotate(-30deg)}
+.stamp.on{animation:stamp .5s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes stamp{to{opacity:1;transform:scale(1) rotate(-12deg)}}
+.stamp svg{width:100%;height:100%}
+.ring{position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--mint);opacity:0}
+.stamp.on .ring{animation:ring .8s .25s ease-out}
+@keyframes ring{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(1.6)}}
+
+/* ===== B: 상담사 카드 펼치기 ===== */
+.fan{position:relative;height:330px;margin-top:34px}
+.card{position:absolute;left:50%;top:10px;width:156px;height:236px;margin-left:-78px;border-radius:22px;background:linear-gradient(170deg,#fff,#EEF3F8);color:var(--ink);padding:22px 16px;box-shadow:0 30px 40px -24px rgba(0,0,0,.6);transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-origin:50% 120%}
+.card .av{width:72px;height:72px;margin:0 auto;border-radius:50%;background:var(--c,#DCE6F0);display:grid;place-items:end center;overflow:hidden}
+.card .av svg{width:56px;height:56px;fill:var(--navy);opacity:.75}
+.card b{display:block;margin-top:14px;font-size:16px;font-weight:900}
+.card span{display:block;margin-top:4px;font-size:12px;color:var(--sub)}
+.card .st{margin-top:10px;font-size:13px;font-weight:700;color:#E6A100}
+.card .ok{position:absolute;left:50%;bottom:16px;transform:translateX(-50%) scale(2) rotate(-10deg);opacity:0;height:28px;padding:0 12px;border-radius:14px;border:2px solid #0B7FB0;color:#0B7FB0;font-size:12px;font-weight:900;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.card.ok .ok{animation:okst .4s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes okst{to{opacity:1;transform:translateX(-50%) scale(1) rotate(-10deg)}}
+.fan.open .card:nth-child(1){transform:translateX(-128px) rotate(-14deg)}
+.fan.open .card:nth-child(2){transform:translateX(-43px) rotate(-5deg)}
+.fan.open .card:nth-child(3){transform:translateX(43px) rotate(5deg)}
+.fan.open .card:nth-child(4){transform:translateX(128px) rotate(14deg)}
+@media (max-width:460px){
+  .card{width:118px;height:200px;margin-left:-59px;padding:16px 8px}
+  .card .av{width:56px;height:56px}.card .av svg{width:44px;height:44px}
+  .card b{font-size:13px;margin-top:10px}.card span{font-size:11px}.card .st{font-size:12px;margin-top:6px}
+  .card .ok{font-size:10px;height:24px;padding:0 8px;bottom:12px}
+  .fan.open .card:nth-child(1){transform:translateX(-64px) rotate(-10deg)}
+  .fan.open .card:nth-child(2){transform:translateX(-21px) rotate(-3deg)}
+  .fan.open .card:nth-child(3){transform:translateX(21px) rotate(3deg)}
+  .fan.open .card:nth-child(4){transform:translateX(64px) rotate(10deg)}
+}
+.bline{position:absolute;left:0;right:0;bottom:46px;font-size:14px;font-weight:700;color:rgba(255,255,255,.75)}
+.bline em{font-style:normal;color:var(--mint)}
+
+/* ===== C: 큰 숫자 + 원형 게이지 ===== */
+.nums{display:flex;flex-direction:column;gap:18px;margin-top:34px;align-items:center}
+.num{display:flex;align-items:center;gap:20px;width:min(100%,360px);text-align:left}
+.gauge{flex:none;width:96px;height:96px;position:relative}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:7}
+.gauge .bg{stroke:rgba(255,255,255,.1)}
+.gauge .fg{stroke:var(--mint);stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.num big{display:block;font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.num big small{font-size:24px;font-weight:700;margin-left:2px}
+.num span{display:block;margin-top:6px;font-size:14px;color:rgba(255,255,255,.65)}
+</style>
+</head>
+<body>
+<h1>검증 상담사 구간 시안</h1>
+
+<div class="grid">
+
+  <section class="opt">
+    <header><b>A</b><span>검증 과정 체크 + 도장</span><em>추천</em></header>
+    <div class="stage" id="A">
+      <h2>검증된 상담사만<br>연결해요.</h2>
+      <p class="sub">검증을 통과한 상담사만 배정돼요.</p>
+      <div class="chk">
+        <div class="row"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>자격증 확인<small>통과</small></div>
+        <div class="row"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>경력 3년 이상<small>통과</small></div>
+        <div class="row"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>고객 평점 4.5 이상<small>통과</small></div>
+        <div class="row"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>민원 이력 없음<small>통과</small></div>
+      </div>
+      <div class="stamp" aria-hidden="true">
+        <span class="ring"></span>
+        <svg viewBox="0 0 120 120"><path fill="#0DDDD9" d="M60 4l10 9 13-3 5 12 13 4-1 13 10 9-8 11 4 13-12 6-2 13-13 1-8 11-11-7-11 7-8-11-13-1-2-13-12-6 4-13-8-11 10-9-1-13 13-4 5-12 13 3z"/><text x="60" y="56" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="17" fill="#0C1F3F">검증</text><text x="60" y="78" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="17" fill="#0C1F3F">완료</text></svg>
+      </div>
+      <button class="replay" type="button">다시 보기</button>
+    </div>
+  </section>
+
+  <section class="opt">
+    <header><b>B</b><span>상담사 카드 펼치기</span></header>
+    <div class="stage" id="B">
+      <h2>검증된 상담사만<br>연결해요.</h2>
+      <p class="sub">검증을 통과한 상담사만 배정돼요.</p>
+      <div class="fan">
+        <div class="card" style="--c:#DCEBFA"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M2 24c0-6 4.5-9 10-9s10 3 10 9z"/></svg></div><b>김*진 상담사</b><span>경력 7년</span><div class="st">★ 4.9</div><div class="ok">✓ 검증 완료</div></div>
+        <div class="card" style="--c:#DDF7F8"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M2 24c0-6 4.5-9 10-9s10 3 10 9z"/></svg></div><b>이*호 상담사</b><span>경력 5년</span><div class="st">★ 4.8</div><div class="ok">✓ 검증 완료</div></div>
+        <div class="card" style="--c:#E8E6FB"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M2 24c0-6 4.5-9 10-9s10 3 10 9z"/></svg></div><b>박*연 상담사</b><span>경력 9년</span><div class="st">★ 5.0</div><div class="ok">✓ 검증 완료</div></div>
+        <div class="card" style="--c:#FDEFD9"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M2 24c0-6 4.5-9 10-9s10 3 10 9z"/></svg></div><b>최*우 상담사</b><span>경력 6년</span><div class="st">★ 4.9</div><div class="ok">✓ 검증 완료</div></div>
+      </div>
+      <p class="bline">평균 첫 연락 <em>12분</em> · 상담 만족도 <em>4.9점</em></p>
+      <button class="replay" type="button">다시 보기</button>
+    </div>
+  </section>
+
+  <section class="opt">
+    <header><b>C</b><span>큰 숫자 + 원형 게이지</span></header>
+    <div class="stage" id="C">
+      <h2>검증된 상담사만<br>연결해요.</h2>
+      <div class="nums">
+        <div class="num"><div class="gauge"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" data-p=".8"/></svg></div><div><big data-to="12" data-dec="0">0<small>분</small></big><span>평균 첫 연락</span></div></div>
+        <div class="num"><div class="gauge"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" data-p=".98"/></svg></div><div><big data-to="4.9" data-dec="1">0<small>점</small></big><span>상담 만족도</span></div></div>
+        <div class="num"><div class="gauge"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" data-p=".76"/></svg></div><div><big data-to="38" data-dec="0">0<small>곳</small></big><span>제휴 렌트사</span></div></div>
+      </div>
+      <button class="replay" type="button">다시 보기</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const $ = (s,el=document)=>el.querySelector(s), $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+
+function loop(el, play, reset){
+  let run = 0;
+  const start = async ()=>{ const id = ++run; const alive = ()=>id===run; while(alive()){ reset(); await sleep(400); if(!alive()) return; await play(alive); await sleep(2600); } };
+  new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) start(); else run++; }),{threshold:.4}).observe(el);
+  $(".replay",el).onclick = start;
+}
+
+/* A */
+(()=>{ const el = $("#A"), rows = $$(".row",el), stamp = $(".stamp",el);
+  loop(el, async alive=>{
+    for(const r of rows){ await sleep(550); if(!alive()) return; r.classList.add("ok"); }
+    await sleep(450); stamp.classList.add("on");
+  }, ()=>{ rows.forEach(r=>r.classList.remove("ok")); stamp.classList.remove("on"); });
+})();
+
+/* B */
+(()=>{ const el = $("#B"), fan = $(".fan",el), cards = $$(".card",el);
+  loop(el, async alive=>{
+    await sleep(200); fan.classList.add("open"); await sleep(900);
+    for(const c of cards){ if(!alive()) return; c.classList.add("ok"); await sleep(380); }
+  }, ()=>{ fan.classList.remove("open"); cards.forEach(c=>c.classList.remove("ok")); });
+})();
+
+/* C */
+(()=>{ const el = $("#C"), fgs = $$(".fg",el), bigs = $$("big",el);
+  const set = (b,v)=>{ b.firstChild.nodeValue = v; };
+  loop(el, async alive=>{
+    fgs.forEach(f=>f.style.strokeDashoffset = 264*(1-f.dataset.p));
+    const t0 = performance.now(), dur = 1400;
+    await new Promise(res=>{ const tick = now=>{ const k = Math.min(1,(now-t0)/dur), e = 1-Math.pow(1-k,3);
+      bigs.forEach(b=>set(b,(b.dataset.to*e).toFixed(+b.dataset.dec))); if(k<1 && alive()) requestAnimationFrame(tick); else res(); }; requestAnimationFrame(tick); });
+  }, ()=>{ fgs.forEach(f=>f.style.strokeDashoffset = 264); bigs.forEach(b=>set(b,"0")); });
+})();
+</script>
+</body>
+</html>
