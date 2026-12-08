@@ -104,22 +104,54 @@ section{position:relative}
 .split.rev .split-text{order:-1}
 @media (max-width:860px){.split{grid-template-columns:1fr;gap:48px;text-align:center}.split.rev .split-text{order:0}.apply{padding:110px 0}}
 .phone{width:300px;height:610px;margin-inline:auto;border-radius:46px;background:#0E1626;padding:12px;box-shadow:0 40px 80px -30px rgba(12,31,63,.45),inset 0 0 0 2px #2A3650;position:relative}
-.phone-screen{position:relative;width:100%;height:100%;border-radius:36px;background:#fff;overflow:hidden}
+.phone-screen{position:relative;width:100%;height:100%;border-radius:36px;background:#fff;overflow:hidden;text-align:left}
 .phone-notch{position:absolute;top:10px;left:50%;translate:-50% 0;width:88px;height:24px;border-radius:12px;background:#0E1626;z-index:3}
 .ps{position:absolute;inset:0;padding:54px 18px 18px;transition:transform .55s var(--ease),opacity .4s;display:flex;flex-direction:column}
 .ps:not(.on){opacity:0;transform:translateX(30px);pointer-events:none}
 .ps.out{transform:translateX(-30px)}
 .ps-step{font-size:12px;font-weight:700;color:var(--mint-ink)}
 .ps-tit{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:6px 0 16px;line-height:1.3}
-.ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ps-car{border:1.5px solid var(--line);border-radius:14px;padding:10px 8px 8px;font-size:12px;font-weight:600;text-align:center;transition:border-color .25s,background .25s}
-.ps-car svg{width:100%;height:34px;color:#B7C2D2;margin-bottom:4px}
-.ps-car.pick{border-color:var(--mint);background:#E8EEFF}
-.ps-car.pick svg{color:var(--navy)}
-.ps-opt{display:flex;justify-content:space-between;align-items:center;height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-size:14px;font-weight:600;margin-bottom:8px;transition:border-color .25s,background .25s}
-.ps-opt small{font-size:12px;color:var(--sub);font-weight:500}
-.ps-opt.pick{border-color:var(--mint);background:#E8EEFF}
-.ps-bar{margin-top:auto;height:50px;border-radius:14px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center;transition:transform .2s}
+/* 신청서 화면 */
+.pa-cars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pa-cars span{height:34px;border-radius:10px;border:1.5px solid var(--line);font-size:12px;font-weight:700;display:grid;place-items:center;color:var(--sub);transition:all .25s}
+.pa-cars span.pick{border-color:var(--mint);background:#E8EEFF;color:var(--mint-ink)}
+.pa-fld{margin-top:14px}
+.pa-fld small{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.pa-fld div{height:42px;border-radius:12px;border:1.5px solid var(--line);padding:0 13px;display:flex;align-items:center;font-size:14px;font-weight:600;transition:border-color .2s}
+.pa-fld div.focus{border-color:var(--mint)}
+.pa-fld div:empty::before{content:attr(data-ph);color:#AAB3C2;font-weight:400}
+.pa-agr{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:12px;color:var(--sub)}
+.pa-agr i{width:18px;height:18px;border-radius:6px;border:1.5px solid #C3CAD5;display:grid;place-items:center;transition:all .2s}
+.pa-agr i.pick{background:var(--mint);border-color:var(--mint)}
+.pa-agr i.pick::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translateY(-1px)}
+/* 전화 수신 화면 */
+.ps-call{background:linear-gradient(180deg,var(--navy),#1B2A6B);color:#fff;align-items:center;justify-content:center;text-align:center;gap:10px}
+.ps-call small{font-size:13px;opacity:.7}
+.ps-call b{font-size:21px}
+.ps-call .av{width:82px;height:82px;border-radius:50%;background:#E8EEFF;color:var(--mint-ink);display:grid;place-items:center;font-weight:900;font-size:22px;animation:ring 1.2s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(91,140,255,.6)}100%{box-shadow:0 0 0 24px rgba(91,140,255,0)}}
+.ps-call .keys{display:flex;gap:56px;margin-top:80px}
+.ps-call .keys i{width:58px;height:58px;border-radius:50%;background:#E04B6A}
+.ps-call .keys i+i{background:var(--mint)}
+/* 상담사 대화 화면 */
+.chat-who{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.chat-who i{width:36px;height:36px;border-radius:50%;background:#E8EEFF;color:var(--mint-ink);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px}
+.chat-who b{font-size:15px}.chat-who span{display:block;font-size:11px;color:var(--sub)}
+.chat-box{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.bub{max-width:84%;padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.bub.on{opacity:1;transform:none}
+.bub.me{align-self:flex-end;background:var(--mint);color:#fff;border-bottom-right-radius:5px}
+.bub.them{align-self:flex-start;background:#EEF1F6;border-bottom-left-radius:5px}
+.typing{align-self:flex-start;background:#EEF1F6;border-radius:16px;padding:12px 13px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9AA6B8;animation:tdot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{50%{transform:translateY(-4px);opacity:.5}}
+.booked{margin-top:auto;border-radius:16px;background:var(--navy);color:#fff;padding:15px;font-size:13px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.booked.on{opacity:1;transform:none}
+.booked b{display:block;font-size:15px;margin-bottom:4px}
+.consult{padding:150px 0;background:var(--paper)}
+.split-text .btn{margin-top:30px}
+.ps-bar{margin-top:auto;height:50px;border-radius:14px;background:var(--mint);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center;transition:transform .2s}
 .ps-bar.press{transform:scale(.95)}
 .ps-done{align-items:center;justify-content:center;text-align:center}
 .check{width:88px;height:88px;border-radius:50%;background:var(--mint);display:grid;place-items:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
@@ -357,40 +389,38 @@ section{position:relative}
 <!-- 2. 신청 -->
 <section class="apply" id="apply" data-head="light">
   <div class="wrap split">
-    <div class="phone" aria-label="견적 신청 화면 예시" role="img">
-      <div class="phone-screen">
+    <div class="phone" aria-label="상담 신청 과정 예시: 신청서 작성, 접수 완료, 상담사 전화" role="img">
+      <div class="phone-screen" id="paScreen">
         <div class="phone-notch"></div>
         <div class="tap" id="tap"></div>
         <div class="ps on" data-s="0">
-          <span class="ps-step">1 / 3</span>
-          <strong class="ps-tit">어떤 차가<br>필요하세요?</strong>
-          <div class="ps-grid">
-            <div class="ps-car"><svg><use href="#sedan"/></svg>세단</div>
-            <div class="ps-car" id="psPick"><svg><use href="#suv"/></svg>SUV</div>
-            <div class="ps-car"><svg><use href="#van"/></svg>RV</div>
-            <div class="ps-car"><svg><use href="#sedan"/></svg>전기차</div>
-          </div>
-          <div class="ps-bar">다음</div>
+          <span class="ps-step">무료 상담 신청</span>
+          <strong class="ps-tit">차종과 연락처만<br>남겨 주세요</strong>
+          <div class="pa-cars"><span>세단</span><span id="paSuv">SUV</span><span>RV</span><span>전기차</span></div>
+          <div class="pa-fld"><small>이름</small><div data-ph="이름 입력" id="paName"></div></div>
+          <div class="pa-fld"><small>연락처</small><div data-ph="010-0000-0000" id="paTel"></div></div>
+          <div class="pa-agr"><i id="paAgr"></i>개인정보 수집·이용 동의</div>
+          <div class="ps-bar" id="paSend">무료 상담 신청</div>
         </div>
-        <div class="ps" data-s="1">
-          <span class="ps-step">2 / 3</span>
-          <strong class="ps-tit">얼마나<br>타실 건가요?</strong>
-          <div class="ps-opt">36개월 <small>짧게</small></div>
-          <div class="ps-opt" id="psOpt">48개월 <small>가장 많이 선택</small></div>
-          <div class="ps-opt">60개월 <small>월 요금 낮게</small></div>
-          <div class="ps-bar" id="psSend">견적 요청</div>
-        </div>
-        <div class="ps ps-done" data-s="2">
+        <div class="ps ps-done" data-s="1">
           <div class="check"><svg viewBox="0 0 48 48"><path d="M12 25l8 8 16-18"/></svg></div>
-          <strong class="ps-tit">견적 요청 완료</strong>
-          <p>렌트사 견적이 도착하면 알려 드려요</p>
+          <strong class="ps-tit">접수 완료</strong>
+          <p>담당 상담사가 배정됐어요</p>
+        </div>
+        <div class="ps ps-call" data-s="2">
+          <small>전화 수신 중</small>
+          <div class="av">싹딜</div>
+          <b>싹딜 상담사</b>
+          <small>맞춤 견적 안내</small>
+          <div class="keys"><i></i><i></i></div>
         </div>
       </div>
     </div>
     <div class="split-text reveal">
-      <p class="kicker">간편 신청</p>
-      <h2 class="h2">견적 요청은<br>세 번 누르면 끝.</h2>
-      <p class="lead">차종, 기간만 고르면 돼요.<br>전화번호는 상담이 필요할 때만 남기세요.</p>
+      <p class="kicker">간편 상담 신청</p>
+      <h2 class="h2">30초면 끝.<br>상담사가 먼저<br>연락드려요.</h2>
+      <p class="lead">차종과 연락처만 남기세요.<br>조건에 맞는 견적을 전화로 안내해 드려요.</p>
+      <a class="btn btn-mint" href="#cta">지금 상담 신청하기</a>
     </div>
   </div>
 </section>
@@ -475,6 +505,28 @@ section{position:relative}
       <h2 class="h2">궁금한 건<br>여기서 먼저.</h2>
     </div>
     <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- 9-1. 1:1 상담 (상담사 대화) -->
+<section class="consult" id="consult" data-head="light">
+  <div class="wrap split rev">
+    <div class="split-text reveal">
+      <p class="kicker">1:1 상담</p>
+      <h2 class="h2">궁금한 건<br>상담사가 직접.</h2>
+      <p class="lead">업종·예산에 맞춰 1:1로 안내해 드려요.<br>신청하시면 전화로 연락드려요.</p>
+      <a class="btn btn-mint" href="#cta">상담 신청하기</a>
+    </div>
+    <div class="phone" aria-label="상담사와 대화 예시" role="img">
+      <div class="phone-screen">
+        <div class="phone-notch"></div>
+        <div class="ps on" style="padding-top:50px">
+          <div class="chat-who"><i>싹딜</i><div><b>싹딜 상담사</b><span>신청 후 순서대로 연락</span></div></div>
+          <div class="chat-box" id="chatBox"></div>
+          <div class="booked" id="chatBook"><b>전화 상담 예약 완료</b>오늘 오후 2시에 연락드릴게요</div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -660,31 +712,57 @@ if(motion){
   });
 }
 
-/* ===== 2. 폰 화면 자동 재생 ===== */
+/* ===== 폰 화면 자동 재생 공통: 화면에 보일 때만 반복, 벗어나면 멈춤 ===== */
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+function phoneLoop(section, play, still){
+  if(reduce){ still(); return; }
+  let run = 0; // 실행 번호: 화면을 벗어나면 올려서 진행 중인 재생을 끊음
+  onView(section, async ()=>{
+    const id = ++run;
+    const alive = ()=>id===run;
+    while(alive()){ await play(alive); }
+  }, ()=>{ run++; }, .3);
+}
+
+/* ===== 2. 신청서 → 접수 → 상담사 전화 ===== */
 (()=>{
-  const screens = $$(".ps"), tap = $("#tap"), phone = $(".phone-screen");
-  let timer = null, step = 0;
-  const at = el => { // 손가락 표시를 요소 위치로
-    const a = el.getBoundingClientRect(), b = phone.getBoundingClientRect();
-    tap.style.left = (a.left - b.left + a.width/2)+"px"; tap.style.top = (a.top - b.top + a.height/2)+"px";
-  };
-  const press = (el, cls="pick") => { tap.classList.add("down"); setTimeout(()=>{tap.classList.remove("down"); el.classList.add(cls);},160); };
+  const scr = $("#paScreen"), screens = $$(".ps",scr), tap = $("#tap");
+  const name = $("#paName"), tel = $("#paTel");
   const show = i => screens.forEach((s,k)=>{ s.classList.toggle("on",k===i); s.classList.toggle("out",k<i); });
-  const seq = [
-    ()=>{ show(0); $$(".pick,.press").forEach(e=>e.classList.remove("pick","press")); tap.style.opacity=1; at($("#psPick")); },
-    ()=>press($("#psPick")),
-    ()=>at($(".ps[data-s='0'] .ps-bar")),
-    ()=>{ press($(".ps[data-s='0'] .ps-bar"),"press"); },
-    ()=>{ show(1); at($("#psOpt")); },
-    ()=>press($("#psOpt")),
-    ()=>at($("#psSend")),
-    ()=>press($("#psSend"),"press"),
-    ()=>{ show(2); tap.style.opacity=0; },
-    ()=>{}, ()=>{}
-  ];
-  const run = ()=>{ seq[step](); step = (step+1)%seq.length; };
-  if(reduce){ show(2); tap.style.display="none"; return; }
-  onView($("#apply"), ()=>{ if(!timer){ step=0; run(); timer=setInterval(run,850);} }, ()=>{ clearInterval(timer); timer=null; }, .3);
+  const at = el => { const a = el.getBoundingClientRect(), b = scr.getBoundingClientRect();
+    tap.style.left = (a.left-b.left+a.width/2)+"px"; tap.style.top = (a.top-b.top+a.height/2)+"px"; };
+  const press = async el => { at(el); await sleep(600); tap.classList.add("down"); await sleep(160); tap.classList.remove("down"); };
+  const type = async (el,txt,sp,alive) => { el.classList.add("focus");
+    for(let i=1;i<=txt.length && alive();i++){ el.textContent = txt.slice(0,i); await sleep(sp); } el.classList.remove("focus"); };
+  phoneLoop($("#apply"), async alive=>{
+    show(0); name.textContent = ""; tel.textContent = "";
+    $$(".pick,.press",scr).forEach(e=>e.classList.remove("pick","press")); tap.style.opacity = 1;
+    await sleep(500); if(!alive()) return;
+    await press($("#paSuv")); $("#paSuv").classList.add("pick");
+    await press(name); await type(name,"김싹딜",140,alive);
+    await press(tel); await type(tel,"010-1234-5678",70,alive); if(!alive()) return;
+    await press($("#paAgr")); $("#paAgr").classList.add("pick");
+    await press($("#paSend")); $("#paSend").classList.add("press"); await sleep(150); $("#paSend").classList.remove("press");
+    tap.style.opacity = 0; show(1); await sleep(1900); if(!alive()) return;
+    show(2); await sleep(3000);
+  }, ()=>{ show(1); tap.style.display = "none"; });
+})();
+
+/* ===== 9-1. 상담사 대화 ===== */
+(()=>{
+  const box = $("#chatBox"), book = $("#chatBook");
+  const MSG = [["me","개인사업자인데 SUV 알아보고 있어요"],["them","비용 처리까지 고려해서 조건 3가지 준비해 드릴게요"],["me","전화로 자세히 듣고 싶어요"]];
+  const bubble = (w,t) => { const b = document.createElement("div"); b.className = `bub ${w}`; b.textContent = t; box.appendChild(b); return b; };
+  phoneLoop($("#consult"), async alive=>{
+    box.innerHTML = ""; book.classList.remove("on");
+    await sleep(600);
+    for(const [w,t] of MSG){
+      if(!alive()) return;
+      if(w==="them"){ const ty = document.createElement("div"); ty.className = "typing"; ty.innerHTML = "<i></i><i></i><i></i>"; box.appendChild(ty); await sleep(1200); ty.remove(); }
+      const b = bubble(w,t); await sleep(30); b.classList.add("on"); await sleep(1100);
+    }
+    book.classList.add("on"); await sleep(3200);
+  }, ()=>{ MSG.forEach(([w,t])=>bubble(w,t).classList.add("on")); book.classList.add("on"); });
 })();
 
 /* ===== 3. 견적 도착 → 월 요금 순 정렬 ===== */
