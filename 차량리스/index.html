@@ -77,7 +77,12 @@ section{position:relative}
 .reveal > *{will-change:transform}
 
 /* ===== 1. 첫 화면 (고정 + 스크롤로 장면 전환) ===== */
-.intro{height:100vh;height:100lvh;overflow:hidden;background:var(--night);color:#fff} /* lvh: 모바일 주소창이 접혀 화면이 커져도 아래 흰 바탕이 보이지 않게 */
+.intro{background:var(--night);color:#fff}
+.intro-car,.intro-title,.intro-lines p,.intro-shade{will-change:transform,opacity}
+@media (max-width:860px){.head.is-light{backdrop-filter:none;background:#fff}.head.is-solid{backdrop-filter:none;background:rgba(5,6,7,.96)}}
+/* 첫 화면 고정: JS 핀 대신 sticky (모바일에서 고정이 끊기거나 튀지 않게). lvh: 주소창이 접혀도 아래 흰 바탕이 안 보이게 */
+.intro-stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+html:not(.static-mode) .intro{height:calc(100vh + 2600px);height:calc(100lvh + 2600px)}
 .intro-bg{position:absolute;inset:0;display:grid;place-items:center}
 .intro-glow{position:absolute;width:120vmax;height:120vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(13,221,217,.08),rgba(13,221,217,0) 70%);top:50%;left:50%;translate:-50% -30%}
 /* 첫 화면 실사 차량 + 도로 (Higgsfield 생성 이미지) */
@@ -572,6 +577,7 @@ section{position:relative}
 
 <!-- 1. 첫 화면 -->
 <section class="intro" id="intro" data-head="dark">
+<div class="intro-stage">
   <div class="intro-bg">
     <div class="intro-glow"></div>
     <div class="intro-carwrap"><video class="intro-car" id="heroVid" autoplay muted loop playsinline preload="auto" poster="img/hero-car.webp" width="1920" height="1080" aria-label="도로를 달리는 흰색 전기 SUV"><source src="img/hero-car.mp4" type="video/mp4"></video></div>
@@ -590,6 +596,7 @@ section{position:relative}
     <p>복잡한 비교는 싹,<br><b>합리적인 선택은 싹딜.</b></p>
   </div>
   <div class="scroll-cue" aria-hidden="true"></div>
+</div>
 </section>
 
 <!-- 2. 신청 -->
@@ -902,8 +909,11 @@ if(motion){
   gsap.registerPlugin(ScrollTrigger);
 
   // 1. 첫 화면 고정 → 제목 사라짐 → 차 확대·어두워짐 → 문장 두 개 차례로
-  const lines = $$(".intro-lines p");
-  gsap.timeline({scrollTrigger:{trigger:"#intro",start:"top top",end:"+=2600",scrub:true,pin:true,anticipatePin:1}})
+  const lines = $(".intro-lines p");
+  // 모바일에서 영상 재생 + 확대를 동시에 하면 버벅임 → 조금 내려가면 영상 멈춤, 맨 위로 오면 다시 재생
+  const hv = document.getElementById("heroVid"), touch = matchMedia("(pointer:coarse)").matches;
+  function introVid(st){ if(!touch||!hv) return; if(st.progress>.04){ if(!hv.paused) hv.pause(); } else if(hv.paused) hv.play().catch(()=>{}); }
+  gsap.timeline({scrollTrigger:{trigger:"#intro",start:"top top",end:"bottom bottom",scrub:true,onUpdate:introVid}})
     .to(".intro-title",{opacity:0,y:-60,duration:.5},"a")
     .to(".scroll-cue",{opacity:0,duration:.2},"a")
     .to(".intro-car",{scale:1.9,y:"8%",duration:1},"a")
