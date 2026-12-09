@@ -145,7 +145,7 @@ section{position:relative}
 .pv-rows b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:#AAB3C2;transition:color .3s}
 .pv-rows li.ok b{color:var(--ink)}
 .pv-rows b small{font-size:11px;font-weight:600;color:var(--sub);margin-left:2px}
-.pv-gap{margin-top:auto;height:50px;border-radius:14px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .45s var(--ease)}
+.pv-gap{margin-top:auto;height:50px;border-radius:14px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:.3em;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .45s var(--ease)}
 .pv-gap b{color:var(--mint);font-weight:800}
 .pv-gap.in{opacity:1;transform:none}
 .pv-chips{flex:1;display:flex;flex-wrap:wrap;gap:10px 8px;align-content:center;justify-content:center;padding-bottom:30px}
@@ -428,7 +428,7 @@ section{position:relative}
   .apply .split,.stock-wrap,.trust .wrap,.types .wrap,.faq .wrap,.cta .wrap{width:min(100% - 80px,1320px)}
 
   /* 신청: 제목 크게 */
-  .apply .h2{font-size:clamp(46px,4.6vw,72px)}
+  .apply .h2{font-size:clamp(40px,3.9vw,60px)}
   .apply .lead{font-size:clamp(18px,1.45vw,22px)}
 
   /* 즉시 출고: 큰 카드 3장씩 + 좌우 넘김 버튼 */
