@@ -301,7 +301,7 @@ section{position:relative}
 .types-head{text-align:center;margin-bottom:40px}
 /* 유형 하나씩 크게: 3D 그림 + 유형 버튼 + 큰 제목 + 한 줄 설명, 4초마다 다음 유형 */
 .tstage{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px}
-.tart{position:relative;width:min(72vw,300px);aspect-ratio:1}
+.tart{position:relative;width:min(64vw,264px);aspect-ratio:1}
 .tart::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(13,221,217,.30),rgba(13,221,217,0) 68%);animation:tglow 4s ease-in-out infinite}
 .tart img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(18,28,44,.16));opacity:0;transform:translateY(30px) scale(.82) rotate(-8deg);transition:opacity .45s,transform .7s cubic-bezier(.34,1.56,.64,1)}
 .tart img.on{opacity:1;transform:none}
@@ -445,7 +445,7 @@ section{position:relative}
   .types-head{margin-bottom:clamp(8px,2vh,24px)}
   .types-head .h2{font-size:clamp(40px,3.8vw,60px)}
   .tstage{flex-direction:row;justify-content:center;gap:clamp(40px,6vw,110px);text-align:left}
-  .tart{width:clamp(300px,min(32vw,52vh),500px)}
+  .tart{width:clamp(260px,min(28vw,46vh),440px)}
   .tbody{align-items:flex-start;flex:0 1 640px}
   .ttabs{flex-wrap:wrap;overflow:visible}
   .ttab{height:48px;padding:0 20px;border-radius:24px;font-size:16px}
