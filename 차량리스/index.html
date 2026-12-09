@@ -77,7 +77,7 @@ section{position:relative}
 .reveal > *{will-change:transform}
 
 /* ===== 1. 첫 화면 (고정 + 스크롤로 장면 전환) ===== */
-.intro{height:100vh;height:100svh;overflow:hidden;background:var(--night);color:#fff}
+.intro{height:100vh;height:100lvh;overflow:hidden;background:var(--night);color:#fff} /* lvh: 모바일 주소창이 접혀 화면이 커져도 아래 흰 바탕이 보이지 않게 */
 .intro-bg{position:absolute;inset:0;display:grid;place-items:center}
 .intro-glow{position:absolute;width:120vmax;height:120vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(13,221,217,.08),rgba(13,221,217,0) 70%);top:50%;left:50%;translate:-50% -30%}
 /* 첫 화면 실사 차량 + 도로 (Higgsfield 생성 이미지) */
