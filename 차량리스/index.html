@@ -139,6 +139,23 @@ html:not(.static-mode) .intro{height:calc(100vh + 2600px);height:calc(100lvh + 2
 .ps-bar.press{transform:scale(.95)}
 /* 휴대폰 영상 장면 */
 .pv-note{margin-top:22px;text-align:center;font-size:14px;font-weight:600;color:var(--sub)}
+/* 모바일: 휴대폰 영상과 문구를 양옆에 나란히 (한 화면에 함께 보이게) */
+@media (max-width:860px){
+  .apply{padding:72px 0 64px}
+  .apply .split{grid-template-columns:auto 1fr;gap:14px;text-align:left;align-items:center;width:min(100% - 28px,560px)}
+  .apply .phone{zoom:.52}
+  .apply .pv-note{margin-top:10px;font-size:11px;line-height:1.5}
+  .apply .pv-dot{display:block;height:0;overflow:hidden} /* 좁은 폭: 두 줄로 나눠 끊김 없이 */
+  .apply .kicker{font-size:12px;margin-bottom:8px}
+  .apply .h2{font-size:clamp(19px,5.2vw,28px);line-height:1.3}
+  .apply .lead{margin-top:10px;font-size:13px;line-height:1.55}
+  .apply .lead br{display:none}
+  .apply .split-text .btn{margin:16px 0 0;height:40px;padding:0 12px;font-size:12px;border-radius:20px;white-space:nowrap}
+}
+@media (max-width:360px){
+  .apply .phone{zoom:.46}
+  .apply .split-text .btn{padding:0 10px;font-size:11.5px}
+}
 .ps .ps-tit{font-size:22px;margin-bottom:14px}
 .pv-rows{list-style:none;display:flex;flex-direction:column;gap:7px}
 .pv-rows li{display:flex;align-items:center;gap:10px;height:52px;padding:0 12px;border-radius:13px;border:1.5px solid var(--line);background:#fff;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .4s var(--ease),border-color .3s,background .3s}
@@ -642,7 +659,7 @@ html:not(.static-mode) .intro{height:calc(100vh + 2600px);height:calc(100lvh + 2
         </div>
       </div>
     </div>
-    <p class="pv-note">무료 비교견적 · 계약 의무 없이 상담 가능</p>
+    <p class="pv-note">무료 비교견적<span class="pv-dot"> · </span>계약 의무 없이 상담 가능</p>
     </div>
     <div class="split-text reveal">
       <p class="kicker">30초 간편 비교견적</p>
