@@ -785,11 +785,11 @@ const STOCK = [ // 즉시 출고 차량(인기 전기 SUV): nm 차 이름, img �
   {nm:"기아 EV9",        img:"img/ev9.webp",     ship:"이번 주 출고 가능", mo:"76.9"}
 ];
 const TYPES = [ // 고객 유형별 맞춤 비교: nm 유형, t 큰 제목, d 한 줄 설명, img 3D 그림, form 신청서 고객 유형 값
-  {nm:"사회초년생", t:"설레는 첫 차,<br>목돈 부담은 가볍게",         d:"초기 비용 부담을 줄인 조건부터 금융사별로 비교해 드려요.",   img:"img/type-first.webp",  form:"개인"},
-  {nm:"저신용자",   t:"이용 가능한 상품과<br>심사 조건부터 확인",    d:"내 상황에서 진행 가능한 금융사와 조건을 먼저 찾아 드려요.", img:"img/type-credit.webp", form:"개인"},
-  {nm:"직장인",     t:"예산에 맞는<br>월 납입금 비교",               d:"출퇴근부터 가족 차량까지, 쓰임새에 맞춰 비교해 드려요.",    img:"img/type-worker.webp", form:"개인"},
-  {nm:"개인사업자", t:"비용 처리와 이용 목적을<br>고려한 맞춤 견적", d:"비용 처리 여부까지 따져 유리한 상품을 찾아 드려요.",         img:"img/type-owner.webp",  form:"개인사업자"},
-  {nm:"법인사업자", t:"법인 전용 차량과<br>계약 조건 비교",          d:"법인 명의 계약 조건과 차량을 한 번에 비교해 드려요.",        img:"img/type-corp.webp",   form:"법인"}
+  {nm:"사회초년생", t:"설레는 첫 차,<br>목돈 부담은 가볍게",         d:"초기 비용 부담을 줄인 조건부터<br>금융사별로 비교해 드려요.",   img:"img/type-first.webp",  form:"개인"},
+  {nm:"저신용자",   t:"이용 가능한 상품과<br>심사 조건부터 확인",    d:"내 상황에서 진행 가능한<br>금융사와 조건을 먼저 찾아 드려요.", img:"img/type-credit.webp", form:"개인"},
+  {nm:"직장인",     t:"예산에 맞는<br>월 납입금 비교",               d:"출퇴근부터 가족 차량까지,<br>쓰임새에 맞춰 비교해 드려요.",    img:"img/type-worker.webp", form:"개인"},
+  {nm:"개인사업자", t:"비용 처리와 이용 목적을<br>고려한 맞춤 견적", d:"비용 처리 여부까지 따져<br>유리한 상품을 찾아 드려요.",         img:"img/type-owner.webp",  form:"개인사업자"},
+  {nm:"법인사업자", t:"법인 전용 차량과<br>계약 조건 비교",          d:"법인 명의 계약 조건과 차량을<br>한 번에 비교해 드려요.",        img:"img/type-corp.webp",   form:"법인"}
 ];
 const REVIEWS = [
   {r:5.0, txt:"견적이 다섯 곳에서 왔는데 같은 조건으로 정리돼 있어서 비교가 정말 쉬웠어요. 조건이 가장 맞는 곳으로 바로 진행했습니다.", car:"중형 SUV", who:"김*현", kind:"개인", s:"suv"},
@@ -1039,7 +1039,7 @@ window.__prodSeg = seg("#prodSeg");
   let cur = -1, inView = false, hover = false;
   if(reduce) st.classList.add("still"); // 움직임 줄이기 설정이면 자동 넘김 없음
   const hold = ()=>st.classList.toggle("hold", !inView || hover);
-  const fill = (t,i)=>{ title.innerHTML = t.t; desc.textContent = t.d; };
+  const fill = (t,i)=>{ title.innerHTML = t.t; desc.innerHTML = t.d; };
   function show(i, user){
     if(i === cur) return;
     const first = cur < 0; cur = i;
