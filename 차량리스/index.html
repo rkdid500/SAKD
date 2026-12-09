@@ -296,7 +296,7 @@ section{position:relative}
 .seg .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:10px;background:var(--mint);transition:transform .35s var(--ease),width .35s var(--ease)}
 
 /* ===== 6. 고객 유형별 맞춤 비교 ===== */
-.types{padding:140px 0;background:var(--paper)}
+.types{padding:140px 0;background:var(--paper);overflow:hidden} /* 옆에서 날아오는 카드가 가로 스크롤을 만들지 않게 */
 .types-head{text-align:center;margin-bottom:52px}
 .tgrid{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .tcard{height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:30px 18px 26px;border-radius:24px;background:#fff;border:1.5px solid var(--line);transition:border-color .25s,transform .25s var(--ease),box-shadow .25s}
@@ -912,6 +912,24 @@ $("#tgrid").addEventListener("click",e=>{
   $$("#typeSeg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===a.dataset.type));
   window.__typeSeg();
 });
+// 카드가 양옆에서 날아 들어옴 (모바일: 한 장씩 좌우 번갈아 / PC: 왼쪽 카드는 왼쪽에서, 오른쪽 카드는 오른쪽에서)
+if(motion){
+  const items = $$("#tgrid li");
+  const fly = {opacity:0, duration:.9, ease:"back.out(1.3)", clearProps:"transform,opacity"};
+  gsap.matchMedia()
+    .add("(max-width:860px)", ()=>{
+      items.forEach((li,i)=>gsap.from(li,{...fly, xPercent:i%2?110:-110, rotate:i%2?4:-4,
+        scrollTrigger:{trigger:li,start:"top 92%",toggleActions:"play none none reverse"}}));
+    })
+    .add("(min-width:861px)", ()=>{
+      const mid = (items.length-1)/2;
+      gsap.from(items,{...fly, stagger:.08,
+        x:i=>i<mid?-160*(mid-i+1):i>mid?160*(i-mid+1):0,
+        y:i=>i===mid?80:0,
+        rotate:i=>i<mid?-5:i>mid?5:0,
+        scrollTrigger:{trigger:"#tgrid",start:"top 85%",toggleActions:"play none none reverse"}});
+    });
+}
 
 /* ===== 8. 후기 한 줄 자동 흐름 (같은 목록을 두 번 이어 붙여 끊김 없이 반복) ===== */
 (()=>{
