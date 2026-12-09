@@ -537,6 +537,8 @@ html:not(.static-mode) .intro{height:calc(100vh + 2600px);height:calc(100lvh + 2
   .rcard p{font-size:17px;margin:16px 0}
 }
 /* ===== 움직임 줄이기 / 스크립트 실패 시: 모든 내용 고정 배치 ===== */
+/* 화면 밖 구간의 반복 애니메이션은 멈춤 (휴대폰 부담 감소) */
+section.off *,section.off *::before,section.off *::after{animation-play-state:paused!important}
 .static-mode .intro-lines{display:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
@@ -884,6 +886,10 @@ function onView(el, enter, leave, threshold=.35){
 
 /* ===== 첫 화면 글자 등장 ===== */
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add("is-ready")));
+
+/* ===== 화면 밖 구간 애니메이션 멈춤 ===== */
+const offIO = new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("off", !e.isIntersecting)),{rootMargin:"100px 0px"});
+document.querySelectorAll("main section, body > section").forEach(s=>offIO.observe(s));
 
 /* ===== 진행 막대 + 헤더 색 ===== */
 const prog = $("#prog"), head = $("#head");
