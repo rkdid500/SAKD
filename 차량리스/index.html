@@ -123,49 +123,50 @@ section{position:relative}
 .ps{position:absolute;inset:0;padding:54px 18px 18px;transition:transform .55s var(--ease),opacity .4s;display:flex;flex-direction:column}
 .ps:not(.on){opacity:0;transform:translateX(30px);pointer-events:none}
 .ps.out{transform:translateX(-30px)}
-.ps-step{font-size:12px;font-weight:700;color:var(--mint-ink)}
-.ps-tit{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:6px 0 16px;line-height:1.3}
-/* 신청서 화면 */
-.pa-cars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.pa-cars span{height:34px;border-radius:10px;border:1.5px solid var(--line);font-size:12px;font-weight:700;display:grid;place-items:center;color:var(--sub);transition:all .25s}
-.pa-cars span.pick{border-color:var(--mint);background:#E3FAFB;color:var(--mint-ink)}
-.pa-fld{margin-top:14px}
-.pa-fld small{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:6px}
-.pa-fld div{height:42px;border-radius:12px;border:1.5px solid var(--line);padding:0 13px;display:flex;align-items:center;font-size:14px;font-weight:600;transition:border-color .2s}
-.pa-fld div.focus{border-color:var(--mint)}
-.pa-fld div:empty::before{content:attr(data-ph);color:#AAB3C2;font-weight:400}
-.pa-agr{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:12px;color:var(--sub)}
-.pa-agr i{width:18px;height:18px;border-radius:6px;border:1.5px solid #C3CAD5;display:grid;place-items:center;transition:all .2s}
-.pa-agr i.pick{background:var(--mint);border-color:var(--mint)}
-.pa-agr i.pick::after{content:"";width:8px;height:4px;border:2px solid var(--navy);border-top:0;border-right:0;transform:rotate(-45deg) translateY(-1px)}
 /* 화면 전환: 나가는 화면을 먼저 지우고 들어오는 화면을 살짝 늦게 (두 화면 글자가 겹쳐 보이지 않게) */
 .ps.out{opacity:0;transition:transform .55s var(--ease),opacity .18s}
 .ps.on{transition-delay:.18s}
-/* 견적 도착 화면: 금융사별 월 납입금 + 계약 조건, 가장 맞는 견적 강조 */
-.ps-quote .ps-tit{margin-bottom:12px}
-.pq-list{list-style:none;display:flex;flex-direction:column;gap:6px}
-.pq-list li{display:flex;align-items:center;gap:9px;height:50px;padding:0 11px;border-radius:12px;border:1.5px solid var(--line);background:#fff;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .4s var(--ease),border-color .3s,background .3s}
-.pq-list li.in{opacity:1;transform:none}
-.pq-list li.best{border-color:var(--mint);background:#E9FCFC}
-.pq-list .av{flex:0 0 26px;height:26px;border-radius:8px;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
-.pq-list .nm{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.25}
-.pq-list .nm small{display:block;font-size:10.5px;font-weight:500;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pq-list b{font-size:14px;font-weight:800;white-space:nowrap}
-.pq-list b small{font-size:10px;font-weight:600;color:var(--sub);margin-left:1px}
-.pq-best{margin-top:auto;height:50px;border-radius:14px;background:var(--navy);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .45s var(--ease)}
-.pq-best b{color:var(--mint);font-size:14px;font-weight:800}
-.pq-best.in{opacity:1;transform:none}
+.ps-step{font-size:12px;font-weight:700;color:var(--mint-ink)}
+.ps-tit{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:6px 0 16px;line-height:1.3}
 .split-text .btn{display:flex;width:fit-content;margin-top:28px}
 @media (max-width:860px){.split-text .btn{margin:24px auto 0}.split{gap:64px}}
 .ps-bar{margin-top:auto;height:50px;border-radius:14px;background:var(--mint);color:var(--navy);font-weight:700;font-size:15px;display:grid;place-items:center;transition:transform .2s}
 .ps-bar.press{transform:scale(.95)}
-.ps-done{align-items:center;justify-content:center;text-align:center}
-.check{width:88px;height:88px;border-radius:50%;background:var(--mint);display:grid;place-items:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
-.ps.on .check{transform:scale(1)}
-.check svg{width:44px;height:44px;stroke:var(--navy);stroke-width:5;fill:none;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .5s .35s}
-.ps.on .check svg{stroke-dashoffset:0}
-.ps-done .ps-tit{margin-top:20px}
-.ps-done p{font-size:13px;color:var(--sub)}
+/* 휴대폰 영상 장면 */
+.pv-note{margin-top:22px;text-align:center;font-size:14px;font-weight:600;color:var(--sub)}
+.ps .ps-tit{font-size:22px;margin-bottom:14px}
+.pv-rows{list-style:none;display:flex;flex-direction:column;gap:7px}
+.pv-rows li{display:flex;align-items:center;gap:10px;height:52px;padding:0 12px;border-radius:13px;border:1.5px solid var(--line);background:#fff;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .4s var(--ease),border-color .3s,background .3s}
+.pv-rows li.in{opacity:1;transform:none}
+.pv-rows li.best{border-color:var(--mint);background:#E9FCFC}
+.pv-rows li.worst b{color:#E04B6A}
+.pv-rows .av{flex:0 0 28px;height:28px;border-radius:9px;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.pv-rows .nm{flex:1;font-size:14px;font-weight:700}
+.pv-rows b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:#AAB3C2;transition:color .3s}
+.pv-rows li.ok b{color:var(--ink)}
+.pv-rows b small{font-size:11px;font-weight:600;color:var(--sub);margin-left:2px}
+.pv-gap{margin-top:auto;height:50px;border-radius:14px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .45s var(--ease)}
+.pv-gap b{color:var(--mint);font-weight:800}
+.pv-gap.in{opacity:1;transform:none}
+.pv-chips{flex:1;display:flex;flex-wrap:wrap;gap:10px 8px;align-content:center;justify-content:center;padding-bottom:30px}
+.pv-chips span{position:relative;height:46px;padding:0 17px;border-radius:23px;background:#F1F4F8;font-size:15px;font-weight:700;color:var(--sub);display:inline-flex;align-items:center;gap:6px;opacity:0;transform:scale(.6);transition:opacity .25s,transform .4s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s}
+.pv-chips span.in{opacity:1;transform:none}
+.pv-chips span.ok{background:var(--mint);color:var(--navy)}
+.pv-chips span.ok::before{content:"";width:9px;height:5px;border:2px solid currentColor;border-top:0;border-right:0;transform:rotate(-45deg) translateY(-2px)}
+.pv-hub{position:relative;flex:1;margin:4px 0 14px}
+.pv-hub i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:14px;color:#fff;font-style:normal;font-size:16px;font-weight:800;display:grid;place-items:center;opacity:.18;transform:rotate(var(--a)) translateX(92px) rotate(calc(-1 * var(--a)));transition:opacity .3s,box-shadow .3s}
+.pv-hub i.in{opacity:1;box-shadow:0 0 0 6px rgba(13,221,217,.25)}
+.pv-hub i.me{width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--navy);color:var(--mint);font-size:18px;opacity:1;transform:none}
+.pv-card{position:relative;margin-top:4px;padding:16px;border-radius:18px;border:1.5px solid var(--mint);background:linear-gradient(180deg,#E9FCFC,#fff 60%);text-align:center;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .4s,transform .6s cubic-bezier(.34,1.56,.64,1)}
+.pv-card.in{opacity:1;transform:none}
+.pv-badge{display:inline-block;height:26px;padding:0 12px;border-radius:13px;background:var(--mint);color:var(--navy);font-size:12px;font-weight:800;line-height:26px}
+.pv-card img{display:block;width:100%;height:118px;object-fit:contain;margin:8px 0 6px}
+.pv-car{display:block;font-size:17px;font-weight:800}
+.pv-fin{display:block;margin-top:3px;font-size:11.5px;color:var(--sub)}
+.pv-price{margin-top:10px;font-size:14px;font-weight:700}
+.pv-price b{font-size:30px;font-weight:900;letter-spacing:-.02em;margin:0 2px}
+.pv-tags{display:flex;justify-content:center;gap:5px;margin-top:12px}
+.pv-tags span{height:24px;padding:0 9px;border-radius:12px;background:#F1F4F8;font-size:11px;font-weight:700;color:var(--sub);line-height:24px}
 .tap{position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(13,221,217,.35);border:2px solid var(--mint);z-index:4;pointer-events:none;transition:left .55s var(--ease),top .55s var(--ease),transform .15s;left:50%;top:60%;translate:-50% -50%}
 .tap.down{transform:scale(.7)}
 
@@ -594,31 +595,47 @@ section{position:relative}
 <!-- 2. 신청 -->
 <section class="apply" id="apply" data-head="light">
   <div class="wrap split">
-    <div class="phone" aria-label="비교견적 신청 과정 예시: 신청서 작성, 접수 완료, 금융사별 월 납입금과 계약 조건 비교" role="img">
+    <div class="pv-wrap">
+    <div class="phone" aria-label="금융사마다 다른 월 납입금과 복잡한 계약 조건을 한 번의 신청으로 비교해 나에게 맞는 신차 견적을 받는 과정" role="img">
       <div class="phone-screen" id="paScreen">
         <div class="phone-notch"></div>
         <div class="tap" id="tap"></div>
+        <!-- 장면 1: 금융사마다 다른 월 납입금 -->
         <div class="ps on" data-s="0">
-          <span class="ps-step">30초 간편 비교견적</span>
-          <strong class="ps-tit">고객 유형과 연락처만<br>남겨 주세요</strong>
-          <div class="pa-cars"><span>개인</span><span id="paSuv">개인사업자</span><span>법인</span></div>
-          <div class="pa-fld"><small>이름</small><div data-ph="이름 입력" id="paName"></div></div>
-          <div class="pa-fld"><small>연락처</small><div data-ph="010-0000-0000" id="paTel"></div></div>
-          <div class="pa-agr"><i id="paAgr"></i>개인정보 수집·이용 동의</div>
-          <div class="ps-bar" id="paSend">무료 비교견적 받기</div>
+          <span class="ps-step">금융사마다 다른</span>
+          <strong class="ps-tit">월 납입금</strong>
+          <ul class="pv-rows" id="pvRows"></ul>
+          <div class="pv-gap" id="pvGap">같은 차량인데 최대 <b id="pvGapTxt"></b> 차이</div>
         </div>
-        <div class="ps ps-done" data-s="1">
-          <div class="check"><svg viewBox="0 0 48 48"><path d="M12 25l8 8 16-18"/></svg></div>
-          <strong class="ps-tit">접수 완료</strong>
-          <p>담당 상담사가 배정됐어요</p>
+        <!-- 장면 2: 복잡한 계약 조건까지 -->
+        <div class="ps" data-s="1">
+          <span class="ps-step">여기에</span>
+          <strong class="ps-tit">복잡한 계약 조건까지</strong>
+          <div class="pv-chips" id="pvChips"></div>
         </div>
-        <div class="ps ps-quote" data-s="2">
-          <span class="ps-step">한 번의 신청으로</span>
-          <strong class="ps-tit">금융사별 견적이<br>도착했어요</strong>
-          <ul class="pq-list" id="pqList"></ul>
-          <div class="pq-best" id="pqBest">나에게 맞는 견적<b id="pqBestTxt"></b></div>
+        <!-- 장면 3: 한 번의 신청으로 -->
+        <div class="ps pv-one" data-s="2">
+          <span class="ps-step">고민할 필요 없이</span>
+          <strong class="ps-tit">한 번의 신청으로</strong>
+          <div class="pv-hub" id="pvHub"></div>
+          <div class="ps-bar" id="pvSend">무료 비교견적 받기</div>
+        </div>
+        <!-- 장면 4: 나에게 맞는 신차 견적 -->
+        <div class="ps" data-s="3">
+          <span class="ps-step">나에게 맞는</span>
+          <strong class="ps-tit">신차 견적을 받아보세요</strong>
+          <div class="pv-card">
+            <span class="pv-badge">나에게 맞는 견적</span>
+            <img src="img/ev5.webp" alt="" loading="lazy" decoding="async">
+            <b class="pv-car">기아 EV5</b>
+            <span class="pv-fin" id="pvFin"></span>
+            <div class="pv-price">월 <b id="pvPrice"></b>만 원</div>
+            <div class="pv-tags"><span>48개월</span><span>보증금 30%</span><span>정비 포함</span></div>
+          </div>
         </div>
       </div>
+    </div>
+    <p class="pv-note">무료 비교견적 · 계약 의무 없이 상담 가능</p>
     </div>
     <div class="split-text reveal">
       <p class="kicker">30초 간편 비교견적</p>
@@ -915,37 +932,65 @@ function phoneLoop(section, play, still){
   }, ()=>{ run++; }, .3);
 }
 
-/* ===== 2. 신청서 → 접수 → 상담사 전화 ===== */
+/* ===== 2. 휴대폰 영상: 금융사마다 다른 월 납입금 → 복잡한 계약 조건 → 한 번의 신청 → 나에게 맞는 견적 ===== */
 (()=>{
   const scr = $("#paScreen"), screens = $$(".ps",scr), tap = $("#tap");
-  const name = $("#paName"), tel = $("#paTel");
   const show = i => screens.forEach((s,k)=>{ s.classList.toggle("on",k===i); s.classList.toggle("out",k<i); });
   const at = el => { const a = el.getBoundingClientRect(), b = scr.getBoundingClientRect(), k = scr.offsetWidth / b.width || 1; // k: 낮은 화면에서 휴대폰을 축소(zoom)했을 때 보정
     tap.style.left = (a.left-b.left+a.width/2)*k+"px"; tap.style.top = (a.top-b.top+a.height/2)*k+"px"; };
   const press = async el => { at(el); await sleep(600); tap.classList.add("down"); await sleep(160); tap.classList.remove("down"); };
-  const type = async (el,txt,sp,alive) => { el.classList.add("focus");
-    for(let i=1;i<=txt.length && alive();i++){ el.textContent = txt.slice(0,i); await sleep(sp); } el.classList.remove("focus"); };
-  // 견적 도착 화면: 견적 비교 구간과 같은 예시 데이터(QUOTES) 사용
-  $("#pqList").innerHTML = QUOTES.map(q=>`<li><span class="av" style="background:${q.c}">${q.nm[0]}</span><span class="nm">${q.nm}<small>${q.sub}</small></span><b>${q.pr.toFixed(1)}<small>만 원</small></b></li>`).join("");
-  const qRows = $$("#pqList li"), qBest = $("#pqBest");
-  const bestI = QUOTES.reduce((m,q,i,a)=>q.pr<a[m].pr?i:m, 0);
-  $("#pqBestTxt").textContent = `${QUOTES[bestI].nm} 월 ${QUOTES[bestI].pr.toFixed(1)}만 원`;
+  // 장면 1: 견적 비교 구간과 같은 예시 데이터(QUOTES)
+  $("#pvRows").innerHTML = QUOTES.map(q=>`<li><span class="av" style="background:${q.c}">${q.nm[0]}</span><span class="nm">${q.nm}</span><b><span class="n">00.0</span><small>만 원</small></b></li>`).join("");
+  const rows = $$("#pvRows li"), nums = $$("#pvRows .n");
+  const prs = QUOTES.map(q=>q.pr), lo = Math.min(...prs), hi = Math.max(...prs), bestI = prs.indexOf(lo), worstI = prs.indexOf(hi);
+  $("#pvGapTxt").textContent = `월 ${(hi-lo).toFixed(1)}만 원`;
+  // 장면 2: 계약마다 따져야 할 조건
+  const CONDS = ["계약 기간","보증금","선납금","연 주행거리","정비 포함 여부","보험 연령","인수·반납 조건","탁송비","위약금"];
+  $("#pvChips").innerHTML = CONDS.map(c=>`<span>${c}</span>`).join("");
+  const chips = $$("#pvChips span");
+  // 장면 3: 금융사 5곳에 한 번에 요청
+  $("#pvHub").innerHTML = `<i class="me">나</i>` + QUOTES.map((q,i)=>`<i style="--a:${i*72-90}deg;background:${q.c}">${q.nm[0]}</i>`).join("");
+  const hubs = $$("#pvHub i:not(.me)");
+  // 장면 4
+  $("#pvFin").textContent = `${QUOTES[bestI].nm} · ${QUOTES[bestI].sub}`;
+  $("#pvPrice").textContent = lo.toFixed(1);
+  const card = $(".pv-card",scr), gapEl = $("#pvGap"), send = $("#pvSend");
+  const reset = ()=>{
+    [...rows,...chips,...hubs,card,gapEl].forEach(e=>e.classList.remove("in","ok","best","worst"));
+    nums.forEach(n=>n.textContent="00.0");
+  };
+  const roll = alive => new Promise(res=>{ // 숫자가 돌다가 금융사별로 하나씩 멈춤
+    const t0 = performance.now();
+    const f = t=>{
+      if(!alive()) return res();
+      const el = t - t0; let done = 0;
+      nums.forEach((n,i)=>{
+        if(el < 700 + i*260) n.textContent = (55 + Math.random()*14).toFixed(1);
+        else { n.textContent = prs[i].toFixed(1); rows[i].classList.add("ok"); done++; }
+      });
+      done < nums.length ? requestAnimationFrame(f) : res();
+    };
+    requestAnimationFrame(f);
+  });
   phoneLoop($("#apply"), async alive=>{
-    show(0); name.textContent = ""; tel.textContent = "";
-    qRows.forEach(li=>li.classList.remove("in","best")); qBest.classList.remove("in");
-    $$(".pick,.press",scr).forEach(e=>e.classList.remove("pick","press")); tap.style.opacity = 1;
-    await sleep(500); if(!alive()) return;
-    await press($("#paSuv")); $("#paSuv").classList.add("pick");
-    await press(name); await type(name,"김싹딜",140,alive);
-    await press(tel); await type(tel,"010-1234-5678",70,alive); if(!alive()) return;
-    await press($("#paAgr")); $("#paAgr").classList.add("pick");
-    await press($("#paSend")); $("#paSend").classList.add("press"); await sleep(150); $("#paSend").classList.remove("press");
-    tap.style.opacity = 0; show(1); await sleep(1500); if(!alive()) return;
-    show(2); await sleep(500); // 금융사별 견적이 하나씩 도착 → 가장 맞는 견적 강조
-    for(const li of qRows){ if(!alive()) return; li.classList.add("in"); await sleep(320); }
-    await sleep(350); qRows[bestI].classList.add("best"); qBest.classList.add("in");
-    await sleep(3200);
-  }, ()=>{ show(2); qRows.forEach(li=>li.classList.add("in")); qRows[bestI].classList.add("best"); qBest.classList.add("in"); tap.style.display = "none"; });
+    reset(); show(0); tap.style.opacity = 0;
+    await sleep(400); if(!alive()) return;
+    rows.forEach((r,i)=>setTimeout(()=>r.classList.add("in"), i*90));
+    await sleep(300); await roll(alive); if(!alive()) return;
+    rows[bestI].classList.add("best"); rows[worstI].classList.add("worst"); gapEl.classList.add("in");
+    await sleep(2000); if(!alive()) return;
+    show(1); await sleep(450);
+    for(const c of chips){ if(!alive()) return; c.classList.add("in"); await sleep(140); }
+    await sleep(350);
+    for(const c of chips){ if(!alive()) return; c.classList.add("ok"); await sleep(80); }
+    await sleep(1300); if(!alive()) return;
+    show(2); await sleep(500); tap.style.opacity = 1;
+    await press(send); send.classList.add("press"); await sleep(150); send.classList.remove("press"); tap.style.opacity = 0;
+    for(const hb of hubs){ if(!alive()) return; hb.classList.add("in"); await sleep(170); }
+    await sleep(1100); if(!alive()) return;
+    show(3); await sleep(450); card.classList.add("in");
+    await sleep(3400);
+  }, ()=>{ show(3); card.classList.add("in"); tap.style.display = "none"; });
 })();
 
 /* ===== 3. 견적 도착 → 월 요금 순 정렬 ===== */
