@@ -5,13 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>싹딜 · 신차 계약 전, 싹 비교부터</title>
 <meta name="description" content="금융사별 견적, 월 납입금, 계약 조건, 출고 일정까지 한 번에 비교하는 싹딜 신차리스·장기렌트">
+<!-- 화면에 바로 보이는 굵기(본문·버튼·제목)는 먼저 받기 -->
+<link rel="preload" href="fonts/Pretendard-Regular.sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Pretendard-Bold.sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Pretendard-ExtraBold.sub.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+/* 글꼴: 이 페이지 글자만 남긴 가벼운 파일(약 46KB) 먼저, 없는 글자(입력한 이름 등)는 원본 글꼴로 */
+@font-face{font-family:"Pretendard";src:url("fonts/Pretendard-Regular.sub.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("fonts/Pretendard-Medium.sub.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("fonts/Pretendard-SemiBold.sub.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("fonts/Pretendard-Bold.sub.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("fonts/Pretendard-ExtraBold.sub.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("fonts/Pretendard-Black.sub.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"PretendardFull";src:url("../fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PretendardFull";src:url("../fonts/Pretendard-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"PretendardFull";src:url("../fonts/Pretendard-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"PretendardFull";src:url("../fonts/Pretendard-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"PretendardFull";src:url("../fonts/Pretendard-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"PretendardFull";src:url("../fonts/Pretendard-Black.woff2") format("woff2");font-weight:900;font-display:swap}
 
 /* ===== 토큰 =====
    네이비 + #0DDDD9. 한 곳에만 과감하게: 첫 화면의 큰 글자와 차량 확대 */
@@ -31,7 +42,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:"Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:"Pretendard","PretendardFull",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,svg{display:block}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
@@ -76,7 +87,7 @@ section{position:relative}
 @media (max-width:640px){.intro-carwrap{padding-bottom:28%}.intro-car{height:auto;width:150vw}.intro-title{padding-top:max(16vh,110px)}}
 .intro-shade{position:absolute;inset:0;background:rgba(5,6,7,.82);opacity:0}
 .intro-title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;padding-top:max(12vh,90px);text-align:center}
-.intro-title h1{font-size:clamp(40px,min(8.4vw,10vh),120px);line-height:1.02;font-weight:900;letter-spacing:-.055em}
+.intro-title h1{font-size:clamp(40px,min(8.4vw,10vh),120px);line-height:1.02;font-weight:800;letter-spacing:-.055em}
 .intro-title h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
 .intro-title h1 .ln > span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
 .intro-title h1 .ln:nth-child(2) > span{transition-delay:.12s}
