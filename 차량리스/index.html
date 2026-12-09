@@ -386,6 +386,83 @@ section{position:relative}
 .dock a{height:56px;border-radius:18px;background:var(--mint);color:var(--navy);font-weight:800;font-size:17px;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(5,6,7,.5)}
 @media (max-width:860px){.dock{display:block}}
 
+/* ===== PC: 한 화면 = 한 구간 (모든 구간이 화면 높이를 꽉 채우고 내용은 세로 가운데) ===== */
+@media (min-width:861px){
+  .apply,.stock,.trust,.types,.faq,.cta{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:88px 0 48px}
+  .apply .split,.stock-wrap,.trust .wrap,.types .wrap,.faq .wrap,.cta .wrap{width:min(100% - 80px,1320px)}
+
+  /* 신청: 제목 크게 */
+  .apply .h2{font-size:clamp(46px,4.6vw,72px)}
+  .apply .lead{font-size:clamp(18px,1.45vw,22px)}
+
+  /* 즉시 출고: 6대를 한 줄로 */
+  .stock-head{margin-bottom:44px}
+  .stock .h2{font-size:clamp(44px,4.2vw,64px)}
+  .sgrid{grid-template-columns:repeat(6,1fr);gap:16px}
+  .scard .pic{height:clamp(130px,19vh,190px);padding:50px 12px 0}
+  .scard .info{padding:16px 14px 18px}
+  .scard h3{font-size:19px}
+  .scard .mo b{display:block;margin:2px 0 0;font-size:24px}
+
+  /* 안심 상담: 왼쪽 글·아이콘·버튼 / 오른쪽 서비스 카드 */
+  .trust .wrap{display:grid;grid-template-columns:1fr 1.05fr;grid-template-rows:1fr auto auto auto auto auto 1fr;column-gap:80px;text-align:left}
+  .trust .wrap > *{grid-column:1}
+  .trust .kicker{grid-row:2}
+  .trust .h2{grid-row:3;font-size:clamp(42px,4vw,62px)}
+  .trust .lead{grid-row:4;font-size:clamp(18px,1.45vw,22px)}
+  .trust .stats{grid-row:5;margin:44px 0 0;max-width:none}
+  .trust .trust-go{grid-row:6;justify-self:start;margin-top:32px}
+  .trust .vcard{grid-column:2;grid-row:1 / -1;align-self:center;margin:0;max-width:none;width:100%}
+  .trust .badge{right:-44px;bottom:-70px;width:160px;height:160px}
+
+  /* 고객 유형: 카드를 크게 */
+  .types-head{margin-bottom:56px}
+  .types-head .h2{font-size:clamp(46px,4.6vw,72px)}
+  .tgrid{gap:20px}
+  .tcard{padding:clamp(36px,6vh,64px) 22px;gap:14px;border-radius:28px;justify-content:center}
+  .tcard b{font-size:clamp(22px,1.9vw,28px)}
+  .tcard span{flex:0 0 auto;font-size:clamp(15px,1.2vw,18px)}
+
+  /* 자주 묻는 질문 */
+  .faq .h2{font-size:clamp(46px,4.6vw,72px)}
+  .faq-list{max-width:900px}
+  .qa button{font-size:20px;padding:26px 6px}
+  .qa .ans p{font-size:17px}
+
+  /* 마지막 신청: 왼쪽 제목 / 오른쪽 신청서 */
+  .cta .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;text-align:left}
+  .cta .h2{font-size:clamp(48px,5vw,80px)}
+  .cta .lead{font-size:clamp(18px,1.45vw,22px)}
+  .cta .promise{justify-content:flex-start;font-size:17px;margin-top:28px}
+  .cta .form{margin:0;max-width:none}
+}
+@media (min-width:861px) and (max-width:1199px){
+  .sgrid{grid-template-columns:repeat(3,1fr)}
+  .scard .pic{height:150px}
+  .trust .wrap,.cta .wrap{column-gap:48px}
+  .trust .badge{right:-14px;bottom:-80px;width:130px;height:130px}
+}
+
+@media (min-width:861px) and (max-height:800px){ /* 낮은 PC 화면(노트북)에서도 한 화면에 들어가게 */
+  .apply,.stock,.trust,.types,.faq,.cta{padding:76px 0 24px}
+  .compare{padding:76px 0 24px}
+  .apply .phone{zoom:.84}
+  .qbox{padding:26px}
+  .qlist{--qh:64px}
+  .qbox-head{margin-bottom:14px}
+  .qdiff{padding:12px 20px}
+  .qdiff b{font-size:22px}
+  .stock-head{margin-bottom:28px}
+  .stock .h2{font-size:clamp(38px,3.6vw,52px)}
+  .scard .pic{height:118px;padding-top:44px}
+  .faq .h2{font-size:clamp(38px,4vw,56px)}
+  .faq-list{margin-top:32px}
+  .qa button{padding:18px 6px;font-size:18px}
+  .review{padding:76px 0}
+  .review .reveal{margin-bottom:32px!important}
+  .rcard{height:300px;padding:28px}
+  .rcard p{font-size:17px;margin:16px 0}
+}
 /* ===== 움직임 줄이기 / 스크립트 실패 시: 모든 내용 고정 배치 ===== */
 .static-mode .intro-lines{display:none}
 @media (prefers-reduced-motion:reduce){
@@ -784,8 +861,8 @@ function phoneLoop(section, play, still){
   const scr = $("#paScreen"), screens = $$(".ps",scr), tap = $("#tap");
   const name = $("#paName"), tel = $("#paTel");
   const show = i => screens.forEach((s,k)=>{ s.classList.toggle("on",k===i); s.classList.toggle("out",k<i); });
-  const at = el => { const a = el.getBoundingClientRect(), b = scr.getBoundingClientRect();
-    tap.style.left = (a.left-b.left+a.width/2)+"px"; tap.style.top = (a.top-b.top+a.height/2)+"px"; };
+  const at = el => { const a = el.getBoundingClientRect(), b = scr.getBoundingClientRect(), k = scr.offsetWidth / b.width || 1; // k: 낮은 화면에서 휴대폰을 축소(zoom)했을 때 보정
+    tap.style.left = (a.left-b.left+a.width/2)*k+"px"; tap.style.top = (a.top-b.top+a.height/2)*k+"px"; };
   const press = async el => { at(el); await sleep(600); tap.classList.add("down"); await sleep(160); tap.classList.remove("down"); };
   const type = async (el,txt,sp,alive) => { el.classList.add("focus");
     for(let i=1;i<=txt.length && alive();i++){ el.textContent = txt.slice(0,i); await sleep(sp); } el.classList.remove("focus"); };
@@ -905,7 +982,7 @@ window.__prodSeg = seg("#prodSeg");
 
 /* ===== 6. 고객 유형 카드: 누르면 신청서의 고객 유형을 맞춰 두고 신청서로 이동 ===== */
 $("#tgrid").innerHTML = TYPES.map(t=>`<li><a class="tcard" href="#cta" data-type="${t.form}">
-    <b>${t.nm}</b><span>${t.d}</span><em>이 조건으로 견적 받기</em>
+    <b>${t.nm}</b><span>${t.d}</span>
   </a></li>`).join("");
 $("#tgrid").addEventListener("click",e=>{
   const a = e.target.closest(".tcard"); if(!a) return;
