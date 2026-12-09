@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>싹딜 장기렌트 · 새 차는 사지 말고 타세요</title>
-<meta name="description" content="한 번 요청하면 여러 렌트사 견적을 한 화면에서 비교하는 싹딜 장기렌트 (시안 v2)">
+<title>싹딜 · 신차 계약 전, 싹 비교부터</title>
+<meta name="description" content="금융사별 견적, 월 납입금, 계약 조건, 출고 일정까지 한 번에 비교하는 싹딜 신차리스·장기렌트">
 <style>
 @font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
@@ -38,6 +38,7 @@ button{cursor:pointer;background:none;border:0}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:6px}
 .wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
+br.mb{display:none}@media (max-width:640px){br.mb{display:inline}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ===== 진행 막대 + 헤더 ===== */
@@ -73,14 +74,16 @@ section{position:relative}
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 18%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 18%,#000 86%,transparent);mask-composite:intersect}
 @media (max-width:640px){.intro-carwrap{padding-bottom:28%}.intro-car{height:auto;width:150vw}.intro-title{padding-top:max(16vh,110px)}}
 .intro-shade{position:absolute;inset:0;background:rgba(5,6,7,.82);opacity:0}
-.intro-title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;padding-top:max(14vh,96px);text-align:center}
-.intro-title h1{font-size:clamp(44px,min(9.2vw,11vh),128px);line-height:1.02;font-weight:900;letter-spacing:-.055em}
+.intro-title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;padding-top:max(12vh,90px);text-align:center}
+.intro-title h1{font-size:clamp(40px,min(8.4vw,10vh),120px);line-height:1.02;font-weight:900;letter-spacing:-.055em}
 .intro-title h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
 .intro-title h1 .ln > span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
 .intro-title h1 .ln:nth-child(2) > span{transition-delay:.12s}
 .intro-title h1 .ln:nth-child(3) > span{transition-delay:.24s;color:var(--hl)}
 .is-ready .intro-title h1 .ln > span{transform:none}
-.intro-actions{margin-top:30px;display:flex;gap:10px;justify-content:center;opacity:0;transition:opacity .8s .7s}
+.intro-sub{margin-top:22px;font-size:clamp(17px,1.9vw,24px);font-weight:600;color:rgba(255,255,255,.86);letter-spacing:-.02em;opacity:0;transition:opacity .8s .55s;padding:0 20px}
+.is-ready .intro-sub{opacity:1}
+.intro-actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;opacity:0;transition:opacity .8s .7s;padding:0 20px}
 .is-ready .intro-actions{opacity:1}
 .btn{height:52px;padding:0 24px;border-radius:26px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:8px;transition:transform .2s,background .2s}
 .btn:active{transform:scale(.97)}
@@ -111,7 +114,7 @@ section{position:relative}
 .ps-step{font-size:12px;font-weight:700;color:var(--mint-ink)}
 .ps-tit{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:6px 0 16px;line-height:1.3}
 /* 신청서 화면 */
-.pa-cars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pa-cars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .pa-cars span{height:34px;border-radius:10px;border:1.5px solid var(--line);font-size:12px;font-weight:700;display:grid;place-items:center;color:var(--sub);transition:all .25s}
 .pa-cars span.pick{border-color:var(--mint);background:#E3FAFB;color:var(--mint-ink)}
 .pa-fld{margin-top:14px}
@@ -132,38 +135,6 @@ section{position:relative}
 .ps-call .keys{display:flex;gap:56px;margin-top:80px}
 .ps-call .keys i{width:58px;height:58px;border-radius:50%;background:#E04B6A}
 .ps-call .keys i+i{background:var(--mint)}
-/* 상담사 대화 화면 */
-.chat-who{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.chat-who i{width:36px;height:36px;border-radius:50%;background:#E3FAFB;color:var(--mint-ink);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px}
-.chat-who b{font-size:15px}.chat-who span{display:block;font-size:11px;color:var(--sub)}
-.chat-box{display:flex;flex-direction:column;gap:9px;margin-top:14px}
-.bub{max-width:84%;padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
-.bub.on{opacity:1;transform:none}
-.bub.me{align-self:flex-end;background:var(--mint);color:var(--navy);border-bottom-right-radius:5px}
-.bub.them{align-self:flex-start;background:#EEF1F6;border-bottom-left-radius:5px}
-.typing{align-self:flex-start;background:#EEF1F6;border-radius:16px;padding:12px 13px;display:flex;gap:4px}
-.typing i{width:6px;height:6px;border-radius:50%;background:#9AA6B8;animation:tdot 1s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes tdot{50%{transform:translateY(-4px);opacity:.5}}
-.booked{margin-top:auto;border-radius:16px;background:var(--navy);color:#fff;padding:15px;font-size:13px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
-.booked.on{opacity:1;transform:none}
-.booked b{display:block;font-size:15px;margin-bottom:4px}
-.bub{font-weight:500} /* 말풍선 글자 한 단계 두껍게 */
-@media (min-width:861px){ /* PC: 상담 대화 휴대폰을 키우고 글자도 크게 */
-  #consult .phone{width:370px;height:740px;border-radius:54px;padding:14px}
-  #consult .phone-screen{border-radius:42px}
-  #consult .chat-who{gap:12px;padding-bottom:16px}
-  #consult .chat-who i{width:46px;height:46px;font-size:15px}
-  #consult .chat-who b{font-size:19px}
-  #consult .chat-who span{font-size:13px;margin-top:2px}
-  #consult .chat-box{gap:12px;margin-top:18px}
-  #consult .bub{font-size:16.5px;padding:13px 16px;border-radius:20px}
-  #consult .bub.me{border-bottom-right-radius:6px}
-  #consult .bub.them{border-bottom-left-radius:6px}
-  #consult .booked{padding:20px;font-size:15.5px;border-radius:20px}
-  #consult .booked b{font-size:19px;margin-bottom:6px}
-}
-.consult{padding:150px 0;background:var(--paper)}
 .split-text .btn{display:flex;width:fit-content;margin-top:28px}
 @media (max-width:860px){.split-text .btn{margin:24px auto 0}.split{gap:64px}}
 .ps-bar{margin-top:auto;height:50px;border-radius:14px;background:var(--mint);color:var(--navy);font-weight:700;font-size:15px;display:grid;place-items:center;transition:transform .2s}
@@ -196,8 +167,18 @@ section{position:relative}
 .qrow.top{border-color:var(--mint);background:#F0FCFC}
 .qrow.top .best{opacity:1;transform:none}
 .qrow.top .pr{color:var(--mint-ink)}
+/* 정렬이 끝나면 견적 간 금액 차이를 크게 보여 줌 */
+.qdiff{margin-top:10px;border-radius:16px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding:14px 16px;font-size:14px;font-weight:600;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .5s var(--ease)}
+.qdiff.on{opacity:1;transform:none}
+.qdiff span{color:#B3B9C1}
+.qdiff b{color:var(--hl);font-size:20px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.qdiff .sep{width:1px;height:16px;background:rgba(255,255,255,.2);margin:0 4px}
+@media (max-width:400px){.qdiff .sep{flex-basis:100%;height:0;margin:0}}
 @media (min-width:861px){ /* PC: 견적 비교가 한 화면을 꽉 채우게 */
-  .compare{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:100px 0}
+  .qdiff{margin-top:14px;padding:18px 24px;border-radius:20px;font-size:17px;gap:6px 14px}
+  .qdiff b{font-size:28px}
+  .qdiff .sep{height:22px}
+  .compare{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:90px 0}
   .compare .split{width:min(100% - 80px,1440px);grid-template-columns:1fr 1.3fr;gap:80px}
   .compare .kicker{font-size:17px}
   .compare .h2{font-size:clamp(46px,4.6vw,76px)}
@@ -206,7 +187,7 @@ section{position:relative}
   .qbox-head{margin-bottom:24px}
   .qbox-head b{font-size:22px}
   .qbox-head span{font-size:16px}
-  .qlist{--qh:clamp(78px,11vh,104px)} /* 화면 높이에 맞춰 줄 높이 조절 */
+  .qlist{--qh:clamp(74px,10vh,100px)} /* 화면 높이에 맞춰 줄 높이 조절 */
   .qrow{border-radius:22px;padding:0 28px;gap:18px;border-width:2px}
   .qrow .av{width:54px;height:54px;border-radius:16px;font-size:20px}
   .qrow .nm{font-size:21px}
@@ -216,51 +197,43 @@ section{position:relative}
   .qrow .best{top:-13px;right:20px;height:28px;padding:0 12px;border-radius:14px;font-size:14px}
 }
 
-/* ===== 4. 즉시 출고 (차가 들어오는 슬라이드) ===== */
-.stock{background:#fff;overflow:hidden}
-.stock .split{min-height:100vh;padding:80px 0}
-.stage{position:relative;height:580px;border-radius:32px;overflow:hidden;isolation:isolate;text-align:left;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;
-  background:linear-gradient(180deg,var(--night) 0%,var(--navy) 48%,#1F242B 100%)}
-.stage::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-18%;height:52%;background:radial-gradient(closest-side,rgba(13,221,217,.22),transparent);z-index:-1}
-.st-dots button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-.st-card{position:absolute;left:50%;top:84px;width:min(76%,400px);height:300px;transform:translateX(-50%);padding:26px 24px;border-radius:24px;color:#fff;
-  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.st-txt{transition:opacity .3s,transform .3s}
-.st-txt.out{opacity:0;transform:translateY(8px)}
-.st-card h3{font-size:28px;font-weight:800;letter-spacing:-.02em}
-.st-card p{margin-top:16px;font-size:17px;line-height:1.75;color:rgba(255,255,255,.78)}
-.st-car{position:absolute;left:50%;bottom:64px;width:min(94%,520px);margin-left:calc(min(94%,520px) / -2);z-index:2;will-change:transform}
-.st-car.photo{bottom:44px;height:250px}
-.st-car img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 1px rgba(255,255,255,.25)) drop-shadow(0 22px 26px rgba(0,0,0,.45))}
-.st-car svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 18px 24px rgba(0,0,0,.35))}
-.st-road{position:absolute;left:0;right:0;bottom:62px;height:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 44px,transparent 44px 88px);background-size:88px 3px}
-.stage.moving .st-road{animation:road .35s linear infinite}
-@keyframes road{to{background-position:-88px 0}}
-.st-dots{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:6px;z-index:4}
-.st-dots button{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:rgba(255,255,255,.3);cursor:pointer;transition:width .3s,background .3s}
-.st-dots button[aria-current=true]{width:24px;background:var(--mint)}
-@media (min-width:861px){ /* PC에서는 슬라이드를 크게 */
-  .stock .split{width:min(100% - 80px,1440px);grid-template-columns:1.75fr 1fr;gap:72px}
-  .stage{height:min(80vh,760px);min-height:600px;border-radius:40px}
-  .st-card{top:12%;width:min(64%,560px);height:44%;padding:40px 40px;border-radius:32px}
-  .st-card h3{font-size:clamp(30px,2.8vw,44px)}
-  .st-card p{margin-top:20px;font-size:clamp(18px,1.5vw,22px)}
-  .st-car{width:min(94%,860px);margin-left:calc(min(94%,860px) / -2)}
-  .st-car.photo{bottom:7%;height:52%}
-  .st-road{bottom:9%}
-  .st-dots{bottom:28px;gap:8px}
-  .st-dots button{width:10px;height:10px;border-radius:5px}
-  .st-dots button[aria-current=true]{width:32px}
+/* ===== 4. 즉시 출고 (차량 카드 여러 장) ===== */
+.stock{background:#fff;padding:140px 0}
+.stock-head{text-align:center;margin-bottom:56px}
+.sgrid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.scard{position:relative;border-radius:26px;overflow:hidden;isolation:isolate;color:#fff;display:flex;flex-direction:column;text-align:center;
+  background:linear-gradient(180deg,var(--night) 0%,var(--navy) 55%,#1F242B 100%)}
+.scard::before{content:"";position:absolute;left:-10%;right:-10%;top:30%;height:50%;background:radial-gradient(closest-side,rgba(13,221,217,.2),transparent);z-index:-1}
+.scard .tag{position:absolute;top:16px;left:16px;height:28px;padding:0 12px;border-radius:14px;background:var(--mint);color:var(--navy);font-size:13px;font-weight:800;display:flex;align-items:center}
+.scard .pic{height:190px;padding:54px 18px 0;display:flex;align-items:flex-end;justify-content:center}
+.scard .pic img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 1px rgba(255,255,255,.25)) drop-shadow(0 18px 20px rgba(0,0,0,.45))}
+.scard .info{padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.scard h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.scard .ship{font-size:14px;color:#B3B9C1}
+.scard .mo{margin-top:10px;font-size:14px;color:#B3B9C1}
+.scard .mo b{font-size:24px;font-weight:800;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-left:4px}
+.scard .go{margin-top:16px;height:46px;border-radius:14px;background:var(--mint);color:var(--navy);font-weight:800;font-size:15px;display:grid;place-items:center;transition:background .2s}
+.scard .go:hover{background:#4BE8E5}
+.snote{margin-top:22px;text-align:center;font-size:13px;color:var(--sub)}
+@media (min-width:861px){
+  .stock-wrap{width:min(100% - 80px,1320px)}
+  .sgrid{gap:24px}
+  .scard .pic{height:230px}
+  .scard h3{font-size:23px}
 }
 @media (max-width:860px){
-  .stock .split{min-height:0;padding:110px 0 80px}
-  .stage{height:440px;border-radius:26px}
-  .st-card{top:72px;width:min(84%,320px);height:200px;padding:22px 20px}
-  .st-card h3{font-size:22px}
-  .st-card p{font-size:15px;margin-top:10px}
-  .st-car{bottom:76px;width:100%;margin-left:-50%}
-  .st-car.photo{bottom:46px;height:180px}
-  .st-road{bottom:74px}
+  .stock{padding:110px 0 90px}
+  .stock-head{margin-bottom:40px}
+  .sgrid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .scard{border-radius:20px}
+  .scard .tag{top:10px;left:10px;height:24px;padding:0 9px;font-size:11px}
+  .scard .pic{height:118px;padding:40px 8px 0}
+  .scard .info{padding:12px 12px 14px;gap:2px}
+  .scard h3{font-size:16px}
+  .scard .ship{font-size:12px}
+  .scard .mo{margin-top:6px;font-size:12px}
+  .scard .mo b{display:block;font-size:19px;margin:2px 0 0}
+  .scard .go{margin-top:10px;height:42px;border-radius:12px;font-size:14px}
 }
 
 /* ===== 5. 검증 상담사 (어두운 구간 + 축하 효과) ===== */
@@ -300,7 +273,20 @@ section{position:relative}
   .stat span{font-size:16px;margin-top:8px}
 }
 @media (min-width:861px) and (max-width:1100px){.vcard{max-width:620px}.badge{width:140px;height:140px;right:-116px;bottom:-28px}}
-@media (max-width:640px){.stats{grid-template-columns:1fr}.trust{padding:110px 0}}
+@media (max-width:640px){.trust{padding:110px 0}}
+/* 서비스 4줄: 제목 + 한 줄 설명 */
+.vrow{height:auto;min-height:66px;padding-block:14px}
+.vt{display:flex;flex-direction:column;gap:3px;line-height:1.35}
+.vt em{font-style:normal;font-size:.72em;font-weight:500;color:rgba(255,255,255,.4);transition:color .4s}
+.vrow.ok .vt em{color:#B3B9C1}
+.stats{margin-top:96px}
+.stat{display:flex;flex-direction:column;align-items:center;gap:6px}
+.stat svg{width:34px;height:34px;fill:none;stroke:var(--hl);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.stat b{font-size:clamp(20px,2.2vw,26px)}
+.stat span{margin-top:0}
+.trust-go{margin-top:40px}
+@media (min-width:861px){.vrow{min-height:96px;padding-block:18px}.stat b{font-size:26px}.stat svg{width:42px;height:42px}}
+@media (max-width:640px){.vrow{min-height:62px;padding-block:12px;font-size:16px}.stats{gap:8px;margin-top:100px}.stat{padding:20px 6px;border-radius:18px}.stat svg{width:28px;height:28px}.stat b{font-size:16px}.stat span{font-size:12px}.trust-go{font-size:15px;padding:0 20px}}
 
 /* ===== 선택 버튼 묶음 (신청서 고객 유형) ===== */
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:rgba(255,255,255,.08);border-radius:14px;padding:4px;position:relative}
@@ -308,16 +294,26 @@ section{position:relative}
 .seg button[aria-pressed=true]{color:var(--navy)}
 .seg .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:10px;background:var(--mint);transition:transform .35s var(--ease),width .35s var(--ease)}
 
-/* ===== 7. 부가 서비스 (고정 + 사방으로 퍼짐) ===== */
-.svc{height:100vh;height:100svh;overflow:hidden;background:#fff}
-.svc-text{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:2;padding:0 20px}
-.svc-text .lead{max-width:440px;margin-inline:auto}
-.chip{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:1;opacity:0;transform:scale(.4)}
-.chip-in{display:flex;align-items:center;gap:10px;padding:12px 18px 12px 12px;border-radius:999px;background:#fff;box-shadow:0 14px 34px -14px rgba(11,13,16,.35),0 0 0 1px var(--line);font-weight:700;font-size:15px;white-space:nowrap;transition:transform .3s ease-out}
-.chip-in .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:var(--paper)}
-.chip.lg .chip-in{font-size:17px;padding:14px 22px 14px 14px}
-.chip.lg .ic{width:44px;height:44px;font-size:22px;background:#DDF7F8}
-@media (max-width:640px){.chip-in{font-size:13px;padding:8px 12px 8px 8px}.chip-in .ic{width:28px;height:28px;font-size:14px}.chip.lg .chip-in{font-size:14px;padding:10px 14px 10px 10px}.chip.lg .ic{width:32px;height:32px;font-size:16px}}
+/* ===== 6. 고객 유형별 맞춤 비교 ===== */
+.types{padding:140px 0;background:var(--paper)}
+.types-head{text-align:center;margin-bottom:52px}
+.tgrid{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.tcard{height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:30px 18px 26px;border-radius:24px;background:#fff;border:1.5px solid var(--line);transition:border-color .25s,transform .25s var(--ease),box-shadow .25s}
+.tcard:hover{border-color:var(--mint);transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(11,13,16,.35)}
+.tcard b{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.tcard span{font-size:15px;line-height:1.55;color:var(--sub);flex:1}
+.tcard em{margin-top:8px;font-style:normal;font-size:14px;font-weight:700;color:var(--mint-ink)}
+@media (min-width:861px){.types-head .h2{font-size:clamp(40px,4vw,60px)}}
+@media (max-width:1100px) and (min-width:861px){.tgrid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){
+  .types{padding:110px 0}
+  .types-head{margin-bottom:36px}
+  .tgrid{grid-template-columns:1fr;gap:10px}
+  .tcard{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 10px;padding:18px 16px;border-radius:18px}
+  .tcard b{font-size:18px}
+  .tcard span{flex:0 0 100%;font-size:14px}
+  .tcard em{display:none}
+}
 
 /* ===== 8. 후기 (한 줄 자동 흐름) ===== */
 .review{padding:150px 0;background:var(--navy);color:#fff;overflow:hidden}
@@ -373,6 +369,11 @@ section{position:relative}
 .agree input{width:20px;height:20px;accent-color:var(--mint)}
 .form .btn{width:100%;justify-content:center;margin-top:20px;height:58px;font-size:17px}
 .err{color:#FF8A8A;font-size:13px;margin-top:10px;min-height:18px}
+.form-note{margin-top:12px;text-align:center;font-size:13px;color:#7F858E}
+.promise{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:22px;font-size:15px;font-weight:600;color:#fff}
+.promise li{display:flex;align-items:center;gap:6px}
+.promise svg{width:18px;height:18px;fill:none;stroke:var(--hl);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:520px){.promise{gap:6px 12px;font-size:13px}.promise svg{width:15px;height:15px}}
 @media (max-width:520px){.form .row{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;bottom:96px;translate:-50% 0;z-index:70;background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;font-size:15px;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .4s var(--ease);pointer-events:none}
 .toast.on{opacity:1;transform:none}
@@ -386,11 +387,6 @@ section{position:relative}
 
 /* ===== 움직임 줄이기 / 스크립트 실패 시: 모든 내용 고정 배치 ===== */
 .static-mode .intro-lines{display:none}
-.static-mode .svc{height:auto;padding:120px 0}
-.static-mode .svc-text{position:static;margin-bottom:40px}
-.static-mode .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:min(100% - 40px,900px);margin-inline:auto}
-.static-mode .chip{position:static;opacity:1;transform:none;translate:none}
-.static-mode .lane.l2{transform:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .intro-title h1 .ln > span{transform:none}
@@ -438,9 +434,9 @@ section{position:relative}
 <header class="head" id="head">
   <div class="wrap">
     <nav class="nav" aria-label="구간 이동">
-      <a href="#compare">견적 비교</a><a href="#stock">즉시 출고</a><a href="#review">이용 후기</a><a href="#faq">자주 묻는 질문</a>
+      <a href="#compare">견적 비교</a><a href="#stock">즉시 출고</a><a href="#types">맞춤 비교</a><a href="#faq">자주 묻는 질문</a>
     </nav>
-    <a href="#cta" class="head-cta">무료 견적</a>
+    <a href="#cta" class="head-cta">무료 비교견적</a>
   </div>
 </header>
 
@@ -454,15 +450,16 @@ section{position:relative}
   </div>
   <div class="intro-shade"></div>
   <div class="intro-title">
-    <h1><span class="ln"><span>새 차는</span></span><span class="ln"><span>사지 말고</span></span><span class="ln"><span>타세요.</span></span></h1>
+    <h1><span class="ln"><span>같은 신차,</span></span><span class="ln"><span>더 비싸게 탈</span></span><span class="ln"><span>이유 없으니까.</span></span></h1>
+    <p class="intro-sub">차량부터 금융사별 견적까지, 한 번에 싹 비교.</p>
     <div class="intro-actions">
-      <a href="#cta" class="btn btn-mint">무료 견적 받기</a>
+      <a href="#cta" class="btn btn-mint">무료 비교견적 받기</a>
       <a href="#compare" class="btn btn-line">견적 비교 보기</a>
     </div>
   </div>
   <div class="intro-lines" aria-hidden="true">
-    <p>원하는 차를 고르면<br>렌트사 견적이 <b>알아서 모여요.</b></p>
-    <p>목돈 없이, 세금·보험·정비까지<br><b>월 요금 하나로.</b></p>
+    <p>금융사마다 다른 월 납입금,<br><b>한 번에 싹 비교.</b></p>
+    <p>복잡한 비교는 싹,<br><b>합리적인 선택은 싹딜.</b></p>
   </div>
   <div class="scroll-cue" aria-hidden="true"></div>
 </section>
@@ -475,13 +472,13 @@ section{position:relative}
         <div class="phone-notch"></div>
         <div class="tap" id="tap"></div>
         <div class="ps on" data-s="0">
-          <span class="ps-step">무료 상담 신청</span>
-          <strong class="ps-tit">차종과 연락처만<br>남겨 주세요</strong>
-          <div class="pa-cars"><span>세단</span><span id="paSuv">SUV</span><span>RV</span><span>전기차</span></div>
+          <span class="ps-step">30초 간편 비교견적</span>
+          <strong class="ps-tit">고객 유형과 연락처만<br>남겨 주세요</strong>
+          <div class="pa-cars"><span>개인</span><span id="paSuv">개인사업자</span><span>법인</span></div>
           <div class="pa-fld"><small>이름</small><div data-ph="이름 입력" id="paName"></div></div>
           <div class="pa-fld"><small>연락처</small><div data-ph="010-0000-0000" id="paTel"></div></div>
           <div class="pa-agr"><i id="paAgr"></i>개인정보 수집·이용 동의</div>
-          <div class="ps-bar" id="paSend">무료 상담 신청</div>
+          <div class="ps-bar" id="paSend">무료 비교견적 받기</div>
         </div>
         <div class="ps ps-done" data-s="1">
           <div class="check"><svg viewBox="0 0 48 48"><path d="M12 25l8 8 16-18"/></svg></div>
@@ -492,16 +489,16 @@ section{position:relative}
           <small>전화 수신 중</small>
           <div class="av">싹딜</div>
           <b>싹딜 상담사</b>
-          <small>맞춤 견적 안내</small>
+          <small>금융사별 견적 안내</small>
           <div class="keys"><i></i><i></i></div>
         </div>
       </div>
     </div>
     <div class="split-text reveal">
-      <p class="kicker">간편 상담 신청</p>
-      <h2 class="h2">30초면 끝.<br>상담사가 먼저<br>연락드려요.</h2>
-      <p class="lead">차종과 연락처만 남기세요.<br>조건에 맞는 견적을 전화로 안내해 드려요.</p>
-      <a class="btn btn-mint" href="#cta">지금 상담 신청하기</a>
+      <p class="kicker">30초 간편 비교견적</p>
+      <h2 class="h2">신청은 30초,<br>복잡한 견적 비교는<br>싹딜이.</h2>
+      <p class="lead">금융사마다 다른 월 납입금부터 계약 조건까지<br>한 번의 신청으로 비교해 드려요.</p>
+      <a class="btn btn-mint" href="#cta">내 차량 견적 싹 비교하기</a>
     </div>
   </div>
 </section>
@@ -511,30 +508,27 @@ section{position:relative}
   <div class="wrap split rev">
     <div class="split-text reveal">
       <p class="kicker">견적 비교</p>
-      <h2 class="h2">한 번 요청하면<br>가장 싼 곳이<br>맨 위로.</h2>
-      <p class="lead">도착한 견적을 월 요금 순으로 정리해 드려요.</p>
+      <h2 class="h2">같은 차량,<br>다른 월 납입금.</h2>
+      <p class="lead">더 유리한 견적이 맨 위로.<br>세부 계약 조건까지 한 번에 비교해 드려요.</p>
     </div>
     <div class="qbox">
       <div class="qbox-head"><b>내 견적함 · 중형 SUV 48개월</b><span id="qCount">0 / 5 도착</span></div>
       <div class="qlist" id="qlist"></div>
+      <div class="qdiff" id="qDiff" aria-live="polite"><span>견적 간 차이</span><b id="qDiffM">월 0만 원</b><span class="sep" aria-hidden="true"></span><span>48개월 누적</span><b id="qDiffT">0만 원</b></div>
     </div>
   </div>
 </section>
 
 <!-- 4. 즉시 출고 -->
 <section class="stock" id="stock" data-head="light">
-  <div class="wrap split">
-    <div class="stage" id="stage" role="region" aria-roledescription="슬라이드" aria-label="즉시 출고 차량">
-      <div class="st-card"><div class="st-txt" id="stTxt" aria-live="polite"></div></div>
-      <div class="st-road"></div>
-      <div class="st-car" id="stCar"></div>
-      <div class="st-dots" id="stDots"></div>
-    </div>
-    <div class="split-text reveal">
+  <div class="wrap stock-wrap">
+    <div class="stock-head reveal">
       <p class="kicker">즉시 출고</p>
-      <h2 class="h2">기다리지 말고<br>이번 주에<br>받으세요.</h2>
-      <p class="lead">재고가 있는 차만 따로 모았어요.</p>
+      <h2 class="h2">가격만 비교하지 않아요.<br>출고 일정까지<br class="mb"> 싹 비교해요.</h2>
+      <p class="lead">금융사별 보유 재고부터 출고 일정까지 대신 알아봐 드려요.</p>
     </div>
+    <ul class="sgrid" id="sgrid" aria-label="즉시 출고 차량"></ul>
+    <p class="snote">월 납입금은 예시이며, 고객 조건에 따라 달라져요.</p>
   </div>
 </section>
 
@@ -542,38 +536,41 @@ section{position:relative}
 <section class="trust dark" id="trust" data-head="dark">
   <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
   <div class="wrap reveal">
-    <h2 class="h2">검증된 상담사만<br>연결해요.</h2>
-    <p class="lead">검증을 통과한 상담사만 배정돼요.</p>
-    <div class="vcard" id="vcard" aria-label="상담사 검증 기준">
-      <div class="vrow"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>자격증 확인<small>통과</small></div>
-      <div class="vrow"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>경력 3년 이상<small>통과</small></div>
-      <div class="vrow"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>고객 평점 4.5 이상<small>통과</small></div>
-      <div class="vrow"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>민원 이력 없음<small>통과</small></div>
+    <p class="kicker">싹딜 안심 상담 시스템</p>
+    <h2 class="h2">가격만큼 중요한 건,<br>믿을 수 있는 계약이니까.</h2>
+    <p class="lead">상담부터 계약, 차량 출고까지 싹딜과 함께하세요.</p>
+    <div class="vcard" id="vcard" aria-label="싹딜이 제공하는 서비스">
+      <div class="vrow"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="vt">신차리스·장기렌트 전문 상담<em>차량과 금융 상품을 전문 상담사가 안내</em></span></div>
+      <div class="vrow"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="vt">고객별 맞춤 비교견적<em>예산과 이용 목적에 맞는 조건 비교</em></span></div>
+      <div class="vrow"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="vt">투명한 계약 조건 안내<em>월 납입금부터 세부 비용까지 꼼꼼하게</em></span></div>
+      <div class="vrow"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="vt">견적부터 출고까지 전담 관리<em>계약 과정과 차량 인도 일정 안내</em></span></div>
       <div class="badge" aria-hidden="true">
         <svg viewBox="0 0 150 150">
           <g class="ring"><circle cx="75" cy="75" r="70" fill="none" stroke="#0DDDD9" stroke-width="2" stroke-dasharray="4 8"/></g>
           <path transform="translate(5 1.5)" d="M75 18l13 9 16-1 6 15 14 8-3 16 7 14-11 12-1 16-15 6-9 13-16-3-14 7-12-11-16-1-6-15-13-9 4-16-7-14 11-12 1-16 15-6 9-13 16 3z" fill="#0DDDD9"/>
-          <text x="75" y="63" text-anchor="middle" dominant-baseline="central" font-family="Pretendard" font-weight="900" font-size="22" fill="#0B0D10">검증</text>
-          <text x="75" y="89" text-anchor="middle" dominant-baseline="central" font-family="Pretendard" font-weight="900" font-size="22" fill="#0B0D10">완료</text>
+          <text x="75" y="63" text-anchor="middle" dominant-baseline="central" font-family="Pretendard" font-weight="900" font-size="22" fill="#0B0D10">안심</text>
+          <text x="75" y="89" text-anchor="middle" dominant-baseline="central" font-family="Pretendard" font-weight="900" font-size="22" fill="#0B0D10">상담</text>
         </svg>
       </div>
     </div>
     <div class="stats">
-      <div class="stat"><b data-count="12" data-suffix="분">0</b><span>평균 첫 연락</span></div>
-      <div class="stat"><b data-count="4.9" data-dec="1" data-suffix="점">0</b><span>상담 만족도</span></div>
-      <div class="stat"><b data-count="38" data-suffix="곳">0</b><span>제휴 렌트사</span></div>
+      <div class="stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11M4 12h16M4 17h8"/><circle cx="18" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></svg><b>비교견적</b><span>금융사·차량별 조건</span></div>
+      <div class="stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg><b>맞춤 상담</b><span>고객별 이용 조건</span></div>
+      <div class="stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-3l2-5h10l3 4h2.5a.5.5 0 0 1 .5.5V16"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg><b>출고 관리</b><span>차량 인도까지</span></div>
     </div>
+    <a class="btn btn-mint trust-go" href="#cta">부담 없이 내 차량 견적 알아보기</a>
   </div>
 </section>
 
-<!-- 7. 부가 서비스 -->
-<section class="svc" id="svc" data-head="light">
-  <div class="svc-text reveal">
-    <p class="kicker">관리 서비스</p>
-    <h2 class="h2">타는 동안<br>신경 쓸 일은<br>저희가.</h2>
-    <p class="lead">계약부터 반납까지 필요한 일을 한곳에서.</p>
+<!-- 6. 고객 유형별 맞춤 비교 (누르면 신청서의 고객 유형이 미리 선택됨) -->
+<section class="types" id="types" data-head="light">
+  <div class="wrap">
+    <div class="reveal types-head">
+      <p class="kicker">고객 유형별 맞춤 비교</p>
+      <h2 class="h2">첫 차부터<br class="mb"> 사업용 차량까지,<br>내 상황에 맞게 싹 비교.</h2>
+    </div>
+    <ul class="tgrid" id="tgrid"></ul>
   </div>
-  <div class="chips" id="chips"></div>
 </section>
 
 <!-- 8. 후기 -->
@@ -598,40 +595,20 @@ section{position:relative}
   </div>
 </section>
 
-<!-- 9-1. 1:1 상담 (상담사 대화) -->
-<section class="consult" id="consult" data-head="light">
-  <div class="wrap split rev">
-    <div class="split-text reveal">
-      <p class="kicker">1:1 상담</p>
-      <h2 class="h2">궁금한 건<br>상담사가 직접.</h2>
-      <p class="lead">업종·예산에 맞춰 1:1로 안내해 드려요.<br>신청하시면 전화로 연락드려요.</p>
-      <a class="btn btn-mint" href="#cta">상담 신청하기</a>
-    </div>
-    <div class="phone" aria-label="상담사와 대화 예시" role="img">
-      <div class="phone-screen">
-        <div class="phone-notch"></div>
-        <div class="ps on" style="padding-top:50px">
-          <div class="chat-who"><i>싹딜</i><div><b>싹딜 상담사</b><span>신청 후 순서대로 연락</span></div></div>
-          <div class="chat-box" id="chatBox"></div>
-          <div class="booked" id="chatBook"><b>전화 상담 예약 완료</b>오늘 오후 2시에 연락드릴게요</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- 10. 상담 신청 -->
 <section class="cta dark" id="cta" data-head="dark">
   <div class="wrap">
     <div class="reveal">
-      <h2 class="h2">새 차 견적,<br>지금 받아 보세요.</h2>
-      <p class="lead">신청은 무료이고, 계약 전까지 비용이 없어요.</p>
+      <p class="kicker">신차리스·장기렌트 무료 비교견적</p>
+      <h2 class="h2">신차 계약 전,<br>싹딜부터 하세요.</h2>
+      <p class="lead">단 한 번의 신청으로 금융사별 견적부터<br>나에게 맞는 계약 조건까지.</p>
+      <ul class="promise">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>무료 비교견적</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>계약 의무 없음</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>1:1 맞춤 상담</li>
+      </ul>
     </div>
     <form class="form" id="form" novalidate>
-      <div class="row">
-        <div class="f"><label for="fName">이름</label><input id="fName" name="name" autocomplete="name" placeholder="홍길동"></div>
-        <div class="f"><label for="fTel">연락처</label><input id="fTel" name="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div>
-      </div>
       <div class="f">
         <label id="fTypeL">고객 유형</label>
         <div class="seg" id="typeSeg" role="group" aria-labelledby="fTypeL">
@@ -641,19 +618,30 @@ section{position:relative}
           <button type="button" data-v="법인" aria-pressed="false">법인</button>
         </div>
       </div>
-      <div class="f"><label for="fCar">관심 차급</label>
-        <select id="fCar" name="car"><option value="">선택해 주세요</option><option>경차·소형</option><option>준중형·중형 세단</option><option>준대형 세단</option><option>중형 SUV</option><option>대형 SUV·RV</option><option>전기차·하이브리드</option></select>
+      <div class="f">
+        <label id="fProdL">희망 상품</label>
+        <div class="seg" id="prodSeg" role="group" aria-labelledby="fProdL">
+          <span class="pill"></span>
+          <button type="button" data-v="장기렌트" aria-pressed="false">장기렌트</button>
+          <button type="button" data-v="신차리스" aria-pressed="false">신차리스</button>
+          <button type="button" data-v="비교 희망" aria-pressed="true">비교 희망</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="fName">이름</label><input id="fName" name="name" autocomplete="name" placeholder="성함"></div>
+        <div class="f"><label for="fTel">연락처</label><input id="fTel" name="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div>
       </div>
       <label class="agree"><input type="checkbox" id="fAgree"> 개인정보 수집·이용에 동의합니다 (필수)</label>
       <p class="err" id="err" role="alert"></p>
-      <button class="btn btn-mint" type="submit">무료 견적 신청</button>
+      <button class="btn btn-mint" type="submit">내 차량 무료 비교견적 받기</button>
+      <p class="form-note">신청 후 전문 상담사가 전화로 안내해 드려요.</p>
     </form>
   </div>
 </section>
 </main>
 
 
-<div class="dock" id="dock"><a href="#cta">무료 견적 받기</a></div>
+<div class="dock" id="dock"><a href="#cta">무료 비교견적 받기</a></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -661,34 +649,31 @@ section{position:relative}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 /* ===== 예시 데이터 (전부 가상) ===== */
-const QUOTES = [ // 견적함: 도착 순서대로
-  {nm:"한빛렌터카", sub:"보험 21세 이상 · 정비 포함", pr:63.8, c:"#3B6FE0"},
-  {nm:"모아오토렌트", sub:"선납 없음 · 탁송 무료",     pr:59.2, c:"#8A5CF6"},
-  {nm:"다온모빌리티", sub:"정비 미포함",               pr:66.4, c:"#F08A24"},
-  {nm:"바로카렌탈",   sub:"보험·정비·세금 포함",       pr:57.9, c:"#6C7BFF"},
-  {nm:"새길렌터카",   sub:"주행 연 2만km",             pr:61.5, c:"#E04B6A"}
+const QUOTES = [ // 견적함: 도착 순서대로 (금융사 이름은 가상 예시: A~E)
+  {nm:"A 금융사", sub:"보험 21세 이상 · 정비 포함", pr:63.8, c:"#3B6FE0"},
+  {nm:"B 금융사", sub:"선납 없음 · 탁송 무료",     pr:59.2, c:"#8A5CF6"},
+  {nm:"C 금융사", sub:"정비 미포함",               pr:66.4, c:"#F08A24"},
+  {nm:"D 금융사", sub:"보험·정비·세금 포함",       pr:57.9, c:"#6C7BFF"},
+  {nm:"E 금융사", sub:"주행 연 2만km",             pr:61.5, c:"#E04B6A"}
 ];
-const STOCK = [ // 즉시 출고 슬라이드(인기 전기 SUV): nm 차 이름, d 설명, img 배경 없는 사진(제조사 공식 이미지, 없으면 s·col 그림으로 표시)
-  {nm:"기아 EV3",         d:"작은 차체에 넉넉한 주행거리,<br>첫 전기차로 딱",      img:"img/ev3.webp",     s:"suv", col:"#E9EEF5"},
-  {nm:"테슬라 모델 Y",    d:"긴 주행거리와 넓은 트렁크,<br>전기 SUV의 기준",       img:"img/model-y.webp", s:"suv", col:"#E9EEF5"},
-  {nm:"기아 EV5",         d:"넓은 실내와 평평한 바닥,<br>가족 전기 SUV",           img:"img/ev5.webp",     s:"suv", col:"#E9EEF5"},
-  {nm:"현대 아이오닉 5",  d:"거실처럼 넓은 실내,<br>현대 대표 전기차",              img:"img/ioniq5.webp",  s:"suv", col:"#8D99AB"},
-  {nm:"현대 아이오닉 9",  d:"3열까지 여유로운<br>대형 전기 SUV",                    img:"img/ioniq9.webp",  s:"suv", col:"#1B2335"},
-  {nm:"기아 EV9",         d:"7인승 대형 전기 SUV,<br>장거리도 든든하게",            img:"img/ev9.webp",     s:"suv", col:"#E9EEF5"}
+const MONTHS = 48; // 견적함 계약 기간
+const STOCK = [ // 즉시 출고 차량(인기 전기 SUV): nm 차 이름, img 배경 없는 사진(제조사 공식 이미지), ship 출고 일정, mo 월 납입금(만 원, 예시)
+  {nm:"기아 EV3",        img:"img/ev3.webp",     ship:"이번 주 출고 가능", mo:"42.8"},
+  {nm:"테슬라 모델 Y",   img:"img/model-y.webp", ship:"이번 주 출고 가능", mo:"58.4"},
+  {nm:"기아 EV5",        img:"img/ev5.webp",     ship:"2주 내 출고",       mo:"49.6"},
+  {nm:"현대 아이오닉 5", img:"img/ioniq5.webp",  ship:"이번 주 출고 가능", mo:"47.2"},
+  {nm:"현대 아이오닉 9", img:"img/ioniq9.webp",  ship:"2주 내 출고",       mo:"79.5"},
+  {nm:"기아 EV9",        img:"img/ev9.webp",     ship:"이번 주 출고 가능", mo:"76.9"}
 ];
-const SVC = [ // 사방으로 퍼지는 서비스 칩: x,y = 퍼진 위치(vw, vh), d = 마우스 따라 움직이는 정도
-  {ic:"🔧", t:"정기 정비",     x:-30, y:-30, lg:1, d:20},
-  {ic:"🛡️", t:"자동차 보험",   x:30,  y:-24, lg:1, d:20},
-  {ic:"🚚", t:"탁송 출고",     x:36,  y:24,  lg:1, d:20},
-  {ic:"🧾", t:"법인 비용 처리", x:-34, y:22, lg:1, d:20},
-  {ic:"🛞", t:"타이어 교체",   x:22,  y:6,   my:17, d:55},
-  {ic:"🚿", t:"출장 세차",     x:6,   y:-38, d:55},
-  {ic:"🆘", t:"사고 처리",     x:-12, y:36,  d:55},
-  {ic:"🔁", t:"만기 인수·반납", x:12, y:40,  d:55},
-  {ic:"💰", t:"내 차 팔기",    x:-42, y:-6,  my:-19, d:55}
+const TYPES = [ // 고객 유형별 맞춤 비교: nm 유형, d 한 줄 설명, form 신청서 고객 유형 값
+  {nm:"사회초년생", d:"설레는 첫 차, 목돈 부담은 가볍게",           form:"개인"},
+  {nm:"저신용자",   d:"이용 가능한 상품과 심사 조건부터 확인",      form:"개인"},
+  {nm:"직장인",     d:"예산에 맞는 월 납입금 비교",                form:"개인"},
+  {nm:"개인사업자", d:"비용 처리와 이용 목적을 고려한 맞춤 견적",   form:"개인사업자"},
+  {nm:"법인사업자", d:"법인 전용 차량과 계약 조건 비교",           form:"법인"}
 ];
 const REVIEWS = [
-  {r:5.0, txt:"견적이 다섯 곳에서 왔는데 같은 조건으로 정리돼 있어서 비교가 정말 쉬웠어요. 제일 싼 곳으로 바로 진행했습니다.", car:"중형 SUV", who:"김*현", kind:"개인", s:"suv"},
+  {r:5.0, txt:"견적이 다섯 곳에서 왔는데 같은 조건으로 정리돼 있어서 비교가 정말 쉬웠어요. 조건이 가장 맞는 곳으로 바로 진행했습니다.", car:"중형 SUV", who:"김*현", kind:"개인", s:"suv"},
   {r:5.0, txt:"법인 차량 두 대를 한 번에 문의했는데 비용 처리 서류까지 챙겨 주셔서 따로 신경 쓸 게 없었어요.", car:"준대형 세단", who:"(주)한*물산", kind:"법인", s:"sedan"},
   {r:4.8, txt:"즉시 출고 차량이라 계약하고 나흘 만에 받았어요. 탁송으로 집 앞까지 와서 편했습니다.", car:"전기 SUV", who:"이*아", kind:"개인", s:"suv"},
   {r:5.0, txt:"보증금 없이 시작할 수 있는지 몰랐는데 상담에서 조건별 월 요금을 비교해 주셔서 금방 이해됐어요.", car:"대형 RV", who:"박*준", kind:"개인사업자", s:"van"},
@@ -696,8 +681,8 @@ const REVIEWS = [
 ];
 const FAQ = [
   ["장기렌트와 리스는 뭐가 다른가요?","장기렌트는 렌트사 명의로 차를 빌려 보험·세금·정비가 월 요금에 들어가요. 리스는 이용자가 보험을 직접 들고 금융 상품으로 처리돼요."],
-  ["신용 점수가 낮아도 가능한가요?","렌트사마다 심사 기준이 달라요. 견적을 요청하면 가능한 렌트사 위주로 안내해 드려요."],
-  ["계약 기간 중에 해지할 수 있나요?","가능하지만 남은 기간에 따라 중도 해지 수수료가 생겨요. 견적서에 렌트사별 수수료가 함께 표시돼요."],
+  ["신용 점수가 낮아도 가능한가요?","금융사마다 심사 기준이 달라요. 견적을 요청하면 이용 가능한 상품 위주로 안내해 드려요."],
+  ["계약 기간 중에 해지할 수 있나요?","가능하지만 남은 기간에 따라 중도 해지 수수료가 생겨요. 견적서에 금융사별 수수료가 함께 표시돼요."],
   ["만기가 되면 차는 어떻게 하나요?","반납, 인수, 새 차로 재계약 중 고를 수 있어요. 인수 가격은 계약할 때 미리 정해져요."],
   ["견적 요청 후 꼭 계약해야 하나요?","아니요. 견적 비교까지는 무료이고, 마음에 드는 조건이 없으면 계약하지 않아도 돼요."]
 ];
@@ -749,12 +734,14 @@ if(motion && window.Lenis && matchMedia("(pointer:fine)").matches){
   gsap.ticker.add(t=>lenis.raf(t*1000));
   gsap.ticker.lagSmoothing(0);
 }
-$$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
+// 나중에 그려지는 버튼(차량 카드·고객 유형)도 같이 처리되도록 문서에서 한 번에 받음
+document.addEventListener("click",e=>{
+  const a = e.target.closest('a[href^="#"]'); if(!a) return;
   const t = $(a.getAttribute("href")); if(!t) return;
   e.preventDefault();
   if(lenis) lenis.scrollTo(t,{offset:a.getAttribute("href")==="#top"?0:-60});
   else t.scrollIntoView({behavior:reduce?"auto":"smooth"});
-}));
+});
 
 /* ===== 스크롤 장면 (GSAP) ===== */
 if(motion){
@@ -776,17 +763,6 @@ if(motion){
   $$(".reveal").forEach(box=>{
     gsap.from(box.children,{y:50,opacity:0,duration:.7,stagger:.12,ease:"power3.out",
       scrollTrigger:{trigger:box,start:"top 78%",toggleActions:"play none none reverse"}});
-  });
-
-  // 7. 서비스 칩이 가운데에서 사방으로
-  requestAnimationFrame(()=>{
-    const tl = gsap.timeline({scrollTrigger:{trigger:"#svc",start:"top top",end:"+=1800",scrub:.3,pin:true,anticipatePin:1}});
-    tl.from(".svc-text",{scale:.85,opacity:.2,duration:.6},0);
-    const small = innerWidth < 641;
-    $$(".chip").forEach((c,i)=>{
-      const d = SVC[i];
-      tl.to(c,{opacity:1,scale:1,x:(small?d.x*.72:d.x)+"vw",y:(small?(d.my??d.y):d.y)+"vh",duration:1,ease:"power2.out"},i*.04);
-    });
   });
 }
 
@@ -826,23 +802,6 @@ function phoneLoop(section, play, still){
   }, ()=>{ show(1); tap.style.display = "none"; });
 })();
 
-/* ===== 9-1. 상담사 대화 ===== */
-(()=>{
-  const box = $("#chatBox"), book = $("#chatBook");
-  const MSG = [["me","개인사업자인데 SUV 알아보고 있어요"],["them","비용 처리까지 고려해서 조건 3가지 준비해 드릴게요"],["me","전화로 자세히 듣고 싶어요"]];
-  const bubble = (w,t) => { const b = document.createElement("div"); b.className = `bub ${w}`; b.textContent = t; box.appendChild(b); return b; };
-  phoneLoop($("#consult"), async alive=>{
-    box.innerHTML = ""; book.classList.remove("on");
-    await sleep(600);
-    for(const [w,t] of MSG){
-      if(!alive()) return;
-      if(w==="them"){ const ty = document.createElement("div"); ty.className = "typing"; ty.innerHTML = "<i></i><i></i><i></i>"; box.appendChild(ty); await sleep(1200); ty.remove(); }
-      const b = bubble(w,t); await sleep(30); b.classList.add("on"); await sleep(1100);
-    }
-    book.classList.add("on"); await sleep(3200);
-  }, ()=>{ MSG.forEach(([w,t])=>bubble(w,t).classList.add("on")); book.classList.add("on"); });
-})();
-
 /* ===== 3. 견적 도착 → 월 요금 순 정렬 ===== */
 (()=>{
   const list = $("#qlist"), count = $("#qCount");
@@ -851,9 +810,12 @@ function phoneLoop(section, play, still){
       <span class="av" style="background:${q.c}">${q.nm[0]}</span>
       <span class="nm">${q.nm}<small>${q.sub}</small></span>
       <span class="pr"><span class="n">0</span><small>만원</small></span>
-      <span class="best">최저가</span>
+      <span class="best">가장 유리</span>
     </div>`).join("");
-  const rows = $$(".qrow",list);
+  const rows = $$(".qrow",list), diff = $("#qDiff");
+  const prs = QUOTES.map(q=>q.pr), gap = Math.max(...prs) - Math.min(...prs);
+  $("#qDiffM").textContent = `월 ${gap.toFixed(1)}만 원`;
+  $("#qDiffT").textContent = `${won(Math.round(gap*MONTHS))}만 원`;
   let timers = [];
   const tween = (el,to,ms=700)=>{ const t0=performance.now(); const f=t=>{const p=Math.min(1,(t-t0)/ms); el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(1); if(p<1) requestAnimationFrame(f);}; requestAnimationFrame(f); };
   function play(){
@@ -864,68 +826,30 @@ function phoneLoop(section, play, still){
     timers.push(setTimeout(()=>{
       const order = QUOTES.map((q,i)=>i).sort((a,b)=>QUOTES[a].pr-QUOTES[b].pr);
       order.forEach((idx,pos)=>{ rows[idx].style.top = `calc(${pos} * var(--qh))`; });
-      setTimeout(()=>rows[order[0]].classList.add("top"), reduce?0:600);
-      count.textContent = "월 요금 낮은 순";
+      timers.push(setTimeout(()=>rows[order[0]].classList.add("top"), reduce?0:600));
+      timers.push(setTimeout(()=>diff.classList.add("on"), reduce?0:1000));
+      count.textContent = "월 납입금 낮은 순";
     }, reduce?0:300+5*450+500));
   }
   function reset(){
-    timers.forEach(clearTimeout); timers=[];
+    timers.forEach(clearTimeout); timers=[]; diff.classList.remove("on");
     rows.forEach((r,i)=>{ r.classList.remove("in","top"); r.style.top=`calc(${i} * var(--qh))`; $(".n",r).textContent="0"; });
     count.textContent="0 / 5 도착";
   }
   onView($("#compare .qbox"), play, reset, .5);
 })();
 
-/* ===== 4. 즉시 출고 카드 ===== */
-(()=>{
-  const stage = $("#stage"), txt = $("#stTxt"), car = $("#stCar"), dots = $("#stDots");
-  const N = STOCK.length;
-  let i = 0, busy = false, timer = 0, inView = false, hold = false;
-  const fill = c=>{
-    txt.innerHTML = `<h3>${c.nm}</h3><p>${c.d}</p>`;
-    car.innerHTML = c.img ? `<img src="${c.img}" alt="${c.nm}" decoding="async" draggable="false">` : carSvg(c.s,c.col);
-    car.classList.toggle("photo", !!c.img);
-    dots.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-current", k===i));
-  };
-  dots.innerHTML = STOCK.map((c,k)=>`<button type="button" aria-label="${k+1}번째 차량: ${c.nm}"></button>`).join("");
-  fill(STOCK[0]);
-  STOCK.forEach(c=>{ if(c.img){ const im = new Image(); im.src = c.img; } }); // 넘길 때 깜빡이지 않게 미리 받아 둠
-  const drive = (from,to,ms,ease)=>(car.getAnimations().forEach(a=>a.cancel()), car).animate([{transform:`translateX(${from}%)`},{transform:`translateX(${to}%)`}],{duration:ms,easing:ease,fill:"forwards"}).finished;
-  async function go(n, dir){
-    if(busy || n===i) return;
-    busy = true; n = (n+N)%N;
-    if(reduce){ i = n; fill(STOCK[i]); busy = false; return; }
-    stage.classList.add("moving");
-    txt.classList.add("out");
-    await drive(0, -140*dir, 400, "cubic-bezier(.5,0,.9,.4)");   // 지금 차가 빠져나가고
-    i = n; fill(STOCK[i]);
-    txt.classList.remove("out");
-    await drive(140*dir, 0, 700, "cubic-bezier(.15,.75,.25,1)"); // 다음 차가 들어와 멈춤
-    stage.classList.remove("moving");
-    busy = false;
-  }
-  const next = ()=>go(i+1, 1), prev = ()=>go(i-1, -1);
-  const tick = ()=>{ clearTimeout(timer); if(inView && !hold && !reduce) timer = setTimeout(async()=>{ await next(); tick(); }, 1800); };
-  dots.onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const k = [...dots.children].indexOf(b); go(k, k>i?1:-1).then(tick); };
-  stage.addEventListener("pointerenter", ()=>{ hold = true; clearTimeout(timer); });
-  stage.addEventListener("pointerleave", ()=>{ hold = false; tick(); });
-  stage.addEventListener("focusin", ()=>{ hold = true; clearTimeout(timer); });
-  stage.addEventListener("focusout", ()=>{ hold = false; tick(); });
-  // 옆으로 밀어서 넘기기: 손가락·마우스 끌기, 트랙패드·가로 휠
-  let sx = null, wx = 0, wlock = 0;
-  const swipe = dx=>{ if(Math.abs(dx)>40) (dx<0?next():prev()).then(tick); };
-  stage.addEventListener("pointerdown", e=>{ sx = e.clientX; });
-  stage.addEventListener("pointerup", e=>{ if(sx===null) return; const dx = e.clientX - sx; sx = null; swipe(dx); });
-  stage.addEventListener("pointercancel", ()=>{ sx = null; });
-  stage.addEventListener("wheel", e=>{
-    if(Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;   // 세로 스크롤은 그대로 페이지로
-    e.preventDefault();
-    if(Date.now() < wlock) return;
-    wx += e.deltaX;
-    if(Math.abs(wx) > 30){ (wx>0?next():prev()).then(tick); wx = 0; wlock = Date.now() + 900; }
-  }, {passive:false});
-  onView(stage, ()=>{ inView = true; tick(); }, ()=>{ inView = false; clearTimeout(timer); }, .4);
-})();
+/* ===== 4. 즉시 출고 카드 (누르면 신청서로) ===== */
+$("#sgrid").innerHTML = STOCK.map(c=>`<li class="scard">
+    <span class="tag">즉시 출고</span>
+    <div class="pic"><img src="${c.img}" alt="${c.nm}" loading="lazy" decoding="async"></div>
+    <div class="info">
+      <h3>${c.nm}</h3>
+      <span class="ship">${c.ship}</span>
+      <span class="mo">월 납입금<b>${c.mo}만 원~</b></span>
+      <a class="go" href="#cta" data-car="${c.nm}">간편 상담 신청</a>
+    </div>
+  </li>`).join("");
 
 /* ===== 5. 숫자 올라가기 + 축하 효과 ===== */
 (()=>{
@@ -976,16 +900,17 @@ function seg(id,cb){
 }
 window.__typeSeg = seg("#typeSeg");
 
-/* ===== 7. 서비스 칩 + 마우스 따라 살짝 움직임 ===== */
-(()=>{
-  $("#chips").innerHTML = SVC.map(s=>`<div class="chip ${s.lg?"lg":""}"><div class="chip-in" data-d="${s.d}"><span class="ic" aria-hidden="true">${s.ic}</span>${s.t}</div></div>`).join("");
-  if(!motion || !matchMedia("(pointer:fine)").matches) return;
-  const ins = $$(".chip-in");
-  addEventListener("mousemove",e=>{
-    const dx = e.clientX - innerWidth/2, dy = e.clientY - innerHeight/2;
-    ins.forEach(el=>{ const d = +el.dataset.d; el.style.transform = `translate(${dx/d}px,${dy/d}px)`; });
-  });
-})();
+window.__prodSeg = seg("#prodSeg");
+
+/* ===== 6. 고객 유형 카드: 누르면 신청서의 고객 유형을 맞춰 두고 신청서로 이동 ===== */
+$("#tgrid").innerHTML = TYPES.map(t=>`<li><a class="tcard" href="#cta" data-type="${t.form}">
+    <b>${t.nm}</b><span>${t.d}</span><em>이 조건으로 견적 받기</em>
+  </a></li>`).join("");
+$("#tgrid").addEventListener("click",e=>{
+  const a = e.target.closest(".tcard"); if(!a) return;
+  $$("#typeSeg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===a.dataset.type));
+  window.__typeSeg();
+});
 
 /* ===== 8. 후기 한 줄 자동 흐름 (같은 목록을 두 번 이어 붙여 끊김 없이 반복) ===== */
 (()=>{
@@ -1020,9 +945,12 @@ $$(".qa button").forEach(b=>b.addEventListener("click",()=>{
     if(!$("#fAgree").checked){ err.textContent = "개인정보 수집·이용에 동의해 주세요."; return; }
     err.textContent = "";
     // TODO: 실제 신청 API 연결
-    toast.textContent = "견적 신청이 접수됐어요. 곧 연락드릴게요.";
+    toast.textContent = "비교견적 신청이 접수됐어요. 상담사가 곧 연락드릴게요.";
     toast.classList.add("on"); setTimeout(()=>toast.classList.remove("on"),2800);
-    e.target.reset(); window.__typeSeg && $$("#typeSeg button").forEach((b,i)=>b.setAttribute("aria-pressed",i===0)); window.__typeSeg && window.__typeSeg();
+    // TODO: 개발자 연결 지점 — 보낼 값: 이름, 연락처, 고객 유형(#typeSeg), 희망 상품(#prodSeg)
+    e.target.reset();
+    $$("#typeSeg button").forEach((b,i)=>b.setAttribute("aria-pressed",i===0)); window.__typeSeg();
+    $$("#prodSeg button").forEach((b,i)=>b.setAttribute("aria-pressed",i===2)); window.__prodSeg();
   });
 })();
 
