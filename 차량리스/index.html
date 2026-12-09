@@ -215,6 +215,7 @@ section{position:relative}
 .scard .mo b{font-size:24px;font-weight:800;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-left:4px}
 .scard .go{margin-top:16px;height:46px;border-radius:14px;background:var(--mint);color:var(--navy);font-weight:800;font-size:15px;display:grid;place-items:center;transition:background .2s}
 .scard .go:hover{background:#4BE8E5}
+.snav{display:none} /* 좌우 넘김 버튼은 PC에서만 */
 .snote{margin-top:22px;text-align:center;font-size:13px;color:var(--sub)}
 @media (min-width:861px){
   .stock-wrap{width:min(100% - 80px,1320px)}
@@ -395,14 +396,24 @@ section{position:relative}
   .apply .h2{font-size:clamp(46px,4.6vw,72px)}
   .apply .lead{font-size:clamp(18px,1.45vw,22px)}
 
-  /* 즉시 출고: 6대를 한 줄로 */
-  .stock-head{margin-bottom:44px}
-  .stock .h2{font-size:clamp(44px,4.2vw,64px)}
-  .sgrid{grid-template-columns:repeat(6,1fr);gap:16px}
-  .scard .pic{height:clamp(130px,19vh,190px);padding:50px 12px 0}
-  .scard .info{padding:16px 14px 18px}
-  .scard h3{font-size:19px}
-  .scard .mo b{display:block;margin:2px 0 0;font-size:24px}
+  /* 즉시 출고: 큰 카드 3장씩 + 좌우 넘김 버튼 */
+  .sbox{position:relative}
+  .sgrid{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 8px}
+  .sgrid::-webkit-scrollbar{display:none}
+  .scard{flex:0 0 calc((100% - 48px) / 3);scroll-snap-align:start;border-radius:32px}
+  .scard .tag{top:22px;left:22px;height:34px;padding:0 16px;border-radius:17px;font-size:15px}
+  .scard .pic{height:clamp(190px,26vh,280px);padding:64px 28px 0}
+  .scard .info{display:grid;grid-template-columns:1fr auto;grid-template-areas:"nm mo" "sh mo" "go go";column-gap:16px;row-gap:4px;align-items:end;text-align:left;padding:22px 28px 28px}
+  .scard h3{grid-area:nm;font-size:clamp(24px,2vw,30px)}
+  .scard .ship{grid-area:sh;font-size:16px}
+  .scard .mo{grid-area:mo;margin:0;text-align:right;font-size:15px}
+  .scard .mo b{display:block;margin:2px 0 0;font-size:clamp(28px,2.4vw,36px)}
+  .scard .go{grid-area:go;margin-top:20px;height:58px;border-radius:16px;font-size:17px}
+  .snav{position:absolute;top:50%;width:60px;height:60px;margin-top:-30px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 14px 30px -12px rgba(11,13,16,.45),0 0 0 1px var(--line);display:grid;place-items:center;z-index:3;transition:opacity .2s,transform .2s}
+  .snav:hover{transform:scale(1.06)}
+  .snav:disabled{opacity:0;pointer-events:none}
+  .snav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .snav.prev{left:-30px}.snav.next{right:-30px}
 
   /* 안심 상담: 왼쪽 글·아이콘·버튼 / 오른쪽 서비스 카드 */
   .trust .wrap{display:grid;grid-template-columns:1fr 1.05fr;grid-template-rows:1fr auto auto auto auto auto 1fr;column-gap:80px;text-align:left}
@@ -437,8 +448,8 @@ section{position:relative}
   .cta .form{margin:0;max-width:none}
 }
 @media (min-width:861px) and (max-width:1199px){
-  .sgrid{grid-template-columns:repeat(3,1fr)}
-  .scard .pic{height:150px}
+  .scard{flex-basis:calc((100% - 24px) / 2)}
+  .snav.prev{left:-18px}.snav.next{right:-18px}
   .trust .wrap,.cta .wrap{column-gap:48px}
   .trust .badge{right:-14px;bottom:-80px;width:130px;height:130px}
 }
@@ -454,7 +465,8 @@ section{position:relative}
   .qdiff b{font-size:22px}
   .stock-head{margin-bottom:28px}
   .stock .h2{font-size:clamp(38px,3.6vw,52px)}
-  .scard .pic{height:118px;padding-top:44px}
+  .scard .pic{height:160px;padding-top:56px}
+  .scard .go{height:52px;margin-top:16px}
   .faq .h2{font-size:clamp(38px,4vw,56px)}
   .faq-list{margin-top:32px}
   .qa button{padding:18px 6px;font-size:18px}
@@ -605,7 +617,11 @@ section{position:relative}
       <h2 class="h2">가격만 비교하지 않아요.<br>출고 일정까지<br class="mb"> <span class="ssak">싹</span> 비교해요.</h2>
       <p class="lead">금융사별 보유 재고부터 출고 일정까지 대신 알아봐 드려요.</p>
     </div>
-    <ul class="sgrid" id="sgrid" aria-label="즉시 출고 차량"></ul>
+    <div class="sbox">
+      <button type="button" class="snav prev" id="sPrev" aria-label="이전 차량"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <ul class="sgrid" id="sgrid" aria-label="즉시 출고 차량"></ul>
+      <button type="button" class="snav next" id="sNext" aria-label="다음 차량"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
     <p class="snote">월 납입금은 예시이며, 고객 조건에 따라 달라져요.</p>
   </div>
 </section>
@@ -928,6 +944,15 @@ $("#sgrid").innerHTML = STOCK.map(c=>`<li class="scard">
       <a class="go" href="#cta" data-car="${c.nm}">간편 상담 신청</a>
     </div>
   </li>`).join("");
+// PC: 좌우 버튼으로 카드 한 장씩 넘김, 끝에 닿으면 그쪽 버튼 숨김
+(()=>{
+  const g = $("#sgrid"), prev = $("#sPrev"), next = $("#sNext");
+  const step = ()=>{ const c = g.firstElementChild; return c ? c.offsetWidth + parseFloat(getComputedStyle(g).columnGap||0) : 300; };
+  const sync = ()=>{ prev.disabled = g.scrollLeft < 4; next.disabled = g.scrollLeft + g.clientWidth > g.scrollWidth - 4; };
+  prev.onclick = ()=>g.scrollBy({left:-step(), behavior:reduce?"auto":"smooth"});
+  next.onclick = ()=>g.scrollBy({left: step(), behavior:reduce?"auto":"smooth"});
+  g.addEventListener("scroll", sync, {passive:true}); addEventListener("resize", sync); sync();
+})();
 
 /* ===== 5. 숫자 올라가기 + 축하 효과 ===== */
 (()=>{
