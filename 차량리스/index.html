@@ -314,11 +314,10 @@ section{position:relative}
 .ttab{position:relative;flex:0 0 auto;height:42px;padding:0 18px;border-radius:21px;background:#fff;border:1.5px solid var(--line);font-size:15px;font-weight:700;color:var(--sub);overflow:hidden;isolation:isolate;transition:color .25s,border-color .25s}
 .ttab i{position:absolute;inset:0;z-index:-1;background:var(--mint);transform:scaleX(0);transform-origin:left}
 .ttab[aria-selected=true]{color:var(--navy);border-color:var(--mint)}
-.ttab[aria-selected=true] i{animation:tsweep .55s cubic-bezier(.22,1,.36,1) forwards,tfill var(--tdur,4s) linear forwards} /* 0.5초 만에 왼쪽부터 꽉 차오름 */
+.ttab[aria-selected=true] i{animation:tfill var(--tdur,4s) linear forwards}
 .tstage.still .ttab[aria-selected=true] i{animation:none;transform:none}
 .tstage.hold .ttab[aria-selected=true] i{animation-play-state:paused}
-@keyframes tsweep{to{transform:none}}
-@keyframes tfill{from{opacity:.99}to{opacity:1}} /* 눈에 안 보이는 4초 타이머: 끝나면 다음 유형 */
+@keyframes tfill{to{transform:none}}
 .ttitle{margin-top:26px;font-size:clamp(28px,7.4vw,34px);font-weight:800;line-height:1.3;letter-spacing:-.03em}
 .tdesc{margin-top:12px;font-size:16px;line-height:1.6;color:var(--sub);word-break:keep-all;text-wrap:balance}
 .ttitle,.tdesc{transition:opacity .35s,transform .45s var(--ease)}
