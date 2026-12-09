@@ -138,15 +138,23 @@ section{position:relative}
 .pa-agr i{width:18px;height:18px;border-radius:6px;border:1.5px solid #C3CAD5;display:grid;place-items:center;transition:all .2s}
 .pa-agr i.pick{background:var(--mint);border-color:var(--mint)}
 .pa-agr i.pick::after{content:"";width:8px;height:4px;border:2px solid var(--navy);border-top:0;border-right:0;transform:rotate(-45deg) translateY(-1px)}
-/* 전화 수신 화면 */
-.ps-call{background:linear-gradient(180deg,var(--navy),#1B1F25);color:#fff;align-items:center;justify-content:center;text-align:center;gap:10px}
-.ps-call small{font-size:13px;opacity:.7}
-.ps-call b{font-size:21px}
-.ps-call .av{width:82px;height:82px;border-radius:50%;background:#E3FAFB;color:var(--mint-ink);display:grid;place-items:center;font-weight:900;font-size:22px;animation:ring 1.2s infinite}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(13,221,217,.6)}100%{box-shadow:0 0 0 24px rgba(13,221,217,0)}}
-.ps-call .keys{display:flex;gap:56px;margin-top:80px}
-.ps-call .keys i{width:58px;height:58px;border-radius:50%;background:#E04B6A}
-.ps-call .keys i+i{background:var(--mint)}
+/* 화면 전환: 나가는 화면을 먼저 지우고 들어오는 화면을 살짝 늦게 (두 화면 글자가 겹쳐 보이지 않게) */
+.ps.out{opacity:0;transition:transform .55s var(--ease),opacity .18s}
+.ps.on{transition-delay:.18s}
+/* 견적 도착 화면: 금융사별 월 납입금 + 계약 조건, 가장 맞는 견적 강조 */
+.ps-quote .ps-tit{margin-bottom:12px}
+.pq-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.pq-list li{display:flex;align-items:center;gap:9px;height:50px;padding:0 11px;border-radius:12px;border:1.5px solid var(--line);background:#fff;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .4s var(--ease),border-color .3s,background .3s}
+.pq-list li.in{opacity:1;transform:none}
+.pq-list li.best{border-color:var(--mint);background:#E9FCFC}
+.pq-list .av{flex:0 0 26px;height:26px;border-radius:8px;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.pq-list .nm{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.25}
+.pq-list .nm small{display:block;font-size:10.5px;font-weight:500;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pq-list b{font-size:14px;font-weight:800;white-space:nowrap}
+.pq-list b small{font-size:10px;font-weight:600;color:var(--sub);margin-left:1px}
+.pq-best{margin-top:auto;height:50px;border-radius:14px;background:var(--navy);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .45s var(--ease)}
+.pq-best b{color:var(--mint);font-size:14px;font-weight:800}
+.pq-best.in{opacity:1;transform:none}
 .split-text .btn{display:flex;width:fit-content;margin-top:28px}
 @media (max-width:860px){.split-text .btn{margin:24px auto 0}.split{gap:64px}}
 .ps-bar{margin-top:auto;height:50px;border-radius:14px;background:var(--mint);color:var(--navy);font-weight:700;font-size:15px;display:grid;place-items:center;transition:transform .2s}
@@ -586,7 +594,7 @@ section{position:relative}
 <!-- 2. 신청 -->
 <section class="apply" id="apply" data-head="light">
   <div class="wrap split">
-    <div class="phone" aria-label="상담 신청 과정 예시: 신청서 작성, 접수 완료, 상담사 전화" role="img">
+    <div class="phone" aria-label="비교견적 신청 과정 예시: 신청서 작성, 접수 완료, 금융사별 월 납입금과 계약 조건 비교" role="img">
       <div class="phone-screen" id="paScreen">
         <div class="phone-notch"></div>
         <div class="tap" id="tap"></div>
@@ -604,12 +612,11 @@ section{position:relative}
           <strong class="ps-tit">접수 완료</strong>
           <p>담당 상담사가 배정됐어요</p>
         </div>
-        <div class="ps ps-call" data-s="2">
-          <small>전화 수신 중</small>
-          <div class="av">싹딜</div>
-          <b>싹딜 상담사</b>
-          <small>금융사별 견적 안내</small>
-          <div class="keys"><i></i><i></i></div>
+        <div class="ps ps-quote" data-s="2">
+          <span class="ps-step">한 번의 신청으로</span>
+          <strong class="ps-tit">금융사별 견적이<br>도착했어요</strong>
+          <ul class="pq-list" id="pqList"></ul>
+          <div class="pq-best" id="pqBest">나에게 맞는 견적<b id="pqBestTxt"></b></div>
         </div>
       </div>
     </div>
@@ -918,8 +925,14 @@ function phoneLoop(section, play, still){
   const press = async el => { at(el); await sleep(600); tap.classList.add("down"); await sleep(160); tap.classList.remove("down"); };
   const type = async (el,txt,sp,alive) => { el.classList.add("focus");
     for(let i=1;i<=txt.length && alive();i++){ el.textContent = txt.slice(0,i); await sleep(sp); } el.classList.remove("focus"); };
+  // 견적 도착 화면: 견적 비교 구간과 같은 예시 데이터(QUOTES) 사용
+  $("#pqList").innerHTML = QUOTES.map(q=>`<li><span class="av" style="background:${q.c}">${q.nm[0]}</span><span class="nm">${q.nm}<small>${q.sub}</small></span><b>${q.pr.toFixed(1)}<small>만 원</small></b></li>`).join("");
+  const qRows = $$("#pqList li"), qBest = $("#pqBest");
+  const bestI = QUOTES.reduce((m,q,i,a)=>q.pr<a[m].pr?i:m, 0);
+  $("#pqBestTxt").textContent = `${QUOTES[bestI].nm} 월 ${QUOTES[bestI].pr.toFixed(1)}만 원`;
   phoneLoop($("#apply"), async alive=>{
     show(0); name.textContent = ""; tel.textContent = "";
+    qRows.forEach(li=>li.classList.remove("in","best")); qBest.classList.remove("in");
     $$(".pick,.press",scr).forEach(e=>e.classList.remove("pick","press")); tap.style.opacity = 1;
     await sleep(500); if(!alive()) return;
     await press($("#paSuv")); $("#paSuv").classList.add("pick");
@@ -927,9 +940,12 @@ function phoneLoop(section, play, still){
     await press(tel); await type(tel,"010-1234-5678",70,alive); if(!alive()) return;
     await press($("#paAgr")); $("#paAgr").classList.add("pick");
     await press($("#paSend")); $("#paSend").classList.add("press"); await sleep(150); $("#paSend").classList.remove("press");
-    tap.style.opacity = 0; show(1); await sleep(1900); if(!alive()) return;
-    show(2); await sleep(3000);
-  }, ()=>{ show(1); tap.style.display = "none"; });
+    tap.style.opacity = 0; show(1); await sleep(1500); if(!alive()) return;
+    show(2); await sleep(500); // 금융사별 견적이 하나씩 도착 → 가장 맞는 견적 강조
+    for(const li of qRows){ if(!alive()) return; li.classList.add("in"); await sleep(320); }
+    await sleep(350); qRows[bestI].classList.add("best"); qBest.classList.add("in");
+    await sleep(3200);
+  }, ()=>{ show(2); qRows.forEach(li=>li.classList.add("in")); qRows[bestI].classList.add("best"); qBest.classList.add("in"); tap.style.display = "none"; });
 })();
 
 /* ===== 3. 견적 도착 → 월 요금 순 정렬 ===== */
