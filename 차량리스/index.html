@@ -39,7 +39,6 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:6px}
 .wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
 .ssak{color:var(--mint)} /* 브랜드 글자 '싹' 강조 */
-@media (max-width:860px){br.pc{display:none}} /* PC에서만 줄바꿈 */
 br.mb{display:none}@media (max-width:640px){br.mb{display:inline}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -298,24 +297,39 @@ section{position:relative}
 .seg .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:10px;background:var(--mint);transition:transform .35s var(--ease),width .35s var(--ease)}
 
 /* ===== 6. 고객 유형별 맞춤 비교 ===== */
-.types{padding:140px 0;background:var(--paper);overflow:hidden} /* 옆에서 날아오는 카드가 가로 스크롤을 만들지 않게 */
-.types-head{text-align:center;margin-bottom:52px}
-.tgrid{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.tcard{height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:30px 18px 26px;border-radius:24px;background:#fff;border:1.5px solid var(--line);transition:border-color .25s,transform .25s var(--ease),box-shadow .25s}
-.tcard:hover{border-color:var(--mint);transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(11,13,16,.35)}
-.tcard b{font-size:21px;font-weight:800;letter-spacing:-.02em}
-.tcard span{font-size:15px;line-height:1.55;color:var(--sub);flex:1}
-.tcard em{margin-top:8px;font-style:normal;font-size:14px;font-weight:700;color:var(--mint-ink)}
-@media (min-width:861px){.types-head .h2{font-size:clamp(40px,4vw,60px)}}
-@media (max-width:1100px) and (min-width:861px){.tgrid{grid-template-columns:repeat(3,1fr)}}
+.types{padding:140px 0;background:var(--paper);overflow:hidden}
+.types-head{text-align:center;margin-bottom:40px}
+/* 유형 하나씩 크게: 3D 그림 + 유형 버튼 + 큰 제목 + 한 줄 설명, 4초마다 다음 유형 */
+.tstage{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px}
+.tart{position:relative;width:min(72vw,300px);aspect-ratio:1}
+.tart::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(13,221,217,.30),rgba(13,221,217,0) 68%);animation:tglow 4s ease-in-out infinite}
+.tart img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(18,28,44,.16));opacity:0;transform:translateY(30px) scale(.82) rotate(-8deg);transition:opacity .45s,transform .7s cubic-bezier(.34,1.56,.64,1)}
+.tart img.on{opacity:1;transform:none}
+.tfloat{position:absolute;inset:0;animation:tfloat 4.5s ease-in-out infinite}
+@keyframes tfloat{50%{transform:translateY(-14px)}}
+@keyframes tglow{50%{transform:scale(1.08);opacity:.75}}
+.tbody{display:flex;flex-direction:column;align-items:center;min-width:0;max-width:100%}
+.ttabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:100%;padding:2px}
+.ttabs::-webkit-scrollbar{display:none}
+.ttab{position:relative;flex:0 0 auto;height:42px;padding:0 18px;border-radius:21px;background:#fff;border:1.5px solid var(--line);font-size:15px;font-weight:700;color:var(--sub);overflow:hidden;isolation:isolate;transition:color .25s,border-color .25s}
+.ttab i{position:absolute;inset:0;z-index:-1;background:var(--mint);transform:scaleX(0);transform-origin:left}
+.ttab[aria-selected=true]{color:var(--navy);border-color:var(--mint)}
+.ttab[aria-selected=true] i{animation:tfill var(--tdur,4s) linear forwards}
+.tstage.still .ttab[aria-selected=true] i{animation:none;transform:none}
+.tstage.hold .ttab[aria-selected=true] i{animation-play-state:paused}
+@keyframes tfill{to{transform:none}}
+.ttitle{margin-top:26px;font-size:clamp(28px,7.4vw,34px);font-weight:800;line-height:1.3;letter-spacing:-.03em}
+.tdesc{margin-top:12px;font-size:16px;line-height:1.6;color:var(--sub);word-break:keep-all;text-wrap:balance}
+.ttitle,.tdesc{transition:opacity .35s,transform .45s var(--ease)}
+.tstage.swap .ttitle,.tstage.swap .tdesc{opacity:0;transform:translateY(14px)}
 @media (max-width:860px){
   .types{padding:110px 0}
-  .types-head{margin-bottom:36px}
-  .tgrid{grid-template-columns:1fr;gap:10px}
-  .tcard{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 10px;padding:18px 16px;border-radius:18px}
-  .tcard b{font-size:18px}
-  .tcard span{flex:0 0 100%;font-size:14px}
-  .tcard em{display:none}
+  .types-head{margin-bottom:12px}
+  .tstage{gap:18px}
+  .ttabs{justify-content:flex-start;margin:0 -20px;padding:2px 20px;max-width:none;width:calc(100% + 40px)}
+  .ttab{height:40px;padding:0 16px;font-size:14px}
+  .ttitle{margin-top:22px}
+  .tdesc{font-size:15px}
 }
 
 /* ===== 8. 후기 (한 줄 자동 흐름) ===== */
@@ -427,13 +441,16 @@ section{position:relative}
   .trust .vcard{grid-column:2;grid-row:1 / -1;align-self:center;margin:0;max-width:none;width:100%}
   .trust .badge{right:-44px;bottom:-70px;width:160px;height:160px}
 
-  /* 고객 유형: 카드를 크게 */
-  .types-head{margin-bottom:56px}
-  .types-head .h2{font-size:clamp(46px,4.6vw,72px)}
-  .tgrid{gap:20px}
-  .tcard{padding:clamp(36px,6vh,64px) 22px;gap:14px;border-radius:28px;justify-content:center}
-  .tcard b{font-size:clamp(22px,1.9vw,28px)}
-  .tcard span{flex:0 0 auto;font-size:clamp(15px,1.2vw,18px)}
+  /* 고객 유형: 왼쪽 큰 3D 그림, 오른쪽 유형 버튼과 글 (참고 화면처럼 글은 왼쪽 정렬) */
+  .types-head{margin-bottom:clamp(8px,2vh,24px)}
+  .types-head .h2{font-size:clamp(40px,3.8vw,60px)}
+  .tstage{flex-direction:row;justify-content:center;gap:clamp(40px,6vw,110px);text-align:left}
+  .tart{width:clamp(300px,min(32vw,52vh),500px)}
+  .tbody{align-items:flex-start;flex:0 1 640px}
+  .ttabs{flex-wrap:wrap;overflow:visible}
+  .ttab{height:48px;padding:0 20px;border-radius:24px;font-size:16px}
+  .ttitle{margin-top:clamp(28px,4vh,44px);font-size:clamp(36px,3.4vw,54px);line-height:1.25}
+  .tdesc{margin-top:18px;font-size:clamp(17px,1.35vw,20px)}
 
   /* 자주 묻는 질문 */
   .faq .h2{font-size:clamp(46px,4.6vw,72px)}
@@ -664,7 +681,14 @@ section{position:relative}
       <p class="kicker">고객 유형별 맞춤 비교</p>
       <h2 class="h2">첫 차부터<br class="mb"> 사업용 차량까지,<br>내 상황에 맞게 <span class="ssak">싹</span> 비교.</h2>
     </div>
-    <ul class="tgrid" id="tgrid"></ul>
+    <div class="tstage" id="tstage">
+      <div class="tart"><div class="tfloat" id="tArt"></div></div>
+      <div class="tbody">
+        <div class="ttabs" id="tTabs" role="tablist" aria-label="고객 유형"></div>
+        <h3 class="ttitle" id="tTitle"></h3>
+        <p class="tdesc" id="tDesc"></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -760,12 +784,12 @@ const STOCK = [ // 즉시 출고 차량(인기 전기 SUV): nm 차 이름, img �
   {nm:"현대 아이오닉 9", img:"img/ioniq9.webp",  ship:"2주 내 출고",       mo:"79.5"},
   {nm:"기아 EV9",        img:"img/ev9.webp",     ship:"이번 주 출고 가능", mo:"76.9"}
 ];
-const TYPES = [ // 고객 유형별 맞춤 비교: nm 유형, d 한 줄 설명, form 신청서 고객 유형 값
-  {nm:"사회초년생", d:"설레는 첫 차, <br class=\"pc\">목돈 부담은 가볍게",           form:"개인"},
-  {nm:"저신용자",   d:"이용 가능한 상품과 <br class=\"pc\">심사 조건부터 확인",      form:"개인"},
-  {nm:"직장인",     d:"예산에 맞는 <br class=\"pc\">월 납입금 비교",                form:"개인"},
-  {nm:"개인사업자", d:"비용 처리와 이용 목적을 <br class=\"pc\">고려한 맞춤 견적",   form:"개인사업자"},
-  {nm:"법인사업자", d:"법인 전용 차량과 <br class=\"pc\">계약 조건 비교",           form:"법인"}
+const TYPES = [ // 고객 유형별 맞춤 비교: nm 유형, t 큰 제목, d 한 줄 설명, img 3D 그림, form 신청서 고객 유형 값
+  {nm:"사회초년생", t:"설레는 첫 차,<br>목돈 부담은 가볍게",         d:"초기 비용 부담을 줄인 조건부터 금융사별로 비교해 드려요.",   img:"img/type-first.webp",  form:"개인"},
+  {nm:"저신용자",   t:"이용 가능한 상품과<br>심사 조건부터 확인",    d:"내 상황에서 진행 가능한 금융사와 조건을 먼저 찾아 드려요.", img:"img/type-credit.webp", form:"개인"},
+  {nm:"직장인",     t:"예산에 맞는<br>월 납입금 비교",               d:"출퇴근부터 가족 차량까지, 쓰임새에 맞춰 비교해 드려요.",    img:"img/type-worker.webp", form:"개인"},
+  {nm:"개인사업자", t:"비용 처리와 이용 목적을<br>고려한 맞춤 견적", d:"비용 처리 여부까지 따져 유리한 상품을 찾아 드려요.",         img:"img/type-owner.webp",  form:"개인사업자"},
+  {nm:"법인사업자", t:"법인 전용 차량과<br>계약 조건 비교",          d:"법인 명의 계약 조건과 차량을 한 번에 비교해 드려요.",        img:"img/type-corp.webp",   form:"법인"}
 ];
 const REVIEWS = [
   {r:5.0, txt:"견적이 다섯 곳에서 왔는데 같은 조건으로 정리돼 있어서 비교가 정말 쉬웠어요. 조건이 가장 맞는 곳으로 바로 진행했습니다.", car:"중형 SUV", who:"김*현", kind:"개인", s:"suv"},
@@ -1006,33 +1030,43 @@ window.__typeSeg = seg("#typeSeg");
 
 window.__prodSeg = seg("#prodSeg");
 
-/* ===== 6. 고객 유형 카드: 누르면 신청서의 고객 유형을 맞춰 두고 신청서로 이동 ===== */
-$("#tgrid").innerHTML = TYPES.map(t=>`<li><a class="tcard" href="#cta" data-type="${t.form}">
-    <b>${t.nm}</b><span>${t.d}</span>
-  </a></li>`).join("");
-$("#tgrid").addEventListener("click",e=>{
-  const a = e.target.closest(".tcard"); if(!a) return;
-  $$("#typeSeg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===a.dataset.type));
-  window.__typeSeg();
-});
-// 카드가 양옆에서 날아 들어옴 (모바일: 한 장씩 좌우 번갈아 / PC: 왼쪽 카드는 왼쪽에서, 오른쪽 카드는 오른쪽에서)
-if(motion){
-  const items = $$("#tgrid li");
-  const fly = {opacity:0, duration:.9, ease:"back.out(1.3)", clearProps:"transform,opacity"};
-  gsap.matchMedia()
-    .add("(max-width:860px)", ()=>{
-      items.forEach((li,i)=>gsap.from(li,{...fly, xPercent:i%2?110:-110, rotate:i%2?4:-4,
-        scrollTrigger:{trigger:li,start:"top 92%",toggleActions:"play none none reverse"}}));
-    })
-    .add("(min-width:861px)", ()=>{
-      const mid = (items.length-1)/2;
-      gsap.from(items,{...fly, stagger:.08,
-        x:i=>i<mid?-160*(mid-i+1):i>mid?160*(i-mid+1):0,
-        y:i=>i===mid?80:0,
-        rotate:i=>i<mid?-5:i>mid?5:0,
-        scrollTrigger:{trigger:"#tgrid",start:"top 85%",toggleActions:"play none none reverse"}});
-    });
-}
+/* ===== 6. 고객 유형: 유형 버튼 아래 막대가 차오르면(4초) 다음 유형으로. 마우스를 올리거나 화면 밖이면 멈춤 ===== */
+(()=>{
+  const st = $("#tstage"), art = $("#tArt"), tabs = $("#tTabs"), title = $("#tTitle"), desc = $("#tDesc");
+  art.innerHTML = TYPES.map(t=>`<img src="${t.img}" alt="" width="720" height="720" decoding="async">`).join("");
+  tabs.innerHTML = TYPES.map((t,i)=>`<button type="button" class="ttab" role="tab" aria-selected="false" aria-controls="tstage"><i aria-hidden="true"></i>${t.nm}</button>`).join("");
+  const imgs = $$("img", art), btns = $$(".ttab", tabs);
+  let cur = -1, inView = false, hover = false;
+  if(reduce) st.classList.add("still"); // 움직임 줄이기 설정이면 자동 넘김 없음
+  const hold = ()=>st.classList.toggle("hold", !inView || hover);
+  const fill = (t,i)=>{ title.innerHTML = t.t; desc.textContent = t.d; };
+  function show(i, user){
+    if(i === cur) return;
+    const first = cur < 0; cur = i;
+    btns.forEach((b,k)=>{ b.setAttribute("aria-selected", k===i); b.tabIndex = k===i ? 0 : -1; });
+    imgs.forEach((m,k)=>m.classList.toggle("on", k===i));
+    const b = btns[i];
+    tabs.scrollTo({left: b.offsetLeft - (tabs.clientWidth - b.offsetWidth)/2, behavior: reduce ? "auto" : "smooth"});
+    if(first || reduce) fill(TYPES[i]);
+    else { st.classList.add("swap"); setTimeout(()=>{ fill(TYPES[cur]); st.classList.remove("swap"); }, 260); }
+    if(user){ // 고른 유형을 아래 신청서에 미리 선택
+      $$("#typeSeg button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.v===TYPES[i].form));
+      window.__typeSeg();
+    }
+  }
+  tabs.addEventListener("click", e=>{ const b = e.target.closest(".ttab"); if(b) show(btns.indexOf(b), true); });
+  tabs.addEventListener("keydown", e=>{
+    const d = {ArrowRight:1, ArrowLeft:-1}[e.key]; if(!d) return;
+    e.preventDefault(); const n = (cur + d + btns.length) % btns.length; show(n, true); btns[n].focus();
+  });
+  tabs.addEventListener("animationend", e=>{ if(e.animationName === "tfill") show((cur+1) % TYPES.length); });
+  if(matchMedia("(hover:hover)").matches){ // 터치 화면에서는 멈추지 않게
+    st.addEventListener("mouseenter", ()=>{ hover = true; hold(); });
+    st.addEventListener("mouseleave", ()=>{ hover = false; hold(); });
+  }
+  new IntersectionObserver(([en])=>{ inView = en.isIntersecting; hold(); }, {threshold:.35}).observe(st);
+  hold(); show(0);
+})();
 
 /* ===== 8. 후기 한 줄 자동 흐름 (같은 목록을 두 번 이어 붙여 끊김 없이 반복) ===== */
 (()=>{
