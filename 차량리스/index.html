@@ -313,7 +313,7 @@ section{position:relative}
 .ttabs::-webkit-scrollbar{display:none}
 .ttab{position:relative;flex:0 0 auto;height:42px;padding:0 18px;border-radius:21px;background:#fff;border:1.5px solid var(--line);font-size:15px;font-weight:700;color:var(--sub);overflow:hidden;isolation:isolate;transition:color .25s,border-color .25s}
 .ttab i{position:absolute;inset:0;z-index:-1;background:var(--mint);transform:scaleX(0);transform-origin:left}
-.ttab[aria-selected=true]{color:var(--navy);border-color:var(--mint)}
+.ttab[aria-selected=true]{color:var(--navy);border-color:transparent}
 .ttab[aria-selected=true] i{animation:tfill var(--tdur,4s) linear forwards}
 .tstage.still .ttab[aria-selected=true] i{animation:none;transform:none}
 .tstage.hold .ttab[aria-selected=true] i{animation-play-state:paused}
