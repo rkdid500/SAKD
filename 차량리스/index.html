@@ -79,6 +79,7 @@ section{position:relative}
 /* ===== 1. 첫 화면 (고정 + 스크롤로 장면 전환) ===== */
 .intro{background:var(--night);color:#fff}
 .intro-car,.intro-title,.intro-lines p,.intro-shade{will-change:transform,opacity}
+.intro-carwrap picture{display:contents} /* 움직이는 WebP: 기존 영상과 같은 크기 규칙 적용 */
 @media (max-width:860px){.head.is-light{backdrop-filter:none;background:#fff}.head.is-solid{backdrop-filter:none;background:rgba(5,6,7,.96)}}
 /* 첫 화면 고정: JS 핀 대신 sticky (모바일에서 고정이 끊기거나 튀지 않게). lvh: 주소창이 접혀도 아래 흰 바탕이 안 보이게 */
 .intro-stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
@@ -597,7 +598,7 @@ html:not(.static-mode) .intro{height:calc(100vh + 2600px);height:calc(100lvh + 2
 <div class="intro-stage">
   <div class="intro-bg">
     <div class="intro-glow"></div>
-    <div class="intro-carwrap"><video class="intro-car" id="heroVid" autoplay muted loop playsinline preload="auto" poster="img/hero-car.webp" width="1920" height="1080" aria-label="도로를 달리는 흰색 전기 SUV"><source src="img/hero-car-m.mp4" type="video/mp4" media="(max-width:860px)"><source src="img/hero-car.mp4" type="video/mp4"></video></div>
+    <div class="intro-carwrap"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/hero-car.webp"><source media="(max-width:860px)" srcset="img/hero-car-m.webp"><img class="intro-car" id="heroVid" src="img/hero-car-d.webp" width="1920" height="1080" alt="도로를 달리는 흰색 전기 SUV" fetchpriority="high" decoding="async"></picture></div>
   </div>
   <div class="intro-shade"></div>
   <div class="intro-title">
@@ -870,7 +871,6 @@ const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hasGsap = !!(window.gsap && window.ScrollTrigger);
 const motion = hasGsap && !reduce;
-if(reduce){ const v=document.getElementById("heroVid"); if(v){ v.removeAttribute("autoplay"); v.pause(); } }
 if(!motion) document.documentElement.classList.add("static-mode");
 const carSvg = (s,col)=>`<svg viewBox="0 0 400 160" style="color:${col||"#0B0D10"}" aria-hidden="true"><use href="#${s}"/></svg>`;
 const won = n => n.toLocaleString("ko-KR");
@@ -930,10 +930,9 @@ if(motion){
 
   // 1. 첫 화면 고정 → 제목 사라짐 → 차 확대·어두워짐 → 문장 두 개 차례로
   const lines = $$(".intro-lines p");
-  // 모바일에서 영상 재생 + 확대를 동시에 하면 버벅임 → 조금 내려가면 영상 멈춤, 맨 위로 오면 다시 재생
-  const hv = document.getElementById("heroVid"), touch = matchMedia("(pointer:coarse)").matches;
-  function introVid(st){ if(!touch||!hv) return; if(st.progress>.04){ if(!hv.paused) hv.pause(); } else if(hv.paused) hv.play().catch(()=>{}); }
-  gsap.timeline({scrollTrigger:{trigger:"#intro",start:"top top",end:"bottom bottom",scrub:true,onUpdate:introVid}})
+  // 휴대폰에서는 차 확대 폭을 줄여 그래픽 부담 감소
+  const touch = matchMedia("(pointer:coarse)").matches;
+  gsap.timeline({scrollTrigger:{trigger:"#intro",start:"top top",end:"bottom bottom",scrub:true}})
     .to(".intro-title",{opacity:0,y:-60,duration:.5},"a")
     .to(".scroll-cue",{opacity:0,duration:.2},"a")
     .to(".intro-car",{scale:touch?1.5:1.9,y:"8%",duration:1},"a")
