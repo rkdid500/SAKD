@@ -42,7 +42,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:"Pretendard","PretendardFull",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:"Pretendard","PretendardFull",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 img,svg{display:block}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
@@ -870,22 +870,25 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add(
 
 /* ===== 진행 막대 + 헤더 색 ===== */
 const prog = $("#prog"), head = $("#head");
-function onScroll(){
-  const h = document.documentElement.scrollHeight - innerHeight;
-  prog.style.transform = `scaleX(${h>0? scrollY/h : 0})`;
-  // 헤더 바로 아래에 있는 구간의 색에 맞춤
-  const probe = 40;
+const heads = $$("[data-head]"), dock = $("#dock"), cta = $("#cta");
+let scrollQueued = false;
+function onScroll(){ if(scrollQueued) return; scrollQueued = true; requestAnimationFrame(applyScroll); }
+function applyScroll(){
+  scrollQueued = false;
+  // 먼저 모두 측정
+  const y = scrollY, vh = innerHeight, h = document.documentElement.scrollHeight - vh;
+  const probe = 40; // 헤더 바로 아래에 있는 구간의 색에 맞춤
   let theme = "dark";
-  for(const s of $$("[data-head]")){
-    const r = s.getBoundingClientRect();
-    if(r.top <= probe && r.bottom > probe){ theme = s.dataset.head; }
-  }
+  for(const s of heads){ const r = s.getBoundingClientRect(); if(r.top <= probe && r.bottom > probe){ theme = s.dataset.head; } }
+  const dockOn = y > vh*.8 && cta.getBoundingClientRect().top > vh*.6;
+  // 그다음 한 번에 적용
+  prog.style.transform = `scaleX(${h>0? y/h : 0})`;
   head.classList.toggle("is-light", theme==="light");
-  head.classList.toggle("is-solid", theme==="dark" && scrollY > 20);
-  $("#dock").classList.toggle("on", scrollY > innerHeight*.8 && $("#cta").getBoundingClientRect().top > innerHeight*.6);
+  head.classList.toggle("is-solid", theme==="dark" && y > 20);
+  dock.classList.toggle("on", dockOn);
 }
 addEventListener("scroll", onScroll, {passive:true});
-onScroll();
+applyScroll();
 
 /* ===== 부드러운 스크롤 (PC만) ===== */
 let lenis = null;
@@ -909,14 +912,14 @@ if(motion){
   gsap.registerPlugin(ScrollTrigger);
 
   // 1. 첫 화면 고정 → 제목 사라짐 → 차 확대·어두워짐 → 문장 두 개 차례로
-  const lines = $(".intro-lines p");
+  const lines = $$(".intro-lines p");
   // 모바일에서 영상 재생 + 확대를 동시에 하면 버벅임 → 조금 내려가면 영상 멈춤, 맨 위로 오면 다시 재생
   const hv = document.getElementById("heroVid"), touch = matchMedia("(pointer:coarse)").matches;
   function introVid(st){ if(!touch||!hv) return; if(st.progress>.04){ if(!hv.paused) hv.pause(); } else if(hv.paused) hv.play().catch(()=>{}); }
   gsap.timeline({scrollTrigger:{trigger:"#intro",start:"top top",end:"bottom bottom",scrub:true,onUpdate:introVid}})
     .to(".intro-title",{opacity:0,y:-60,duration:.5},"a")
     .to(".scroll-cue",{opacity:0,duration:.2},"a")
-    .to(".intro-car",{scale:1.9,y:"8%",duration:1},"a")
+    .to(".intro-car",{scale:touch?1.5:1.9,y:"8%",duration:1},"a")
     .to(".intro-shade",{opacity:1,duration:1},"a")
     .fromTo(lines[0],{opacity:0,y:60},{opacity:1,y:0,duration:.6},"a+=.45")
     .to(lines[0],{opacity:0,y:-60,duration:.4},"+=.5")
