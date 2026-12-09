@@ -1169,10 +1169,7 @@ window.__prodSeg = seg("#prodSeg");
     e.preventDefault(); const n = (cur + d + btns.length) % btns.length; show(n, true); btns[n].focus();
   });
   tabs.addEventListener("animationend", e=>{ if(e.animationName === "tfill") show((cur+1) % TYPES.length); });
-  if(matchMedia("(hover:hover)").matches){ // 터치 화면에서는 멈추지 않게
-    st.addEventListener("mouseenter", ()=>{ hover = true; hold(); });
-    st.addEventListener("mouseleave", ()=>{ hover = false; hold(); });
-  }
+  // 마우스를 올려도 멈추지 않고 계속 자동으로 넘어감 (화면 밖에서만 멈춤)
   new IntersectionObserver(([en])=>{ inView = en.isIntersecting; hold(); }, {threshold:.35}).observe(st);
   hold(); show(0);
 })();
