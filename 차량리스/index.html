@@ -312,12 +312,12 @@ section{position:relative}
 .ttabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:100%;padding:2px}
 .ttabs::-webkit-scrollbar{display:none}
 .ttab{position:relative;flex:0 0 auto;height:42px;padding:0 18px;border-radius:21px;background:#fff;border:1.5px solid var(--line);font-size:15px;font-weight:700;color:var(--sub);overflow:hidden;isolation:isolate;transition:color .25s,border-color .25s}
-.ttab i{position:absolute;inset:0;z-index:-1;background:var(--mint);transform:scaleX(0);transform-origin:left}
+.ttab i{position:absolute;inset:0;z-index:-1;background:var(--mint);opacity:0;transition:opacity .3s}
 .ttab[aria-selected=true]{color:var(--navy);border-color:var(--mint)}
-.ttab[aria-selected=true] i{animation:tfill var(--tdur,4s) linear forwards}
-.tstage.still .ttab[aria-selected=true] i{animation:none;transform:none}
+.ttab[aria-selected=true] i{opacity:1;animation:tfill var(--tdur,4s) linear forwards}
+.tstage.still .ttab[aria-selected=true] i{animation:none;opacity:1}
 .tstage.hold .ttab[aria-selected=true] i{animation-play-state:paused}
-@keyframes tfill{to{transform:none}}
+@keyframes tfill{from{opacity:.99}to{opacity:1}} /* 눈에 안 보이는 4초 타이머: 끝나면 다음 유형 */
 .ttitle{margin-top:26px;font-size:clamp(28px,7.4vw,34px);font-weight:800;line-height:1.3;letter-spacing:-.03em}
 .tdesc{margin-top:12px;font-size:16px;line-height:1.6;color:var(--sub);word-break:keep-all;text-wrap:balance}
 .ttitle,.tdesc{transition:opacity .35s,transform .45s var(--ease)}
@@ -1040,13 +1040,15 @@ window.__prodSeg = seg("#prodSeg");
   if(reduce) st.classList.add("still"); // 움직임 줄이기 설정이면 자동 넘김 없음
   const hold = ()=>st.classList.toggle("hold", !inView || hover);
   const fill = (t,i)=>{ title.innerHTML = t.t; desc.innerHTML = t.d; };
+  const center = (b,behavior)=>tabs.scrollTo({left: b.offsetLeft - (tabs.clientWidth - b.offsetWidth)/2, behavior}); // 고른 버튼을 가운데로 (모바일 가로 밀기)
+  addEventListener("resize", ()=>{ if(cur >= 0) center(btns[cur], "auto"); });
   function show(i, user){
     if(i === cur) return;
     const first = cur < 0; cur = i;
     btns.forEach((b,k)=>{ b.setAttribute("aria-selected", k===i); b.tabIndex = k===i ? 0 : -1; });
     imgs.forEach((m,k)=>m.classList.toggle("on", k===i));
     const b = btns[i];
-    tabs.scrollTo({left: b.offsetLeft - (tabs.clientWidth - b.offsetWidth)/2, behavior: reduce ? "auto" : "smooth"});
+    center(b, reduce ? "auto" : "smooth");
     if(first || reduce) fill(TYPES[i]);
     else { st.classList.add("swap"); setTimeout(()=>{ fill(TYPES[cur]); st.classList.remove("swap"); }, 260); }
     if(user){ // 고른 유형을 아래 신청서에 미리 선택
