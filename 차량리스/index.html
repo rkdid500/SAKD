@@ -39,6 +39,7 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:6px}
 .wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
 .ssak{color:var(--mint)} /* 브랜드 글자 '싹' 강조 */
+@media (max-width:860px){br.pc{display:none}} /* PC에서만 줄바꿈 */
 br.mb{display:none}@media (max-width:640px){br.mb{display:inline}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -760,11 +761,11 @@ const STOCK = [ // 즉시 출고 차량(인기 전기 SUV): nm 차 이름, img �
   {nm:"기아 EV9",        img:"img/ev9.webp",     ship:"이번 주 출고 가능", mo:"76.9"}
 ];
 const TYPES = [ // 고객 유형별 맞춤 비교: nm 유형, d 한 줄 설명, form 신청서 고객 유형 값
-  {nm:"사회초년생", d:"설레는 첫 차, 목돈 부담은 가볍게",           form:"개인"},
-  {nm:"저신용자",   d:"이용 가능한 상품과 심사 조건부터 확인",      form:"개인"},
-  {nm:"직장인",     d:"예산에 맞는 월 납입금 비교",                form:"개인"},
-  {nm:"개인사업자", d:"비용 처리와 이용 목적을 고려한 맞춤 견적",   form:"개인사업자"},
-  {nm:"법인사업자", d:"법인 전용 차량과 계약 조건 비교",           form:"법인"}
+  {nm:"사회초년생", d:"설레는 첫 차, <br class=\"pc\">목돈 부담은 가볍게",           form:"개인"},
+  {nm:"저신용자",   d:"이용 가능한 상품과 <br class=\"pc\">심사 조건부터 확인",      form:"개인"},
+  {nm:"직장인",     d:"예산에 맞는 <br class=\"pc\">월 납입금 비교",                form:"개인"},
+  {nm:"개인사업자", d:"비용 처리와 이용 목적을 <br class=\"pc\">고려한 맞춤 견적",   form:"개인사업자"},
+  {nm:"법인사업자", d:"법인 전용 차량과 <br class=\"pc\">계약 조건 비교",           form:"법인"}
 ];
 const REVIEWS = [
   {r:5.0, txt:"견적이 다섯 곳에서 왔는데 같은 조건으로 정리돼 있어서 비교가 정말 쉬웠어요. 조건이 가장 맞는 곳으로 바로 진행했습니다.", car:"중형 SUV", who:"김*현", kind:"개인", s:"suv"},
