@@ -461,7 +461,7 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
       <h2 class="h2">신청은 30초,<br>결과는 비교 리포트로.</h2>
     </div>
     <ol class="steps" id="steps">
-      <li><span class="dot">1</span><b>회사 정보 입력</b><span class="ds">회사명·연락처·필요 대수</span></li>
+      <li><span class="dot">1</span><b>성함·연락처 입력</b><span class="ds">30초면 충분</span></li>
       <li><span class="dot">2</span><b>금융사 견적 수집</b><span class="ds">여러 금융사에 한 번에 요청</span></li>
       <li><span class="dot">3</span><b>비교 리포트 전달</b><span class="ds">6가지 기준으로 정리</span></li>
       <li><span class="dot">4</span><b>계약·출고</b><span class="ds">전담 매니저가 끝까지</span></li>
@@ -557,34 +557,8 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
       </ul>
     </div>
     <form class="form" id="form" novalidate>
-      <div class="f">
-        <label id="fBizL">사업자 형태</label>
-        <div class="seg" id="bizSeg" role="group" aria-labelledby="fBizL">
-          <span class="pill"></span>
-          <button type="button" data-v="법인" aria-pressed="true">법인</button>
-          <button type="button" data-v="개인사업자" aria-pressed="false">개인사업자</button>
-        </div>
-      </div>
-      <div class="row">
-        <div class="f"><label for="fCo">회사명</label><input id="fCo" name="company" autocomplete="organization" placeholder="회사명"></div>
-        <div class="f"><label for="fName">담당자명</label><input id="fName" name="name" autocomplete="name" placeholder="담당자 성함"></div>
-      </div>
-      <div class="row">
-        <div class="f"><label for="fTel">연락처</label><input id="fTel" name="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div>
-        <div class="f">
-          <label id="fUnitL">필요 대수</label>
-          <div class="seg" id="unitSeg" role="group" aria-labelledby="fUnitL">
-            <span class="pill"></span>
-            <button type="button" data-v="1대" aria-pressed="true">1대</button>
-            <button type="button" data-v="2~4대" aria-pressed="false">2~4대</button>
-            <button type="button" data-v="5대 이상" aria-pressed="false">5대 이상</button>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="f"><label for="fCar">희망 차종<span class="opt">선택</span></label><input id="fCar" name="car" placeholder="예) 중형 SUV"></div>
-        <div class="f"><label for="fTime">상담 시간<span class="opt">선택</span></label><select id="fTime" name="time"><option value="">언제든 가능</option><option>오전 (9~12시)</option><option>오후 (12~18시)</option></select></div>
-      </div>
+      <div class="f"><label for="fName">성함</label><input id="fName" name="name" autocomplete="name" placeholder="성함"></div>
+      <div class="f"><label for="fTel">연락처</label><input id="fTel" name="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div>
       <div class="agrees">
         <label class="agree"><input type="checkbox" id="fAgree3rd" required> 개인정보 제3자 제공 동의(필수)</label>
         <label class="agree"><input type="checkbox" id="fAgree" required> 개인정보 수집 및 이용 동의(필수)</label>
@@ -826,15 +800,6 @@ $$(".qa button").forEach(b=>b.addEventListener("click",()=>{
   if(window.ScrollTrigger) setTimeout(()=>ScrollTrigger.refresh(),450);
 }));
 
-/* ===== 선택 버튼 묶음 (사업자 형태·필요 대수) ===== */
-function seg(id){
-  const s = $(id), pill = $(".pill",s), btns = $$("button",s);
-  const place = ()=>{ const on = btns.find(b=>b.getAttribute("aria-pressed")==="true"); pill.style.width = on.offsetWidth+"px"; pill.style.transform = `translateX(${on.offsetLeft-3}px)`; };
-  btns.forEach(b=>b.addEventListener("click",()=>{ btns.forEach(x=>x.setAttribute("aria-pressed",x===b)); place(); }));
-  addEventListener("resize",place); place(); return place;
-}
-const placeBiz = seg("#bizSeg"), placeUnit = seg("#unitSeg");
-
 /* ===== 9. 상담 신청 ===== */
 (()=>{
   const tel = $("#fTel"), err = $("#err"), toast = $("#toast");
@@ -842,18 +807,16 @@ const placeBiz = seg("#bizSeg"), placeUnit = seg("#unitSeg");
     tel.value = d.length<4?d:d.length<8?`${d.slice(0,3)}-${d.slice(3)}`:`${d.slice(0,3)}-${d.slice(3,d.length-4)}-${d.slice(-4)}`; });
   $("#form").addEventListener("submit",e=>{
     e.preventDefault();
-    const co = $("#fCo").value.trim(), name = $("#fName").value.trim(), t = tel.value.replace(/\D/g,"");
-    if(!co){ err.textContent = "회사명을 입력해 주세요."; $("#fCo").focus(); return; }
-    if(!name){ err.textContent = "담당자명을 입력해 주세요."; $("#fName").focus(); return; }
+    const name = $("#fName").value.trim(), t = tel.value.replace(/\D/g,"");
+    if(!name){ err.textContent = "성함을 입력해 주세요."; $("#fName").focus(); return; }
     if(t.length<10){ err.textContent = "연락처를 숫자 10~11자리로 입력해 주세요."; tel.focus(); return; }
     if(!$("#fAgree3rd").checked || !$("#fAgree").checked){ err.textContent = "필수 동의 항목에 모두 동의해 주세요."; return; }
     err.textContent = "";
     // TODO: 실제 신청 API 연결
-    // TODO: 개발자 연결 지점 — 보낼 값: 사업자 형태(#bizSeg), 회사명(#fCo), 담당자명(#fName), 연락처(#fTel), 필요 대수(#unitSeg), 희망 차종(#fCar, 선택), 상담 시간(#fTime, 선택), 제3자 제공 동의(#fAgree3rd), 수집·이용 동의(#fAgree), 마케팅 수신 동의(#fAgreeMkt, 선택)
+    // TODO: 개발자 연결 지점 — 보낼 값: 성함(#fName), 연락처(#fTel), 제3자 제공 동의(#fAgree3rd), 수집·이용 동의(#fAgree), 마케팅 수신 동의(#fAgreeMkt, 선택)
     toast.textContent = "법인 견적 신청이 접수되었습니다. 전담 매니저가 곧 연락드립니다.";
     toast.classList.add("on"); setTimeout(()=>toast.classList.remove("on"),2800);
     e.target.reset();
-    ["#bizSeg","#unitSeg"].forEach(id=>$$(id+" button").forEach((b,i)=>b.setAttribute("aria-pressed",i===0))); placeBiz(); placeUnit();
   });
 })();
 
