@@ -185,6 +185,14 @@ section{position:relative}
   .crit .ds{font-size:13px}
 }
 
+/* ===== 2-2. 강조 문구: 민트 한 화면, 스크롤에 따라 글자가 채워짐 ===== */
+.statement{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--mint);color:var(--navy);overflow:hidden}
+.st-small{font-size:clamp(24px,3.4vw,48px);font-weight:800;letter-spacing:-.04em}
+.st-big{margin-top:.4em;font-size:clamp(34px,5.8vw,86px);line-height:1.2;font-weight:900;letter-spacing:-.05em}
+.st-w{display:inline-block}
+.st-big .ssak-w{color:#fff}
+.st-dot{display:inline-block;width:.24em;height:.24em;margin-left:.06em;border-radius:50%;background:#fff;vertical-align:baseline}
+
 /* ===== 3. 진행 4단계 (선이 차오름) ===== */
 .flow{background:var(--paper)}
 .steps{list-style:none;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
@@ -503,6 +511,14 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
   </div>
 </section>
 
+<!-- 2-2. 강조 문구 -->
+<section class="statement" id="statement" aria-label="싹딜의 약속">
+  <div class="wrap">
+    <p class="st-small"><span class="st-w">그래서</span> <span class="st-w">싹딜은</span><span class="st-dot" aria-hidden="true"></span></p>
+    <h2 class="st-big"><span class="st-w">복잡한</span> <span class="st-w">비교는</span><br class="mb"> <span class="st-w ssak-w">싹</span> <span class="st-w">걷어내고,</span><br><span class="st-w">합리적인</span> <span class="st-w">선택만</span><br class="mb"> <span class="st-w">남깁니다.</span></h2>
+  </div>
+</section>
+
 <!-- 3. 진행 4단계 -->
 <section class="sec flow" id="flow">
   <div class="wrap">
@@ -716,14 +732,15 @@ const offIO = new IntersectionObserver(es=>es.forEach(e=>e.target.classList.togg
 $$("main section").forEach(s=>offIO.observe(s));
 
 /* ===== 진행 막대 + 헤더 선 + 하단 버튼 ===== */
-const prog = $("#prog"), head = $("#head"), dock = $("#dock"), cta = $("#cta");
+const prog = $("#prog"), head = $("#head"), dock = $("#dock"), cta = $("#cta"), stmt = $("#statement");
 let queued = false;
 function applyScroll(){
   queued = false;
   const y = scrollY, vh = innerHeight, h = document.documentElement.scrollHeight - vh;
   prog.style.transform = `scaleX(${h>0? y/h : 0})`;
   head.classList.toggle("is-scrolled", y > 10);
-  dock.classList.toggle("on", y > vh*.8 && cta.getBoundingClientRect().top > vh*.6);
+  const sr = stmt.getBoundingClientRect(); // 민트 강조 구간에선 민트 버튼이 묻히므로 숨김
+  dock.classList.toggle("on", y > vh*.8 && cta.getBoundingClientRect().top > vh*.6 && !(sr.top < vh*.9 && sr.bottom > vh*.1));
 }
 addEventListener("scroll", ()=>{ if(!queued){ queued = true; requestAnimationFrame(applyScroll); } }, {passive:true});
 applyScroll();
@@ -789,6 +806,18 @@ if(motion){
   let seen = false; // 화면을 벗어났다가 다시 들어오면 처음부터 재생
   onView($("#rep"), ()=>{ if(!seen){ seen = true; play(); } }, ()=>{ seen = false; }, .15);
 })();
+
+/* ===== 2-2. 강조 문구: 화면을 잠시 고정하고 단어를 차례로 채움 ===== */
+if(motion){
+  const small = $$(".st-small .st-w"), big = $$(".st-big .st-w"), dot = $(".st-dot");
+  gsap.set([...small, ...big], {opacity:.16});
+  gsap.set(dot, {scale:0});
+  gsap.timeline({scrollTrigger:{trigger:"#statement", start:"top top", end:"+=110%", pin:true, scrub:.6}})
+    .to(small, {opacity:1, stagger:.4, duration:.6, ease:"none"})
+    .to(dot, {scale:1, duration:.4, ease:"back.out(3)"})
+    .to(big, {opacity:1, stagger:.4, duration:.6, ease:"none"}, "+=.15")
+    .to({}, {duration:.6}); // 다 채운 뒤 잠깐 머무름
+}
 
 /* ===== 3. 진행 단계: 화면에 들어오면 선이 차오름 ===== */
 onView($("#flow"), ()=>$("#flow").classList.add("on"), null, .45);
