@@ -258,7 +258,6 @@ html:not(.static-mode) .intro{height:calc(100vh + 2600px);height:calc(100lvh + 2
 .scard .pic img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 1px rgba(255,255,255,.25)) drop-shadow(0 18px 20px rgba(0,0,0,.45))}
 .scard .info{padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
 .scard h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
-.scard .ship{font-size:14px;color:#B3B9C1}
 .scard .mo{margin-top:10px;font-size:14px;color:#B3B9C1}
 .scard .mo b{font-size:24px;font-weight:800;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-left:4px}
 .scard .go{margin-top:16px;height:46px;border-radius:14px;background:var(--mint);color:var(--navy);font-weight:800;font-size:15px;display:grid;place-items:center;transition:background .2s}
@@ -280,7 +279,6 @@ html:not(.static-mode) .intro{height:calc(100vh + 2600px);height:calc(100lvh + 2
   .scard .pic{height:118px;padding:40px 8px 0}
   .scard .info{padding:12px 12px 14px;gap:2px}
   .scard h3{font-size:16px}
-  .scard .ship{font-size:12px}
   .scard .mo{margin-top:6px;font-size:12px}
   .scard .mo b{display:block;font-size:19px;margin:2px 0 0}
   .scard .go{margin-top:10px;height:42px;border-radius:12px;font-size:14px}
@@ -493,9 +491,8 @@ html:not(.static-mode) .intro{height:calc(100vh + 2600px);height:calc(100lvh + 2
   .scard{flex:0 0 calc((100% - 48px) / 3);scroll-snap-align:start;border-radius:32px}
   .scard .tag{top:22px;left:22px;height:34px;padding:0 16px;border-radius:17px;font-size:15px}
   .scard .pic{height:clamp(190px,26vh,280px);padding:64px 28px 0}
-  .scard .info{display:grid;grid-template-columns:1fr auto;grid-template-areas:"nm mo" "sh mo" "go go";column-gap:16px;row-gap:4px;align-items:end;text-align:left;padding:22px 28px 28px}
+  .scard .info{display:grid;grid-template-columns:1fr auto;grid-template-areas:"nm mo" "go go";column-gap:16px;row-gap:4px;align-items:center;text-align:left;padding:22px 28px 28px}
   .scard h3{grid-area:nm;font-size:clamp(24px,2vw,30px)}
-  .scard .ship{grid-area:sh;font-size:16px}
   .scard .mo{grid-area:mo;margin:0;text-align:right;font-size:15px}
   .scard .mo b{display:block;margin:2px 0 0;font-size:clamp(28px,2.4vw,36px)}
   .scard .go{grid-area:go;margin-top:20px;height:58px;border-radius:16px;font-size:17px}
@@ -890,13 +887,13 @@ const QUOTES = [ // 견적함: 도착 순서대로 (금융사 이름은 가상 �
   {nm:"E 금융사", sub:"주행 연 2만km",             pr:61.5, c:"#E04B6A"}
 ];
 const MONTHS = 48; // 견적함 계약 기간
-const STOCK = [ // 즉시 출고 차량(인기 전기 SUV): nm 차 이름, img 배경 없는 사진(제조사 공식 이미지), ship 출고 일정, mo 월 납입금(만 원) — 다타랩·타볼랩 공개가 중 최저가(36개월·선납금 30%, 2026-12-10 확인). 모델 Y만 다타랩 리스 가격, 나머지는 타볼랩
-  {nm:"기아 EV3",        img:"img/ev3.webp",     ship:"이번 주 출고 가능", mo:"9.2"},
-  {nm:"테슬라 모델 Y",   img:"img/model-y.webp", ship:"이번 주 출고 가능", mo:"29.7"},
-  {nm:"기아 EV5",        img:"img/ev5.webp",     ship:"2주 내 출고",       mo:"17.0"},
-  {nm:"현대 아이오닉 5", img:"img/ioniq5.webp",  ship:"이번 주 출고 가능", mo:"17.5"},
-  {nm:"현대 아이오닉 9", img:"img/ioniq9.webp",  ship:"2주 내 출고",       mo:"39.2"},
-  {nm:"기아 EV9",        img:"img/ev9.webp",     ship:"이번 주 출고 가능", mo:"33.5"}
+const STOCK = [ // 즉시 출고 차량(인기 전기 SUV): nm 차 이름, img 배경 없는 사진(제조사 공식 이미지), mo 월 납입금(만 원) — 다타랩·타볼랩 공개가 중 최저가(36개월·선납금 30%, 2026-12-10 확인). 모델 Y만 다타랩 리스 가격, 나머지는 타볼랩
+  {nm:"기아 EV3",        img:"img/ev3.webp", mo:"9.2"},
+  {nm:"테슬라 모델 Y",   img:"img/model-y.webp", mo:"29.7"},
+  {nm:"기아 EV5",        img:"img/ev5.webp", mo:"17.0"},
+  {nm:"현대 아이오닉 5", img:"img/ioniq5.webp", mo:"17.5"},
+  {nm:"현대 아이오닉 9", img:"img/ioniq9.webp", mo:"39.2"},
+  {nm:"기아 EV9",        img:"img/ev9.webp", mo:"33.5"}
 ];
 const TYPES = [ // 고객 유형별 맞춤 비교: nm 유형, t 큰 제목, d 한 줄 설명, img 3D 그림, form 신청서 고객 유형 값
   {nm:"사회초년생", t:"설레는 첫 차,<br>목돈 부담은 가볍게",         d:"초기 비용 부담을 줄인 조건부터<br>금융사별로 비교해 드려요.",   img:"img/type-first.webp",  form:"개인"},
@@ -1121,7 +1118,6 @@ $("#sgrid").innerHTML = STOCK.map(c=>`<li class="scard">
     <div class="pic"><img src="${c.img}" alt="${c.nm}" loading="lazy" decoding="async"></div>
     <div class="info">
       <h3>${c.nm}</h3>
-      <span class="ship">${c.ship}</span>
       <span class="mo">월 납입금<b>${c.mo}만 원~</b></span>
       <a class="go" href="#cta" data-car="${c.nm}">간편 상담 신청</a>
     </div>
