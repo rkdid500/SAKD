@@ -194,28 +194,63 @@ section{position:relative}
 .st-big{color:#7E8BA2}
 .st-big .k{color:var(--mint);text-shadow:0 0 28px rgba(13,221,217,.35)}
 
-/* ===== 3. 진행 4단계 (선이 차오름) ===== */
-.flow{background:var(--paper)}
-.steps{list-style:none;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
-.steps::before,.steps::after{content:"";position:absolute;left:12.5%;right:12.5%;top:27px;height:2px;background:var(--line)}
-.steps::after{background:var(--mint);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease)}
-.flow.on .steps::after{transform:none}
-.steps li{position:relative;z-index:1}
-.steps .dot{width:56px;height:56px;margin:0 auto;border-radius:50%;background:var(--bg);border:2px solid rgba(255,255,255,.14);display:grid;place-items:center;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--sub);transition:background .4s,border-color .4s,color .4s}
-.flow.on .steps .dot{background:var(--mint);border-color:var(--mint);color:var(--navy)}
-.flow.on .steps li:nth-child(2) .dot{transition-delay:.45s}
-.flow.on .steps li:nth-child(3) .dot{transition-delay:.9s}
-.flow.on .steps li:nth-child(4) .dot{transition-delay:1.35s}
-.steps b{display:block;margin-top:20px;font-size:20px;font-weight:800;letter-spacing:-.02em}
-.steps .ds{display:block;margin-top:6px;font-size:15px;color:var(--sub)}
-@media (max-width:760px){
-  .steps{grid-template-columns:1fr;gap:30px}
-  .steps::before,.steps::after{left:50%;right:auto;top:28px;bottom:40px;width:2px;height:auto;margin-left:-1px}
-  .steps::after{transform:scaleY(0);transform-origin:top}
-  .steps .dot{width:52px;height:52px}
-  .steps b,.steps .ds{position:relative;background:var(--paper);width:fit-content;margin-inline:auto;padding:0 10px}
-  .steps b{margin-top:10px;font-size:18px}
-  .steps .ds{margin-top:2px;font-size:14px}
+/* ===== 3. 진행 방법: 상담 대화가 흐르면서 4단계에 불이 켜짐 ===== */
+.flow{background:radial-gradient(50% 60% at 78% 50%,rgba(13,221,217,.10),transparent 70%),var(--paper)}
+.fl-wrap{display:flex;flex-direction:column;align-items:center;gap:32px}
+.fl-left{width:100%;display:flex;flex-direction:column;align-items:center}
+.fl-left .sec-head{margin-bottom:0}
+.steps{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:440px;margin-top:28px;padding:16px 6px 14px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
+.steps::before,.steps::after{content:"";position:absolute;left:12.5%;right:12.5%;top:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.12)}
+.steps::after{right:auto;width:calc(75% * var(--p,0));background:linear-gradient(90deg,#0BB8B5,var(--mint));box-shadow:0 0 12px rgba(13,221,217,.6);transition:width .7s var(--ease)}
+.steps li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:9px;color:#6F7D94;font-size:12.5px;font-weight:700;letter-spacing:-.02em;transition:color .4s}
+.steps .dot{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#16223A;border:2px solid rgba(255,255,255,.16);color:#8D9AAD;font-size:14px;font-weight:800;transition:.45s var(--ease)}
+.steps .ds{display:none}
+.steps li.on{color:#C9D3E0}
+.steps li.on .dot{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+.steps li.cur{color:var(--mint)}
+.steps li.cur .dot{transform:scale(1.12);box-shadow:0 0 0 6px rgba(13,221,217,.18),0 0 24px rgba(13,221,217,.55)}
+.steps li.cur .dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--mint);animation:flring 1.6s ease-out infinite}
+.off .steps li.cur .dot::after{animation-play-state:paused}
+@keyframes flring{from{transform:scale(1);opacity:.8}to{transform:scale(1.9);opacity:0}}
+/* 휴대폰 대화창 */
+.fl-phone{width:min(100%,340px);height:560px;border-radius:44px;padding:10px;background:linear-gradient(160deg,#2A3850,#121B2C);box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.1)}
+.fl-screen{height:100%;border-radius:36px;overflow:hidden;background:#EEF2F7;display:flex;flex-direction:column;text-align:left}
+.fl-bar{display:flex;align-items:center;gap:10px;padding:30px 16px 12px;background:#fff;border-bottom:1px solid #E2E8F0}
+.fl-av{flex:0 0 34px;height:34px;border-radius:12px;background:var(--navy);display:grid;place-items:center;color:var(--mint);font-weight:800;font-size:15px}
+.fl-bar b{display:block;font-size:14px;color:#0E1B33}
+.fl-bar small{font-size:11px;color:#0B9A97;font-weight:600}
+.fl-chat{flex:1;overflow:hidden;padding:14px 12px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.fl-msg{display:flex;gap:7px;align-items:flex-end;max-width:88%;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .45s var(--ease)}
+.fl-msg.show{opacity:1;transform:none}
+.fl-msg.me{align-self:flex-end;flex-direction:row-reverse}
+.fl-mav{flex:0 0 26px;height:26px;border-radius:9px;background:var(--navy);color:var(--mint);font-size:11px;font-weight:800;display:grid;place-items:center}
+.fl-bub{padding:9px 12px;border-radius:16px 16px 16px 4px;background:#fff;color:#1B2739;font-size:13px;line-height:1.5;box-shadow:0 1px 2px rgba(14,27,51,.06)}
+.me .fl-bub{border-radius:16px 16px 4px 16px;background:var(--navy);color:#fff}
+.fl-msg time{font-size:10px;color:#8A96A8;white-space:nowrap}
+.fl-typing .fl-bub{display:flex;gap:4px;padding:12px 14px}
+.fl-typing i{width:6px;height:6px;border-radius:50%;background:#9AA6B6;animation:fltp 1s infinite}
+.fl-typing i:nth-child(2){animation-delay:.15s}.fl-typing i:nth-child(3){animation-delay:.3s}
+@keyframes fltp{30%{transform:translateY(-4px);background:#0B9A97}}
+.fl-rep{width:216px;padding:12px;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(14,27,51,.06)}
+.fl-rep h4{font-size:12px;color:#0E1B33;display:flex;justify-content:space-between}
+.fl-rep h4 span{color:#0B9A97}
+.fl-rep ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.fl-rep li{display:flex;justify-content:space-between;font-size:11.5px;color:#5A6577;padding:6px 8px;border-radius:8px;background:#F4F7FA}
+.fl-rep li b{color:#0E1B33}
+.fl-rep li.best{background:#E2FAF9;box-shadow:inset 3px 0 0 var(--mint)}
+.fl-rep li.best b{color:#0A7F8C}
+@media (min-width:861px){
+  .fl-wrap{flex-direction:row;justify-content:center;gap:clamp(60px,8vw,140px)}
+  .fl-left{width:auto;align-items:flex-start;text-align:left}
+  .fl-left .sec-head{text-align:left}
+  .steps{margin-top:36px;grid-template-columns:1fr;gap:22px;max-width:none;width:420px;padding:24px 26px}
+  .steps::before,.steps::after{left:44px;right:auto;top:44px;bottom:44px;width:3px;height:auto}
+  .steps::after{bottom:auto;height:calc((100% - 88px) * var(--p,0));transition:height .7s var(--ease)}
+  .steps li{flex-direction:row;gap:18px;font-size:18px}
+  .steps .dot{width:40px;height:40px;font-size:15px;flex:0 0 40px}
+  .steps .ds{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-top:3px}
+  .steps .t{display:flex;flex-direction:column;text-align:left}
+  .fl-phone{height:clamp(480px,74vh,620px)}
 }
 
 /* ===== 4. 업무용 인기 차량 (사양표 카드) ===== */
@@ -519,17 +554,26 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
 <!-- 3. 진행 4단계 -->
 <section class="sec flow" id="flow">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker">진행 방법</p>
-      <h2 class="h2">신청은 30초,<br>결과는 비교 리포트로.</h2>
+    <div class="fl-wrap">
+      <div class="fl-left">
+        <div class="sec-head reveal">
+          <p class="kicker">진행 방법</p>
+          <h2 class="h2">신청은 30초,<br>결과는 비교 리포트로.</h2>
+        </div>
+        <ol class="steps" id="steps">
+          <li><span class="dot">1</span><span class="t">간편 신청<span class="ds">법인 유형·성함·연락처</span></span></li>
+          <li><span class="dot">2</span><span class="t">견적 수집<span class="ds">여러 금융사에 한 번에 요청</span></span></li>
+          <li><span class="dot">3</span><span class="t">비교 리포트<span class="ds">6가지 기준으로 정리</span></span></li>
+          <li><span class="dot">4</span><span class="t">계약 진행<span class="ds">전담 매니저가 끝까지</span></span></li>
+        </ol>
+      </div>
+      <div class="fl-phone" role="img" aria-label="법인 대표와 싹딜 전담 매니저의 상담 대화 예시">
+        <div class="fl-screen">
+          <div class="fl-bar"><span class="fl-av">싹</span><div><b>싹딜 법인 전담 매니저</b><small>● 상담 중</small></div></div>
+          <div class="fl-chat" id="flChat" aria-hidden="true"></div>
+        </div>
+      </div>
     </div>
-    <ol class="steps" id="steps">
-      <li><span class="dot">1</span><b>간편 신청</b><span class="ds">법인 유형·성함·연락처</span></li>
-      <li><span class="dot">2</span><b>금융사 견적 수집</b><span class="ds">여러 금융사에 한 번에 요청</span></li>
-      <li><span class="dot">3</span><b>비교 리포트 전달</b><span class="ds">6가지 기준으로 정리</span></li>
-      <li><span class="dot">4</span><b>계약·출고</b><span class="ds">전담 매니저가 끝까지</span></li>
-    </ol>
-    <div class="center-btn"><a class="btn btn-mint" href="#cta">우리 회사 견적 싹 비교하기</a></div>
   </div>
 </section>
 
@@ -806,7 +850,55 @@ if(motion){
 }
 
 /* ===== 3. 진행 단계: 화면에 들어오면 선이 차오름 ===== */
-onView($("#flow"), ()=>$("#flow").classList.add("on"), null, .45);
+/* ===== 3. 진행 방법: 상담 대화 예시 (화면에 보일 때만 재생, 끝나면 처음부터) ===== */
+(()=>{
+  const SCRIPT = [ // me = 대표님(오른쪽), step = 이 말과 함께 켜질 진행 단계
+    {me:1, t:"법인차 3대 리스 알아보고 있어요.<br>견적 비교 가능할까요?", step:1},
+    {me:0, t:"네, 대표님! 차종과 계약 기간만<br>알려 주시면 됩니다."},
+    {me:1, t:"EV3 3대, 48개월이요."},
+    {me:0, t:"금융사 5곳에 한 번에 요청드렸어요.<br>잠시만 기다려 주세요.", step:2},
+    {me:0, rep:1, step:3},
+    {me:1, t:"D사 조건으로 진행할게요."},
+    {me:0, t:"서류 3종만 보내 주시면<br>계약까지 제가 챙기겠습니다.", step:4}
+  ];
+  const chat = $("#flChat"), box = $("#steps"), steps = $$("#steps li");
+  let visible = false, running = false;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const until = async () => { while(!visible) await wait(300); };
+  const show = el => { chat.append(el); requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("show"))); };
+  const setStep = n => { steps.forEach((s,i)=>{ s.classList.toggle("on", i < n); s.classList.toggle("cur", i === n-1); }); box.style.setProperty("--p", n ? (n-1)/3 : 0); };
+  function bubble(m, i){
+    const el = document.createElement("div"), time = `<time>오전 10:2${i}</time>`;
+    el.className = "fl-msg" + (m.me ? " me" : "");
+    const body = m.rep
+      ? `<div class="fl-rep"><h4>법인 견적 비교 리포트<span>5건</span></h4><ul><li class="best"><span>D 금융사</span><b>월 57.9만</b></li><li><span>B 금융사</span><b>월 59.2만</b></li><li><span>E 금융사</span><b>월 61.5만</b></li></ul></div>`
+      : `<div class="fl-bub">${m.t}</div>`;
+    el.innerHTML = m.me ? body + time : `<span class="fl-mav">싹</span><div>${body}</div>` + time;
+    return el;
+  }
+  if(reduce){ // 움직임을 줄인 기기: 대화 전체를 바로 보여 줌
+    SCRIPT.forEach((m,i)=>{ const el = bubble(m,i); el.classList.add("show"); chat.append(el); }); setStep(4); return;
+  }
+  async function play(){
+    running = true;
+    for(;;){
+      await until(); chat.innerHTML = ""; setStep(0); await wait(500);
+      for(const [i,m] of SCRIPT.entries()){
+        await until();
+        if(!m.me){ // 매니저는 입력 중 표시 후 답장
+          const ty = document.createElement("div");
+          ty.className = "fl-msg fl-typing"; ty.innerHTML = `<span class="fl-mav">싹</span><div class="fl-bub"><i></i><i></i><i></i></div>`;
+          show(ty); await wait(m.rep ? 1500 : 950); ty.remove();
+        }
+        show(bubble(m,i)); if(m.step) setStep(m.step);
+        await wait(m.me ? 1200 : 1400);
+      }
+      await wait(3500);
+    }
+  }
+  onView($("#flow"), ()=>{ visible = true; if(!running) play(); }, ()=>{ visible = false; }, .3);
+})();
+
 
 /* ===== 4. 업무용 인기 차량 ===== */
 $("#sgrid").innerHTML = STOCK.map(c=>`<li class="car">
