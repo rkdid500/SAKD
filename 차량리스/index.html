@@ -333,7 +333,7 @@ html:not(.static-mode) .intro{height:calc(100vh + 2600px);height:calc(100lvh + 2
 @media (min-width:861px){.vrow{min-height:96px;padding-block:18px}.stat b{font-size:26px}.stat svg{width:42px;height:42px}}
 @media (max-width:640px){.vrow{min-height:62px;padding-block:12px;font-size:16px}.stats{gap:8px;margin-top:100px}.stat{padding:20px 6px;border-radius:18px}.stat svg{width:28px;height:28px}.stat b{font-size:16px}.stat span{font-size:12px}.trust-go{font-size:15px;padding:0 20px}}
 
-/* ===== 선택 버튼 묶음 (신청서 고객 유형) ===== */
+/* ===== 선택 버튼 묶음 (신청서 희망 상품) ===== */
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:rgba(255,255,255,.08);border-radius:14px;padding:4px;position:relative}
 .seg button{height:44px;border-radius:10px;font-weight:700;font-size:15px;color:#B3B9C1;position:relative;z-index:1;transition:color .25s}
 .seg button[aria-pressed=true]{color:var(--navy)}
@@ -736,7 +736,7 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
   </div>
 </section>
 
-<!-- 6. 고객 유형별 맞춤 비교 (누르면 신청서의 고객 유형이 미리 선택됨) -->
+<!-- 6. 고객 유형별 맞춤 비교 -->
 <section class="types" id="types" data-head="light">
   <div class="wrap">
     <div class="reveal types-head">
@@ -791,14 +791,6 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
     </div>
     <form class="form" id="form" novalidate>
       <div class="f">
-        <label id="fTypeL">고객 유형</label>
-        <div class="seg" id="typeSeg" role="group" aria-labelledby="fTypeL">
-          <span class="pill"></span>
-          <button type="button" data-v="개인" aria-pressed="true">개인</button>
-          <button type="button" data-v="개인사업자" aria-pressed="false">개인사업자</button>
-        </div>
-      </div>
-      <div class="f">
         <label id="fProdL">희망 상품</label>
         <div class="seg" id="prodSeg" role="group" aria-labelledby="fProdL">
           <span class="pill"></span>
@@ -807,10 +799,8 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
           <button type="button" data-v="비교 희망" aria-pressed="true">비교 희망</button>
         </div>
       </div>
-      <div class="row">
-        <div class="f"><label for="fName">이름</label><input id="fName" name="name" autocomplete="name" placeholder="성함"></div>
-        <div class="f"><label for="fTel">연락처</label><input id="fTel" name="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div>
-      </div>
+      <div class="f"><label for="fName">이름</label><input id="fName" name="name" autocomplete="name" placeholder="성함"></div>
+      <div class="f"><label for="fTel">연락처</label><input id="fTel" name="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div>
       <label class="agree"><input type="checkbox" id="fAgree"> 개인정보 수집·이용에 동의합니다 (필수)</label>
       <p class="err" id="err" role="alert"></p>
       <button class="btn btn-mint" type="submit">내 차량 무료 비교견적 받기</button>
@@ -1123,14 +1113,13 @@ $("#sgrid").innerHTML = STOCK.map(c=>`<li class="scard">
   }, null, .55);
 })();
 
-/* ===== 선택 버튼 묶음 (신청서 고객 유형) ===== */
+/* ===== 선택 버튼 묶음 (신청서 희망 상품) ===== */
 function seg(id,cb){
   const s = $(id), pill = $(".pill",s), btns = $$("button",s);
   const place = ()=>{ const on = btns.find(b=>b.getAttribute("aria-pressed")==="true"); pill.style.width = on.offsetWidth+"px"; pill.style.transform = `translateX(${on.offsetLeft-4}px)`; };
   btns.forEach(b=>b.addEventListener("click",()=>{ btns.forEach(x=>x.setAttribute("aria-pressed",x===b)); place(); cb&&cb(b.dataset.v); }));
   addEventListener("resize",place); place(); return place;
 }
-window.__typeSeg = seg("#typeSeg");
 
 window.__prodSeg = seg("#prodSeg");
 
@@ -1155,10 +1144,6 @@ window.__prodSeg = seg("#prodSeg");
     center(b, reduce ? "auto" : "smooth");
     if(first || reduce) fill(TYPES[i]);
     else { st.classList.add("swap"); setTimeout(()=>{ fill(TYPES[cur]); st.classList.remove("swap"); }, 260); }
-    if(user){ // 고른 유형을 아래 신청서에 미리 선택
-      $$("#typeSeg button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.v===TYPES[i].form));
-      window.__typeSeg();
-    }
   }
   tabs.addEventListener("click", e=>{ const b = e.target.closest(".ttab"); if(b) show(btns.indexOf(b), true); });
   tabs.addEventListener("keydown", e=>{
@@ -1206,9 +1191,8 @@ $$(".qa button").forEach(b=>b.addEventListener("click",()=>{
     // TODO: 실제 신청 API 연결
     toast.textContent = "비교견적 신청이 접수됐어요. 상담사가 곧 연락드릴게요.";
     toast.classList.add("on"); setTimeout(()=>toast.classList.remove("on"),2800);
-    // TODO: 개발자 연결 지점 — 보낼 값: 이름, 연락처, 고객 유형(#typeSeg), 희망 상품(#prodSeg)
+    // TODO: 개발자 연결 지점 — 보낼 값: 이름, 연락처, 희망 상품(#prodSeg)
     e.target.reset();
-    $$("#typeSeg button").forEach((b,i)=>b.setAttribute("aria-pressed",i===0)); window.__typeSeg();
     $$("#prodSeg button").forEach((b,i)=>b.setAttribute("aria-pressed",i===2)); window.__prodSeg();
   });
 })();
