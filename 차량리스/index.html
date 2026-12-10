@@ -263,7 +263,16 @@ html:not(.static-mode) .intro{height:calc(100vh + 2600px);height:calc(100lvh + 2
 .scard .go{margin-top:16px;height:46px;border-radius:14px;background:var(--mint);color:var(--navy);font-weight:800;font-size:15px;display:grid;place-items:center;transition:background .2s}
 .scard .go:hover{background:#4BE8E5}
 .snav{display:none} /* 좌우 넘김 버튼은 PC에서만 */
-.snote{margin-top:22px;text-align:center;font-size:13px;color:var(--sub)}
+.plan-tabs{display:flex;justify-content:center;align-items:center;gap:16px;margin:-34px 0 14px}
+.plan-tabs span{width:2px;height:16px;background:var(--ink)}
+.plan-tabs button{font-size:18px;font-weight:800;color:#9AA1AA;padding:6px 2px;border-bottom:3px solid transparent;transition:color .2s,border-color .2s}
+.plan-tabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--mint)}
+.plan-tabs button:hover{color:var(--ink)}
+.snote{margin-top:14px;text-align:center;font-size:13px;color:var(--sub)}
+.snote b{font-weight:800;color:var(--ink);margin-right:6px}
+.snote .bar{display:inline-block;width:1px;height:10px;background:currentColor;margin:0 10px;vertical-align:middle;opacity:.6}
+@media (max-width:640px){.snote{font-size:11.5px;white-space:nowrap;letter-spacing:-.02em}.snote b{margin-right:4px}.snote .bar{margin:0 6px}}
+@media (max-width:360px){.snote{font-size:11px}.snote .bar{margin:0 5px}}
 @media (min-width:861px){
   .stock-wrap{width:min(100% - 80px,1320px)}
   .sgrid{gap:24px}
@@ -554,6 +563,8 @@ html:not(.static-mode) .intro{height:calc(100vh + 2600px);height:calc(100lvh + 2
   .qdiff{padding:12px 20px}
   .qdiff b{font-size:22px}
   .stock-head{margin-bottom:28px}
+  .plan-tabs{margin:-20px 0 8px}
+  .stock .snote{margin-top:8px}
   .stock .h2{font-size:clamp(38px,3.6vw,52px)}
   .scard .pic{height:160px;padding-top:56px}
   .scard .go{height:52px;margin-top:16px}
@@ -727,12 +738,13 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
       <h2 class="h2">가격만 비교하지 않아요.<br>출고 일정까지<br class="mb"> <span class="ssak">싹</span> 비교해요.</h2>
       <p class="lead">금융사별 보유 재고부터 출고 일정까지 대신 알아봐 드려요.</p>
     </div>
+    <div class="plan-tabs" id="planTabs" role="group" aria-label="상품 선택"><button type="button" data-plan="rent" aria-pressed="true">렌트</button><span aria-hidden="true"></span><button type="button" data-plan="lease" aria-pressed="false">리스</button></div>
     <div class="sbox">
       <button type="button" class="snav prev" id="sPrev" aria-label="이전 차량"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <ul class="sgrid" id="sgrid" aria-label="즉시 출고 차량"></ul>
       <button type="button" class="snav next" id="sNext" aria-label="다음 차량"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <p class="snote">36개월 · 선납금 30% 기준 최저가이며, 고객 조건에 따라 달라져요.</p>
+    <p class="snote"><b>가격정보</b> 36개월<span class="bar" aria-hidden="true"></span>초기비용 선납금 30%<span class="bar" aria-hidden="true"></span>만 26세 이상 기준</p>
   </div>
 </section>
 
@@ -887,13 +899,14 @@ const QUOTES = [ // 견적함: 도착 순서대로 (금융사 이름은 가상 �
   {nm:"E 금융사", sub:"주행 연 2만km",             pr:61.5, c:"#E04B6A"}
 ];
 const MONTHS = 48; // 견적함 계약 기간
-const STOCK = [ // 즉시 출고 차량(인기 전기 SUV): nm 차 이름, img 배경 없는 사진(제조사 공식 이미지), mo 월 납입금(만 원) — 다타랩·타볼랩 공개가 중 최저가(36개월·선납금 30%, 2026-12-10 확인). 모델 Y만 다타랩 리스 가격, 나머지는 타볼랩
-  {nm:"기아 EV3",        img:"img/ev3.webp", mo:"9.2"},
-  {nm:"테슬라 모델 Y",   img:"img/model-y.webp", mo:"29.7"},
-  {nm:"기아 EV5",        img:"img/ev5.webp", mo:"17.0"},
-  {nm:"현대 아이오닉 5", img:"img/ioniq5.webp", mo:"17.5"},
-  {nm:"현대 아이오닉 9", img:"img/ioniq9.webp", mo:"39.2"},
-  {nm:"기아 EV9",        img:"img/ev9.webp", mo:"33.5"}
+const STOCK = [ // 즉시 출고 차량: rent 장기렌트·lease 리스 월 납입금(만 원), null이면 "상담 문의"
+  // 36개월·선납금 30% 기준 공개가 중 최저가 (2026-12-10 확인) — 렌트: 다타랩·타볼랩 중 낮은 값, 리스: 다타랩(타볼랩은 리스 가격 미공개)
+  {nm:"기아 EV3",        img:"img/ev3.webp",     rent:"9.2",  lease:"4.1"},
+  {nm:"테슬라 모델 Y",   img:"img/model-y.webp", rent:null,   lease:"29.7"},
+  {nm:"기아 EV5",        img:"img/ev5.webp",     rent:"17.0", lease:null},
+  {nm:"현대 아이오닉 5", img:"img/ioniq5.webp",  rent:"17.5", lease:"13.4"},
+  {nm:"현대 아이오닉 9", img:"img/ioniq9.webp",  rent:"39.2", lease:"47.2"},
+  {nm:"기아 EV9",        img:"img/ev9.webp",     rent:"33.5", lease:"39.1"}
 ];
 const TYPES = [ // 고객 유형별 맞춤 비교: nm 유형, t 큰 제목, d 한 줄 설명, img 3D 그림, form 신청서 고객 유형 값
   {nm:"사회초년생", t:"설레는 첫 차,<br>목돈 부담은 가볍게",         d:"초기 비용 부담을 줄인 조건부터<br>금융사별로 비교해 드려요.",   img:"img/type-first.webp",  form:"개인"},
@@ -1118,10 +1131,17 @@ $("#sgrid").innerHTML = STOCK.map(c=>`<li class="scard">
     <div class="pic"><img src="${c.img}" alt="${c.nm}" loading="lazy" decoding="async"></div>
     <div class="info">
       <h3>${c.nm}</h3>
-      <span class="mo">월 납입금<b>${c.mo}만 원~</b></span>
+      <span class="mo">월 납입금<b></b></span>
       <a class="go" href="#cta" data-car="${c.nm}">간편 상담 신청</a>
     </div>
   </li>`).join("");
+// 렌트 | 리스 전환: 카드 금액만 바꿈
+const setPlan = plan => {
+  $$("#sgrid .scard").forEach((el,k)=>{ const v=STOCK[k][plan]; el.querySelector(".mo b").textContent = v ? v+"만 원~" : "상담 문의"; });
+  $$("#planTabs button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.plan===plan));
+};
+$$("#planTabs button").forEach(b=>b.addEventListener("click",()=>setPlan(b.dataset.plan)));
+setPlan("rent");
 // PC: 좌우 버튼으로 카드 한 장씩 넘김, 끝에 닿으면 그쪽 버튼 숨김
 (()=>{
   const g = $("#sgrid"), prev = $("#sPrev"), next = $("#sNext");
