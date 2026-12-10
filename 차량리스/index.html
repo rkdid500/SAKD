@@ -450,21 +450,22 @@ html:not(.static-mode) .intro{height:calc(100vh + 2600px);height:calc(100lvh + 2
 
 
 /* 모바일 하단 고정 버튼 */
-/* ===== 하단 회사 정보 ===== */
-.foot{background:#fff;color:var(--sub);padding:56px 0 48px;text-align:center;border-top:1px solid var(--line);font-size:13px;line-height:1.7}
-.foot-logo{height:34px;width:auto;margin:0 auto}
-.foot-tag{margin-top:14px;font-size:16px;font-weight:700;line-height:1.45;color:var(--ink)}
-.foot-links{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:24px;font-size:13px}
+/* ===== 하단 회사 정보: 왼쪽 정렬, PC는 로고·문구(왼쪽) / 링크(오른쪽) 양쪽 배치 ===== */
+.foot{background:#fff;color:var(--sub);padding:56px 0 48px;border-top:1px solid var(--line);font-size:13px;line-height:1.7;text-align:left}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px 40px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.foot-logo{height:32px;width:auto}
+.foot-tag{margin-top:12px;font-size:16px;font-weight:700;line-height:1.45;color:var(--ink)}
+.foot-links{list-style:none;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px}
 .foot-links a,.foot-links button{color:var(--sub);font:inherit;background:none;border:0;padding:0;cursor:pointer}
 .foot-links a:hover,.foot-links button:hover{color:var(--ink)}
 .foot-links b{font-weight:700;color:var(--ink)}
-.foot-info{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.foot-info div{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+.foot-info{margin-top:20px;display:flex;flex-direction:column;gap:4px}
+.foot-info div{display:flex;flex-wrap:wrap;gap:0 6px}
 .foot-info dt{color:#8A9099}
-.foot-info dd{margin:0 8px 0 0;color:var(--sub)}
+.foot-info dd{margin:0 12px 0 0;color:var(--sub)}
 .foot-info dd:last-child{margin-right:0}
-.foot-copy{margin-top:18px;font-size:12px;color:#8A9099}
-@media (max-width:860px){.foot{padding:44px 0 40px}} /* 하단 고정 버튼은 신청 구간부터 사라져 가리지 않음 */
+.foot-copy{margin-top:20px;font-size:12px;color:#8A9099}
+@media (max-width:860px){.foot{padding:40px 0}.foot-top{flex-direction:column}.foot-links{gap:4px 16px}}
 .dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:none;transform:translateY(120%);transition:transform .45s var(--ease)}
 .dock.on{transform:none}
 .dock a{height:56px;border-radius:18px;background:var(--mint);color:var(--navy);font-weight:800;font-size:17px;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(5,6,7,.5)}
@@ -843,8 +844,11 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
 <!-- 회사 정보 (싹딜 본 사이트 하단과 같은 내용, 문구만 차량용) -->
 <footer class="foot" data-head="light">
   <div class="wrap">
-    <img class="foot-logo" src="img/logo.webp" alt="싹딜" width="191" height="96" loading="lazy" decoding="async">
-    <p class="foot-tag">신차 견적 비교도,<br>가장 합리적인 선택으로</p>
+    <div class="foot-top">
+    <div class="foot-brand">
+      <img class="foot-logo" src="img/logo.webp" alt="싹딜" width="191" height="96" loading="lazy" decoding="async">
+      <p class="foot-tag">신차 견적 비교도,<br>가장 합리적인 선택으로</p>
+    </div>
     <ul class="foot-links">
       <!-- TODO: 개발자 연결 지점 — 약관·방침·마케팅 동의 보기 (본 사이트와 같은 팝업/페이지로 연결) -->
       <li><button type="button" data-doc="terms">이용약관</button></li>
@@ -852,6 +856,7 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
       <li><button type="button" data-doc="marketing">마케팅 정보 수신 동의</button></li>
       <li><a href="tel:15445643">고객센터 1544-5643</a></li>
     </ul>
+    </div>
     <dl class="foot-info">
       <div><dt>사업자명</dt><dd>제이에이치</dd><dt>대표자</dt><dd>양진혁</dd></div>
       <div><dt>사업자등록번호</dt><dd>349-03-03198</dd></div>
