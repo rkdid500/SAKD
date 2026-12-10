@@ -277,15 +277,27 @@ section{position:relative}
   .tface h3{font-size:16px}
 }
 
-/* ===== 6. 전담 매니저 (남색 구간) ===== */
+/* ===== 6. 전담 매니저 (남색 구간): 큰 3D 장면 + 라벨·제목이 좌우로 번갈아 ===== */
 .mgr{text-align:center}
-.mstats{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);max-width:900px;margin:0 auto;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
-.mstats li{padding:36px 12px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.mstats li + li{border-left:1px solid rgba(255,255,255,.14)}
-.mstats svg{width:36px;height:36px;fill:none;stroke:var(--mint);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
-.mstats b{font-size:clamp(18px,2vw,24px);font-weight:800}
-.mstats .ds{font-size:14px;color:#AEB8C8}
-@media (max-width:640px){.mstats li{padding:24px 4px}.mstats svg{width:28px;height:28px}.mstats b{font-size:15px}.mstats .ds{font-size:12px}}
+.mrows{list-style:none;display:flex;flex-direction:column;gap:72px;max-width:1080px;margin:0 auto}
+.mrow{display:flex;flex-direction:column;align-items:center;gap:26px}
+.mart{position:relative;width:min(84%,420px)}
+.mart::before{content:"";position:absolute;inset:4% 6%;border-radius:50%;background:radial-gradient(closest-side,rgba(13,221,217,.30),rgba(80,140,255,.12) 55%,transparent);filter:blur(10px)}
+.mart img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 26px 30px rgba(0,0,0,.45))}
+.mtxt{display:flex;flex-direction:column;align-items:center}
+.mpill{height:38px;padding:0 18px;border-radius:19px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#D9E3EF;font-size:14px;font-weight:700;display:inline-flex;align-items:center}
+.mtxt h3{margin-top:18px;font-size:clamp(26px,3vw,42px);line-height:1.3;font-weight:800;letter-spacing:-.035em;color:#fff}
+.mtxt p{margin-top:14px;font-size:clamp(15px,1.25vw,18px);line-height:1.65;color:#AEB8C8}
+.mgr .center-btn{margin-top:64px}
+@media (prefers-reduced-motion:no-preference){.mart img{animation:mfloat 6s ease-in-out infinite}.mrow:nth-child(2) .mart img{animation-delay:-2s}.mrow:nth-child(3) .mart img{animation-delay:-4s}}
+@keyframes mfloat{50%{transform:translateY(-10px)}}
+@media (min-width:861px){
+  .mrows{gap:40px}
+  .mrow{flex-direction:row;justify-content:center;gap:clamp(48px,7vw,120px)}
+  .mrow:nth-child(even){flex-direction:row-reverse}
+  .mart{flex:0 0 auto;width:clamp(300px,34vw,460px)}
+  .mtxt{align-items:flex-start;text-align:left;flex:0 1 420px}
+}
 
 /* ===== 7. 후기 (한 줄 자동 흐름) ===== */
 .review{background:var(--paper);overflow:hidden}
@@ -552,12 +564,11 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
     <div class="sec-head reveal">
       <p class="kicker">법인 전담 매니저</p>
       <h2 class="h2">차량이 몇 대든,<br>담당자는 한 명.</h2>
-      <p class="lead">계약부터 정비·만기·반납까지 한 창구로 관리합니다.</p>
     </div>
-    <ul class="mstats reveal">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><b>서류 3종</b><span class="ds">간소화된 법인 서류</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-3l2-5h10l3 4h2.5a.5.5 0 0 1 .5.5V16"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg><b>다대수</b><span class="ds">여러 대 일괄 계약</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg><b>한 창구</b><span class="ds">만기까지 전담 관리</span></li>
+    <ul class="mrows">
+      <li class="mrow"><div class="mart"><img src="../img/mg-docs.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div><div class="mtxt"><span class="mpill">서류 간소화</span><h3>법인 서류는<br>3종이면 충분합니다</h3><p>준비부터 제출까지,<br>매니저가 함께 챙깁니다.</p></div></li>
+      <li class="mrow"><div class="mart"><img src="../img/mg-fleet.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div><div class="mtxt"><span class="mpill">다대수 일괄 계약</span><h3>여러 대도<br>한 번에 계약</h3><p>대수에 맞는 조건을<br>금융사별로 한꺼번에 비교합니다.</p></div></li>
+      <li class="mrow"><div class="mart"><img src="../img/mg-care.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div><div class="mtxt"><span class="mpill">전담 매니저</span><h3>만기까지<br>한 사람이 책임집니다</h3><p>계약부터 정비·만기·반납까지<br>한 창구로 관리합니다.</p></div></li>
     </ul>
     <div class="center-btn"><a class="btn btn-mint" href="#cta">전담 매니저와 상담하기</a></div>
   </div>
@@ -839,6 +850,16 @@ $("#sgrid").innerHTML = STOCK.map(c=>`<li class="car">
     });
   }
 })();
+
+/* ===== 6. 전담 매니저 행 등장 ===== */
+if(motion){
+  $$(".mrow").forEach((row,i)=>{
+    const pc = matchMedia("(min-width:861px)").matches, dir = pc ? (i%2 ? 1 : -1) : 0;
+    gsap.timeline({scrollTrigger:{trigger:row, start:"top 80%", toggleActions:"play none none reverse"}})
+      .from($(".mart",row), {x:dir*80, y:pc?0:40, opacity:0, scale:.94, duration:1, ease:"power3.out"})
+      .from($$(".mtxt > *",row), {y:28, opacity:0, duration:.7, stagger:.12, ease:"power3.out"}, "-=.7");
+  });
+}
 
 /* ===== 7. 후기 한 줄 자동 흐름 ===== */
 (()=>{
