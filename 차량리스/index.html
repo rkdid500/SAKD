@@ -900,13 +900,13 @@ const QUOTES = [ // 견적함: 도착 순서대로 (금융사 이름은 가상 �
 ];
 const MONTHS = 48; // 견적함 계약 기간
 const STOCK = [ // 즉시 출고 차량: rent 장기렌트·lease 리스 월 납입금(만 원), null이면 "상담 문의"
-  // 36개월·선납금 30% 기준 공개가 중 최저가 (2026-12-10 확인) — 렌트: 다타랩·타볼랩 중 낮은 값, 리스: 다타랩(타볼랩은 리스 가격 미공개)
-  {nm:"기아 EV3",        img:"img/ev3.webp",     rent:"9.2",  lease:"4.1"},
+  // 다타랩 공개가 (36개월·선납금 30%·만 26세 이상, 2026-12-10 확인), 다타랩이 "상담문의"인 곳은 null
+  {nm:"기아 EV3",        img:"img/ev3.webp",     rent:"12.7", lease:"4.1"},
   {nm:"테슬라 모델 Y",   img:"img/model-y.webp", rent:null,   lease:"29.7"},
-  {nm:"기아 EV5",        img:"img/ev5.webp",     rent:"17.0", lease:null},
-  {nm:"현대 아이오닉 5", img:"img/ioniq5.webp",  rent:"17.5", lease:"13.4"},
-  {nm:"현대 아이오닉 9", img:"img/ioniq9.webp",  rent:"39.2", lease:"47.2"},
-  {nm:"기아 EV9",        img:"img/ev9.webp",     rent:"33.5", lease:"39.1"}
+  {nm:"기아 EV5",        img:"img/ev5.webp",     rent:null,   lease:null},
+  {nm:"현대 아이오닉 5", img:"img/ioniq5.webp",  rent:"20.6", lease:"13.4"},
+  {nm:"현대 아이오닉 9", img:"img/ioniq9.webp",  rent:"47.1", lease:"47.2"},
+  {nm:"기아 EV9",        img:"img/ev9.webp",     rent:"44.6", lease:"39.1"}
 ];
 const TYPES = [ // 고객 유형별 맞춤 비교: nm 유형, t 큰 제목, d 한 줄 설명, img 3D 그림, form 신청서 고객 유형 값
   {nm:"사회초년생", t:"설레는 첫 차,<br>목돈 부담은 가볍게",         d:"초기 비용 부담을 줄인 조건부터<br>금융사별로 비교해 드려요.",   img:"img/type-first.webp",  form:"개인"},
