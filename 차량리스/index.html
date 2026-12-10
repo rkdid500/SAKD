@@ -425,8 +425,13 @@ html:not(.static-mode) .intro{height:calc(100vh + 2600px);height:calc(100lvh + 2
 .form .f + .f,.form .row + .f,.form .f + .row{margin-top:16px}
 .form .row .f{margin-top:0}
 .form .seg{background:rgba(255,255,255,.06)}
-.agree{display:flex;gap:8px;align-items:center;margin-top:18px;font-size:14px;color:#B3B9C1}
-.agree input{width:20px;height:20px;accent-color:var(--mint)}
+/* 동의 항목 3개 (필수 2 + 선택 1) */
+.agrees{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.form .agree{margin:0;font-weight:500;display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.4;color:#B3B9C1;cursor:pointer}
+.form .agree input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;padding:0;border-radius:5px;border:1.5px solid rgba(255,255,255,.32);background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.form .agree input:checked{background:var(--mint);border-color:var(--mint)}
+.form .agree input:checked::after{content:"";width:9px;height:5px;border:2px solid var(--navy);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.form .agree input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 .form .btn{width:100%;justify-content:center;margin-top:20px;height:58px;font-size:17px}
 .err{color:#FF8A8A;font-size:13px;margin-top:10px;min-height:18px}
 .form-note{margin-top:12px;text-align:center;font-size:13px;color:#7F858E}
@@ -801,7 +806,11 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
       </div>
       <div class="f"><label for="fName">이름</label><input id="fName" name="name" autocomplete="name" placeholder="성함"></div>
       <div class="f"><label for="fTel">연락처</label><input id="fTel" name="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div>
-      <label class="agree"><input type="checkbox" id="fAgree"> 개인정보 수집·이용에 동의합니다 (필수)</label>
+      <div class="agrees">
+        <label class="agree"><input type="checkbox" id="fAgree3rd" required> 개인정보 제3자 제공 동의(필수)</label>
+        <label class="agree"><input type="checkbox" id="fAgree" required> 개인정보 수집 및 이용 동의(필수)</label>
+        <label class="agree"><input type="checkbox" id="fAgreeMkt"> 마케팅 활용 및 서비스 관련 정보 수신 동의(선택)</label>
+      </div>
       <p class="err" id="err" role="alert"></p>
       <button class="btn btn-mint" type="submit">내 차량 무료 비교견적 받기</button>
       <p class="form-note">신청 후 전문 상담사가 전화로 안내해 드려요.</p>
@@ -1186,12 +1195,12 @@ $$(".qa button").forEach(b=>b.addEventListener("click",()=>{
     const name = $("#fName").value.trim(), t = tel.value.replace(/\D/g,"");
     if(!name){ err.textContent = "이름을 입력해 주세요."; $("#fName").focus(); return; }
     if(t.length<10){ err.textContent = "연락처를 숫자 10~11자리로 입력해 주세요."; tel.focus(); return; }
-    if(!$("#fAgree").checked){ err.textContent = "개인정보 수집·이용에 동의해 주세요."; return; }
+    if(!$("#fAgree3rd").checked || !$("#fAgree").checked){ err.textContent = "필수 동의 항목에 모두 동의해 주세요."; return; }
     err.textContent = "";
     // TODO: 실제 신청 API 연결
     toast.textContent = "비교견적 신청이 접수됐어요. 상담사가 곧 연락드릴게요.";
     toast.classList.add("on"); setTimeout(()=>toast.classList.remove("on"),2800);
-    // TODO: 개발자 연결 지점 — 보낼 값: 이름, 연락처, 희망 상품(#prodSeg)
+    // TODO: 개발자 연결 지점 — 보낼 값: 이름, 연락처, 희망 상품(#prodSeg), 제3자 제공 동의(#fAgree3rd), 수집·이용 동의(#fAgree), 마케팅 수신 동의(#fAgreeMkt, 선택)
     e.target.reset();
     $$("#prodSeg button").forEach((b,i)=>b.setAttribute("aria-pressed",i===2)); window.__prodSeg();
   });
