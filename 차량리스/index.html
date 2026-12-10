@@ -60,6 +60,11 @@ br.mb{display:none}@media (max-width:640px){br.mb{display:inline}}
 .head .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .head.is-light{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .head.is-solid{background:rgba(5,6,7,.86);backdrop-filter:blur(10px)}
+/* 로고: 어두운 헤더엔 흰 글자판, 밝은 헤더엔 원본(남색) */
+.logo{display:flex;align-items:center;flex:none;margin-right:36px}
+.logo img{height:30px;width:auto}
+.logo .lg-c,.head.is-light .logo .lg-w{display:none}
+.head.is-light .logo .lg-c{display:block}
 .nav{display:flex;gap:28px;font-size:15px;font-weight:600}
 .nav a{opacity:.75;transition:opacity .2s}
 .nav a:hover{opacity:1}
@@ -591,6 +596,7 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
 
 <header class="head" id="head">
   <div class="wrap">
+    <a href="#top" class="logo" aria-label="싹딜 처음으로"><img class="lg-w" src="img/logo-w.webp" alt="싹딜" width="191" height="96"><img class="lg-c" src="img/logo.webp" alt="" width="191" height="96"></a>
     <nav class="nav" aria-label="구간 이동">
       <a href="#compare">견적 비교</a><a href="#stock">즉시 출고</a><a href="#types">맞춤 비교</a><a href="#faq">자주 묻는 질문</a>
     </nav>
