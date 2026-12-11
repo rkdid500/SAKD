@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>싹딜 법인 · 법인 차량, 조건까지 싹 비교</title>
-<meta name="description" content="금융사별 견적, 차량별 월 납입금, 초기비용, 비용 처리, 계약 조건, 출고 일정까지 법인 기준으로 한 번에 비교하는 싹딜 법인 리스·장기렌트">
+<meta name="description" content="금융사별 견적, 차량별 월 납입금, 초기비용, 비용 처리, 계약 조건, 보험·정비까지 법인 기준으로 한 번에 비교하는 싹딜 법인 리스·장기렌트">
 <link rel="preload" href="fonts/Pretendard-Regular.sub.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Pretendard-Bold.sub.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Pretendard-ExtraBold.sub.woff2" as="font" type="font/woff2" crossorigin>
@@ -98,7 +98,7 @@ section{position:relative}
 .rep-tit b{display:block;white-space:nowrap;font-size:17px;font-weight:800;letter-spacing:-.02em}
 .rep-tit span{font-size:13px;color:var(--sub)}
 .rep-st{margin-left:auto;flex:none;height:30px;padding:0 12px;border-radius:15px;background:var(--mint-soft);color:var(--mint-ink);font-size:13px;font-weight:700;display:flex;align-items:center;font-variant-numeric:tabular-nums}
-.rep-cols,.rrow{display:grid;grid-template-columns:1.35fr 1.1fr .8fr 1.6fr .9fr;align-items:center;gap:12px;padding:0 24px}
+.rep-cols,.rrow{display:grid;grid-template-columns:1.35fr 1.1fr .8fr 2.2fr;align-items:center;gap:12px;padding:0 24px}
 .rep-cols{height:40px;background:rgba(255,255,255,.03);font-size:12.5px;font-weight:700;color:var(--sub);border-bottom:1px solid var(--line)}
 .rlist{position:relative;height:calc(5 * var(--rh))}
 .rrow{position:absolute;left:0;right:0;height:var(--rh);border-bottom:1px solid var(--line);font-size:15px;opacity:.28;transition:top .7s var(--ease),opacity .4s,background .3s}
@@ -491,7 +491,7 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
 <section class="hero" id="hero">
   <div class="wrap">
     <h1>법인 차량,<br class="mb"> 조건까지 <span class="ssak">싹</span> 비교</h1>
-    <p class="hero-sub">금융사별 견적부터 비용 처리·출고 일정까지, 한 번에.</p>
+    <p class="hero-sub">금융사별 견적부터 비용 처리·계약 조건까지, 한 번에.</p>
     <div class="hero-actions">
       <a href="#cta" class="btn btn-mint">법인 무료 견적 받기</a>
       <a href="#criteria" class="btn btn-line">비교 기준 보기</a>
@@ -502,7 +502,7 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
         <div class="rep-tit"><b>법인 견적 비교 리포트</b><span>기아 EV5 · 3대 · 36개월</span></div>
         <span class="rep-st" id="repSt">0 / 5 도착</span>
       </div>
-      <div class="rep-cols" aria-hidden="true"><span>금융사</span><span>대당 월 납입금</span><span>초기비용</span><span>계약 조건</span><span>출고 일정</span></div>
+      <div class="rep-cols" aria-hidden="true"><span>금융사</span><span>대당 월 납입금</span><span>초기비용</span><span>계약 조건</span></div>
       <div class="rlist" id="rlist"></div>
       <div class="rep-foot" id="repFoot" aria-live="polite"><span>대당 월 최대</span><b id="repM">0만 원</b><span>차이</span><span class="sep" aria-hidden="true"></span><span>3대 · 36개월 누적</span><b id="repT">0만 원</b></div>
     </div>
@@ -541,7 +541,7 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
       <li><span class="no">03</span><b>초기비용</b><span class="ds">보증금·선납금 부담</span></li>
       <li><span class="no">04</span><b>비용 처리</b><span class="ds">리스·렌트별 처리 기준</span></li>
       <li><span class="no">05</span><b>계약 조건</b><span class="ds">기간·주행 거리·만기 조건</span></li>
-      <li><span class="no">06</span><b>출고 일정</b><span class="ds">재고와 인도 시점</span></li>
+      <li><span class="no">06</span><b>보험·정비</b><span class="ds">임직원 보험·정비 포함 여부</span></li>
     </ol>
   </div>
 </section>
@@ -716,13 +716,13 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 /* ===== 예시 데이터 (전부 가상) ===== */
-const QUOTES = [ // 비교 리포트: 도착 순서대로. mo 대당 월 납입금(원), init 초기비용, cond 계약 조건, ship 출고 일정
+const QUOTES = [ // 비교 리포트: 도착 순서대로. mo 대당 월 납입금(원), init 초기비용, cond 계약 조건
   // 최저가(D)는 다타랩 EV5 리스 36개월·선납금 30% 최저가(2026.12 확인). 나머지 금융사 금액은 예시
-  {nm:"A 금융사", mo:163200, init:"30%", cond:"연 2만km · 정비 포함",      ship:"이번 주", c:"#3B6FE0"},
-  {nm:"B 금융사", mo:154300, init:"0원", cond:"연 3만km · 정비 미포함",    ship:"2주 내",  c:"#8A5CF6"},
-  {nm:"C 금융사", mo:168500, init:"20%", cond:"연 2만km · 정비 미포함",    ship:"4주 내",  c:"#F08A24"},
-  {nm:"D 금융사", mo:149900, init:"30%", cond:"연 2만km · 보험·정비 포함", ship:"이번 주", c:"#6C7BFF"},
-  {nm:"E 금융사", mo:158700, init:"0원", cond:"연 3만km · 정비 포함",      ship:"3주 내",  c:"#E04B6A"}
+  {nm:"A 금융사", mo:163200, init:"30%", cond:"연 2만km · 정비 포함", c:"#3B6FE0"},
+  {nm:"B 금융사", mo:154300, init:"0원", cond:"연 3만km · 정비 미포함", c:"#8A5CF6"},
+  {nm:"C 금융사", mo:168500, init:"20%", cond:"연 2만km · 정비 미포함", c:"#F08A24"},
+  {nm:"D 금융사", mo:149900, init:"30%", cond:"연 2만km · 보험·정비 포함", c:"#6C7BFF"},
+  {nm:"E 금융사", mo:158700, init:"0원", cond:"연 3만km · 정비 포함", c:"#E04B6A"}
 ];
 const MONTHS = 36, UNITS = 3; // 누적 차이 = 대당 월 차이 × 대수 × 개월
 const STOCK = [ // 업무용 인기 차량: 리스 월 납입금(원, 최저가 기준). 2026.12 확인, 36개월·선납금 30%·만 26세 이상
@@ -738,7 +738,7 @@ const TYPES = [ // 규모·업종별 카드: nm 라벨, t 문구, img 3D 아이�
   {nm:"영업·배송",     t:"많이 달리는 업무용 차,<br>주행 거리 걱정 없이", img:"../img/tp-delivery.webp", face:"linear-gradient(165deg,#F7F7FF,#DCDDFB)", e1:"#D2D4F6", e2:"#6670CF", tc:"#3A43A6"}
 ];
 const REVIEWS = [ // 예시 후기 (가상)
-  {r:5.0, txt:"금융사별 조건을 대당 금액·초기비용·출고 일정으로 정리해 주셔서 내부 보고 자료로 바로 활용했습니다.", car:"중형 SUV 5대", who:"유통업 총무팀장 김*현", kind:"법인"},
+  {r:5.0, txt:"금융사별 조건을 대당 금액·초기비용·계약 조건으로 정리해 주셔서 내부 보고 자료로 바로 활용했습니다.", car:"중형 SUV 5대", who:"유통업 총무팀장 김*현", kind:"법인"},
   {r:4.9, txt:"설립 초기라 심사가 걱정됐는데, 진행 가능한 금융사 위주로 비교해 주셔서 결정이 빨랐습니다.", car:"전기 SUV 2대", who:"IT 스타트업 대표 이*아", kind:"법인"},
   {r:5.0, txt:"주행 거리가 많은 업종이라 계약 조건을 꼼꼼히 봐야 했는데, 항목별로 비교되어 판단이 쉬웠습니다.", car:"승합차 3대", who:"물류업 운영팀장 박*준", kind:"법인"},
   {r:4.8, txt:"비용 처리 기준과 초기비용을 함께 설명해 주셔서 세무 검토까지 수월했습니다.", car:"준대형 세단", who:"컨설팅업 대표 최*린", kind:"개인사업자"}
@@ -811,7 +811,7 @@ if(motion){
     <div class="rrow" style="top:calc(${i} * var(--rh))">
       <span class="c-nm"><i class="av" style="background:${q.c}">${q.nm[0]}</i>${q.nm}<em class="best">가장 유리</em></span>
       <span class="c-mo"><b class="n">---,---</b><small>원</small></span>
-      <span class="c-meta"><span><i class="lb">초기비용 </i>${q.init}</span><span>${q.cond}</span><span>${q.ship}<i class="lb"> 출고</i></span></span>
+      <span class="c-meta"><span><i class="lb">초기비용 </i>${q.init}</span><span>${q.cond}</span></span>
     </div>`).join("");
   const rows = $$(".rrow",list);
   const prs = QUOTES.map(q=>q.mo), gap = Math.max(...prs) - Math.min(...prs);
