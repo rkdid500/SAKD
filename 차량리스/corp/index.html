@@ -265,8 +265,8 @@ section{position:relative}
 .car h3{margin-top:14px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .spec{margin:14px 20px 0;border-top:1px solid var(--line)}
 .spec div{display:flex;justify-content:space-between;align-items:baseline;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
-.spec dt{color:var(--sub)}
-.spec dd{font-weight:700;font-variant-numeric:tabular-nums}
+.spec dt{color:var(--sub);white-space:nowrap}
+.spec dd{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .spec dd b{font-size:19px;font-weight:800}
 .car .go{margin:16px 20px 20px;height:46px;border-radius:14px;border:1.5px solid var(--line2);font-weight:800;font-size:15px;display:grid;place-items:center;transition:background .2s,color .2s}
 .light .car .pic img{filter:drop-shadow(0 16px 14px rgba(14,27,51,.18))}
@@ -291,8 +291,8 @@ section{position:relative}
   .car .tag{top:8px;left:8px;height:22px;padding:0 8px;font-size:11px}
   .car h3{margin-top:10px;font-size:15px}
   .spec{margin:10px 10px 0}
-  .spec div{padding:7px 0;font-size:12px}
-  .spec dd b{font-size:15px}
+  .spec div{padding:7px 0;font-size:11px;gap:4px}
+  .spec dd b{font-size:14px}
   .car .go{margin:10px;height:40px;border-radius:12px;font-size:13px}
 }
 
@@ -591,7 +591,7 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
       <ul class="sgrid" id="sgrid" aria-label="업무용 인기 차량"></ul>
       <button type="button" class="snav next" id="sNext" aria-label="다음 차량"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <p class="snote">금액은 예시이며, 법인 조건에 따라 달라집니다.</p>
+    <p class="snote">리스 36개월 · 선납금 30% · 만 26세 이상 기준 최저가(2026년 12월). 실제 견적은 조건에 따라 달라집니다.</p>
   </div>
 </section>
 
@@ -723,13 +723,11 @@ const QUOTES = [ // 비교 리포트: 도착 순서대로. mo 대당 월 납입�
   {nm:"E 금융사", mo:61.5, init:"0원", cond:"연 3만km · 정비 포함",      ship:"3주 내",  c:"#E04B6A"}
 ];
 const MONTHS = 48, UNITS = 3; // 누적 차이 = 대당 월 차이 × 대수 × 개월
-const STOCK = [ // 업무용 인기 차량: mo 대당 월 납입금(만 원, 예시), init 초기비용, ship 출고 일정
-  {nm:"기아 EV3",        img:"../img/ev3.webp",     mo:"42.8", init:"0원부터",  ship:"이번 주"},
-  {nm:"테슬라 모델 Y",   img:"../img/model-y.webp", mo:"58.4", init:"20%부터", ship:"이번 주"},
-  {nm:"기아 EV5",        img:"../img/ev5.webp",     mo:"49.6", init:"0원부터",  ship:"2주 내"},
-  {nm:"현대 아이오닉 5", img:"../img/ioniq5.webp",  mo:"47.2", init:"0원부터",  ship:"이번 주"},
-  {nm:"현대 아이오닉 9", img:"../img/ioniq9.webp",  mo:"79.5", init:"20%부터", ship:"2주 내"},
-  {nm:"기아 EV9",        img:"../img/ev9.webp",     mo:"76.9", init:"30%부터", ship:"이번 주"}
+const STOCK = [ // 업무용 인기 차량: 리스 월 납입금(원, 최저가 기준). 2026.12 확인, 36개월·선납금 30%·만 26세 이상
+  {nm:"기아 EV3",        img:"../img/ev3.webp",     mo:"130,900", init:"선납금 30%"},
+  {nm:"기아 EV5",        img:"../img/ev5.webp",     mo:"149,900", init:"선납금 30%"},
+  {nm:"테슬라 모델 Y",   img:"../img/model-y.webp", mo:"180,200", init:"선납금 30%"},
+  {nm:"현대 아이오닉 5", img:"../img/ioniq5.webp",  mo:"233,500", init:"선납금 30%"}
 ];
 const TYPES = [ // 규모·업종별 카드: nm 라벨, t 문구, img 3D 아이콘, face 판 색, e1·e2 판 두께 색, tc 글자 색
   {nm:"개인사업자",    t:"사업용 차량,<br>비용 처리까지 고려해서",       img:"../img/tp-owner.webp",    face:"linear-gradient(165deg,#FFFFFF,#EDF1F6)", e1:"#E3E8EF", e2:"#9AA6B6", tc:"#0E1B33"},
@@ -907,7 +905,7 @@ $("#sgrid").innerHTML = STOCK.map(c=>`<li class="car">
     <div class="pic"><span class="tag">법인 인기</span><img src="${c.img}" alt="${c.nm}" loading="lazy" decoding="async"></div>
     <h3>${c.nm}</h3>
     <dl class="spec">
-      <div><dt>대당 월</dt><dd><b>${c.mo}</b>만 원~</dd></div>
+      <div><dt>리스 월</dt><dd><b>${c.mo}</b>원~</dd></div>
       <div><dt>초기비용</dt><dd>${c.init}</dd></div>
     </dl>
     <a class="go" href="#cta" data-car="${c.nm}">법인 견적 신청</a>
