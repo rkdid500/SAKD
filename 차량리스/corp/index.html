@@ -157,15 +157,15 @@ section{position:relative}
 /* ===== 1-2. 효율적인 법인 차량 운영 (혜택 카드 4개) ===== */
 .benefit{background:var(--paper)}
 .bgrid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1080px;margin:0 auto}
-.bcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px 26px 28px;text-align:left}
-.bcard img{width:84px;height:84px;margin:-6px 0 0 -6px;object-fit:contain}
+.bcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px 26px 28px;text-align:center}
+.bcard img{display:block;width:84px;height:84px;margin:-6px auto 0;object-fit:contain}
 .bcard b{display:block;margin-top:14px;font-size:clamp(19px,1.6vw,22px);font-weight:800;letter-spacing:-.03em;white-space:nowrap}
 .bcard .ds{display:block;margin-top:10px;font-size:15px;line-height:1.55;color:var(--sub)}
 @media (max-width:1100px){.bgrid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){
   .bgrid{gap:10px}
   .bcard{padding:20px 16px 18px;border-radius:16px}
-  .bcard img{width:60px;height:60px;margin:-4px 0 0 -4px}
+  .bcard img{width:60px;height:60px;margin:-4px auto 0}
   .bcard b{margin-top:8px;font-size:16px}
   .bcard .ds{margin-top:6px;font-size:13px}
 }
