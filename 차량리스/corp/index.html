@@ -110,6 +110,7 @@ section{position:relative}
 .c-nm .av{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.08)!important;color:var(--sub);font-style:normal;font-size:13px;font-weight:800;display:grid;place-items:center}
 .best{flex:none;height:22px;padding:0 8px;border-radius:11px;background:var(--mint);color:var(--navy);font-style:normal;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;opacity:0;transform:scale(.9);transition:opacity .3s,transform .4s var(--ease)}
 .rrow.top .best{opacity:1;transform:none}
+@media (max-width:380px){.c-mo b{font-size:16px}.best{padding:0 6px;font-size:10.5px}}
 .rrow.top .av{background:var(--mint)!important;color:var(--navy)}
 .c-mo{white-space:nowrap}
 .c-mo b{font-size:21px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -498,14 +499,14 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
     <div class="rep" id="rep" aria-label="법인 견적 비교 리포트 예시">
       <div class="rep-head">
         <img class="rep-car" src="../img/ev5.webp" alt="" width="168" height="92" fetchpriority="high">
-        <div class="rep-tit"><b>법인 견적 비교 리포트</b><span>기아 EV5 · 3대 · 48개월</span></div>
+        <div class="rep-tit"><b>법인 견적 비교 리포트</b><span>기아 EV5 · 3대 · 36개월</span></div>
         <span class="rep-st" id="repSt">0 / 5 도착</span>
       </div>
       <div class="rep-cols" aria-hidden="true"><span>금융사</span><span>대당 월 납입금</span><span>초기비용</span><span>계약 조건</span><span>출고 일정</span></div>
       <div class="rlist" id="rlist"></div>
-      <div class="rep-foot" id="repFoot" aria-live="polite"><span>대당 월 최대</span><b id="repM">0만 원</b><span>차이</span><span class="sep" aria-hidden="true"></span><span>3대 · 48개월 누적</span><b id="repT">0만 원</b></div>
+      <div class="rep-foot" id="repFoot" aria-live="polite"><span>대당 월 최대</span><b id="repM">0만 원</b><span>차이</span><span class="sep" aria-hidden="true"></span><span>3대 · 36개월 누적</span><b id="repT">0만 원</b></div>
     </div>
-    <p class="rep-note">금액은 예시이며, 회사 조건에 따라 달라집니다.</p>
+    <p class="rep-note">최저가는 리스 36개월 · 선납금 30% 기준(2026년 12월)이며, 금융사별 금액은 예시입니다.</p>
   </div>
 </section>
 
@@ -715,14 +716,15 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 /* ===== 예시 데이터 (전부 가상) ===== */
-const QUOTES = [ // 비교 리포트: 도착 순서대로. mo 대당 월 납입금(만 원), init 초기비용, cond 계약 조건, ship 출고 일정
-  {nm:"A 금융사", mo:63.8, init:"30%", cond:"연 2만km · 정비 포함",      ship:"이번 주", c:"#3B6FE0"},
-  {nm:"B 금융사", mo:59.2, init:"0원", cond:"연 3만km · 정비 미포함",    ship:"2주 내",  c:"#8A5CF6"},
-  {nm:"C 금융사", mo:66.4, init:"20%", cond:"연 2만km · 정비 미포함",    ship:"4주 내",  c:"#F08A24"},
-  {nm:"D 금융사", mo:57.9, init:"30%", cond:"연 2만km · 보험·정비 포함", ship:"이번 주", c:"#6C7BFF"},
-  {nm:"E 금융사", mo:61.5, init:"0원", cond:"연 3만km · 정비 포함",      ship:"3주 내",  c:"#E04B6A"}
+const QUOTES = [ // 비교 리포트: 도착 순서대로. mo 대당 월 납입금(원), init 초기비용, cond 계약 조건, ship 출고 일정
+  // 최저가(D)는 다타랩 EV5 리스 36개월·선납금 30% 최저가(2026.12 확인). 나머지 금융사 금액은 예시
+  {nm:"A 금융사", mo:163200, init:"30%", cond:"연 2만km · 정비 포함",      ship:"이번 주", c:"#3B6FE0"},
+  {nm:"B 금융사", mo:154300, init:"0원", cond:"연 3만km · 정비 미포함",    ship:"2주 내",  c:"#8A5CF6"},
+  {nm:"C 금융사", mo:168500, init:"20%", cond:"연 2만km · 정비 미포함",    ship:"4주 내",  c:"#F08A24"},
+  {nm:"D 금융사", mo:149900, init:"30%", cond:"연 2만km · 보험·정비 포함", ship:"이번 주", c:"#6C7BFF"},
+  {nm:"E 금융사", mo:158700, init:"0원", cond:"연 3만km · 정비 포함",      ship:"3주 내",  c:"#E04B6A"}
 ];
-const MONTHS = 48, UNITS = 3; // 누적 차이 = 대당 월 차이 × 대수 × 개월
+const MONTHS = 36, UNITS = 3; // 누적 차이 = 대당 월 차이 × 대수 × 개월
 const STOCK = [ // 업무용 인기 차량: 리스 월 납입금(원, 최저가 기준). 2026.12 확인, 36개월·선납금 30%·만 26세 이상
   {nm:"기아 EV3",        img:"../img/ev3.webp",     mo:"130,900", init:"선납금 30%"},
   {nm:"기아 EV5",        img:"../img/ev5.webp",     mo:"149,900", init:"선납금 30%"},
@@ -808,16 +810,16 @@ if(motion){
   list.innerHTML = QUOTES.map((q,i)=>`
     <div class="rrow" style="top:calc(${i} * var(--rh))">
       <span class="c-nm"><i class="av" style="background:${q.c}">${q.nm[0]}</i>${q.nm}<em class="best">가장 유리</em></span>
-      <span class="c-mo"><b class="n">--.-</b><small>만 원</small></span>
+      <span class="c-mo"><b class="n">---,---</b><small>원</small></span>
       <span class="c-meta"><span><i class="lb">초기비용 </i>${q.init}</span><span>${q.cond}</span><span>${q.ship}<i class="lb"> 출고</i></span></span>
     </div>`).join("");
   const rows = $$(".rrow",list);
   const prs = QUOTES.map(q=>q.mo), gap = Math.max(...prs) - Math.min(...prs);
-  $("#repM").textContent = `${gap.toFixed(1)}만 원`;
-  $("#repT").textContent = `${won(Math.round(gap*MONTHS*UNITS))}만 원`;
+  $("#repM").textContent = `${won(gap)}원`;
+  $("#repT").textContent = `${(gap*MONTHS*UNITS/10000).toFixed(1)}만 원`;
   const order = QUOTES.map((q,i)=>i).sort((a,b)=>QUOTES[a].mo-QUOTES[b].mo);
   let timers = [];
-  const tween = (el,to,ms=700)=>{ const t0=performance.now(); const f=t=>{const p=Math.min(1,(t-t0)/ms); el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(1); if(p<1) requestAnimationFrame(f);}; requestAnimationFrame(f); };
+  const tween = (el,to,ms=700)=>{ const t0=performance.now(); const f=t=>{const p=Math.min(1,(t-t0)/ms); el.textContent=won(Math.round(to*(1-Math.pow(1-p,3))/100)*100); if(p<1) requestAnimationFrame(f);}; requestAnimationFrame(f); };
   function finish(){
     order.forEach((idx,pos)=>{ rows[idx].style.top = `calc(${pos} * var(--rh))`; });
     st.textContent = "낮은 순 정렬";
@@ -826,12 +828,12 @@ if(motion){
   }
   function reset(){
     timers.forEach(clearTimeout); timers = []; foot.classList.remove("on");
-    rows.forEach((r,i)=>{ r.classList.remove("in","top"); r.style.top = `calc(${i} * var(--rh))`; $(".n",r).textContent = "--.-"; });
+    rows.forEach((r,i)=>{ r.classList.remove("in","top"); r.style.top = `calc(${i} * var(--rh))`; $(".n",r).textContent = "---,---"; });
     st.textContent = "0 / 5 도착";
   }
   function play(){
     reset();
-    if(reduce){ rows.forEach((r,i)=>{ r.classList.add("in"); $(".n",r).textContent = QUOTES[i].mo.toFixed(1); }); finish(); return; }
+    if(reduce){ rows.forEach((r,i)=>{ r.classList.add("in"); $(".n",r).textContent = won(QUOTES[i].mo); }); finish(); return; }
     rows.forEach((r,i)=>timers.push(setTimeout(()=>{ r.classList.add("in"); tween($(".n",r),QUOTES[i].mo); st.textContent = `${i+1} / 5 도착`; }, 500+i*380)));
     timers.push(setTimeout(finish, 500+5*380+450));
   }
@@ -855,7 +857,7 @@ if(motion){
   const SCRIPT = [ // me = 대표님(오른쪽), step = 이 말과 함께 켜질 진행 단계
     {me:1, t:"법인차 3대 리스 알아보고 있어요.<br>견적 비교 가능할까요?", step:1},
     {me:0, t:"네, 대표님! 차종과 계약 기간만<br>알려 주시면 됩니다."},
-    {me:1, t:"EV3 3대, 48개월이요."},
+    {me:1, t:"EV3 3대, 36개월이요."},
     {me:0, t:"금융사 5곳에 한 번에 요청드렸어요.<br>잠시만 기다려 주세요.", step:2},
     {me:0, rep:1, step:3},
     {me:1, t:"D사 조건으로 진행할게요."},
@@ -871,7 +873,7 @@ if(motion){
     const el = document.createElement("div"), time = `<time>오전 10:2${i}</time>`;
     el.className = "fl-msg" + (m.me ? " me" : "");
     const body = m.rep
-      ? `<div class="fl-rep"><h4>법인 견적 비교 리포트<span>5건</span></h4><ul><li class="best"><span>D 금융사</span><b>월 57.9만</b></li><li><span>B 금융사</span><b>월 59.2만</b></li><li><span>E 금융사</span><b>월 61.5만</b></li></ul></div>`
+      ? `<div class="fl-rep"><h4>법인 견적 비교 리포트<span>5건</span></h4><ul><li class="best"><span>D 금융사</span><b>월 130,900원</b></li><li><span>B 금융사</span><b>월 134,800원</b></li><li><span>E 금융사</span><b>월 139,200원</b></li></ul></div>`
       : `<div class="fl-bub">${m.t}</div>`;
     el.innerHTML = m.me ? body + time : `<span class="fl-mav">싹</span><div>${body}</div>` + time;
     return el;
